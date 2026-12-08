@@ -1,620 +1,222 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ram Kumar K · Trustworthy AI, engineered.</title>
-<meta name="description" content="Ram Kumar K, AI & Data Science student. A co-authored federated intrusion-detection benchmark, local LLM tools and full-stack ML platforms.">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ram Kumar K · AI and data science</title>
+<meta name="description" content="Ram Kumar K, AI and data science student. Co-author of FedIDS-Bench, a benchmark for federated intrusion detection, and builder of local-LLM, analytics and language-learning apps.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ram Kumar K · Trustworthy AI, engineered.">
-<meta property="og:description" content="AI & Data Science student building research-grade models and the software that ships them.">
-<meta property="og:url" content="https://ram-kumar-kalimuthu.github.io/">
-<link rel="canonical" href="https://ram-kumar-kalimuthu.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='34' font-weight='700' fill='%23F5F5F7'%3ER%3C/text%3E%3C/svg%3E">
-<script>
-  (function (d) {
-    d.classList.remove('no-js');
-    d.classList.add('js');
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-  })(document.documentElement);
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-<style type="text/tailwindcss">
-  @theme {
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --color-obsidian: #000000;
-    --color-charcoal: #161617;
-    --color-studio: #F5F5F7;
-    --color-ink: #1D1D1F;
-    --color-mute: #6E6E73;
-    --color-mist: #86868B;
-    --color-silver: #A1A1A6;
-    --color-hair: #D2D2D7;
-    --color-titanium: #0071E3;
-    --ease-keynote: cubic-bezier(0.25, 0.1, 0.25, 1);
-  }
-</style>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="fedids-sim.css">
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-<script defer src="motion.js"></script>
-<script type="module" src="fedids-sim.js"></script>
-<script type="module" src="scene.js"></script>
+<meta property="og:title" content="Ram Kumar K · AI and data science">
+<meta property="og:description" content="Co-author of FedIDS-Bench. Builds and tests machine-learning systems and the apps around them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='36' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/site.js"></script>
 </head>
-<body class="font-sans">
-<div id="tw-probe" class="w-[3px]" aria-hidden="true" style="position:absolute;top:0;left:0;height:0;overflow:hidden"></div>
-<a href="#work" class="skip">Skip to work</a>
+<body>
+<a class="skip" href="#work">Skip to work</a>
 
-<!-- Minimal sticky frosted header -->
-<header class="hdr" data-theme="dark">
-  <div class="hdr-inner">
-    <a href="#overview" class="hdr-name" aria-label="Ram Kumar K, back to top">Ram Kumar K</a>
-    <nav class="hdr-nav" aria-label="Sections">
-      <a class="hdr-link hdr-link-overview" href="#overview">Overview</a>
-      <a class="hdr-link" href="#work">Work</a>
-      <a class="hdr-link" href="#specs">Specs</a>
-      <a class="hdr-cta" href="#contact">Contact</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="./" aria-label="Ram Kumar K, home">Ram Kumar K</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="hide-sm">Contact</a>
+      <a class="pdf" href="Ram_Kumar_K_Resume.pdf">Résumé <small>PDF</small></a>
     </nav>
   </div>
-  <span class="hdr-progress" aria-hidden="true"></span>
 </header>
 
-<main>
-<div id="overview">
-
-  <!-- Pinned opening: three statements, then the live simulator -->
-  <section class="hero" data-theme="dark" aria-label="Introduction">
-    <div class="hero-stage">
-      <div class="beat" data-beat="0">
-        <p class="hero-eyebrow intro">AI &amp; Data Science</p>
-        <h1 class="hero-title intro intro-2">Trustworthy AI,<br>engineered.</h1>
-      </div>
-      <div class="beat" data-beat="1">
-        <h2 class="beat-title">Measured,<br>not assumed.</h2>
-        <p class="beat-sub">Leakage-controlled splits, five seeds and 95% confidence intervals. Every result reproducible with one command.</p>
-      </div>
-      <div class="beat" data-beat="2">
-        <h2 class="beat-title">Tested<br>under attack.</h2>
-        <p class="beat-sub">Federated models pushed against poisoned data, backdoors and clients that lie about their size.</p>
-      </div>
-      <p class="scroll-hint" aria-hidden="true">Scroll</p>
-    </div>
-
-    <div class="hero-device" data-beat="3">
-      <div class="device-wrap reveal">
-        <!-- FedIDS-Bench mount: needs fedids-sim.css and <script type="module" src="fedids-sim.js"> -->
-        <div class="fds" data-fedids-sim data-threat="none" data-def="fedavg" role="group" aria-labelledby="sim-title">
-          <div class="fds-bar">
-            <span class="fds-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="fds-title" id="sim-title">FedIDS-Bench<span class="fds-title-more"> · One federated round</span></span>
-            <span class="fds-phase" data-fds-phase aria-hidden="true">Local training</span>
-            <button type="button" class="fds-play" data-fds-play aria-pressed="false" aria-label="Pause the round animation">
-              <svg class="fds-i-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="1" width="2.3" height="8" rx=".8" fill="currentColor"/><rect x="6.1" y="1" width="2.3" height="8" rx=".8" fill="currentColor"/></svg>
-              <svg class="fds-i-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 1.4v7.2a.6.6 0 0 0 .9.5l5.8-3.6a.6.6 0 0 0 0-1L3.5.9a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
-            </button>
-            <span class="fds-tag">Illustrative</span>
-          </div>
-          <div class="fds-body">
-            <figure class="fds-figure">
-              <div class="fds-stage">
-                <canvas class="fds-canvas" aria-hidden="true"></canvas>
-                <svg class="fds-overlay" id="sim-svg" viewBox="0 -6 360 262" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
-                  <title id="sim-svg-title">Five federated clients sending model updates to a server</title>
-                  <desc id="sim-svg-desc">Each client holds a different share of attack traffic. Client 4 can be compromised, and the server can apply a robust aggregation rule.</desc>
-                  <!-- update paths, shown only if the canvas layer cannot run -->
-                  <g class="fds-static-only" fill="none" stroke="rgba(245,245,247,.32)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="3 6">
-                    <path d="M180 48C174.73 57.3 177.1 70.32 180 79"/>
-                    <path d="M293.66 104.59C272.47 98.52 247.52 109.57 231.52 119.57"/>
-                    <path d="M248.31 201.81C244.37 186.92 228.8 175.9 217.07 169.88"/>
-                    <path d="M111.69 201.81C126.49 197.54 137.17 181.74 142.93 169.88"/>
-                    <path d="M66.34 104.59C82.44 119.65 109.68 121.19 128.48 119.57"/>
-                  </g>
-                  <circle class="fds-static-only" cx="180" cy="132" r="42" fill="rgba(255,255,255,.04)"/>
-                  <!-- server: aggregation aperture with instrument ticks -->
-                  <circle cx="180" cy="132" r="50" fill="none" stroke="rgba(255,255,255,.16)"/>
-                  <circle cx="180" cy="132" r="47" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2.5" stroke-dasharray="0.5 4.422"/>
-                  <text class="fds-lbl fds-lbl-strong" x="180" y="197" text-anchor="middle">Server</text>
-                  <text class="fds-lbl" id="sim-agg" data-fds-agg x="180" y="210" text-anchor="middle">FedAvg</text>
-                  <!-- clients: the bright arc is each client's share of attack traffic (non-IID) -->
-                  <g>
-                    <circle cx="180" cy="28" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
-                    <circle cx="180" cy="28" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="16.96 94.25" transform="rotate(-90 180 28)"/>
-                    <circle cx="180" cy="28" r="7" fill="rgba(255,255,255,.06)"/>
-                    <text class="fds-lbl" x="180" y="6" text-anchor="middle">Client 1</text>
-                  </g>
-                  <g>
-                    <circle cx="313.1" cy="99.9" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
-                    <circle cx="313.1" cy="99.9" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="58.43 94.25" transform="rotate(-90 313.1 99.9)"/>
-                    <circle cx="313.1" cy="99.9" r="7" fill="rgba(255,255,255,.06)"/>
-                    <text class="fds-lbl" x="313.1" y="129" text-anchor="middle">Client 2</text>
-                  </g>
-                  <g>
-                    <circle cx="262.3" cy="216.1" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
-                    <circle cx="262.3" cy="216.1" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="32.99 94.25" transform="rotate(-90 262.3 216.1)"/>
-                    <circle cx="262.3" cy="216.1" r="7" fill="rgba(255,255,255,.06)"/>
-                    <text class="fds-lbl" x="262.3" y="246" text-anchor="middle">Client 3</text>
-                  </g>
-                  <g>
-                    <circle cx="97.7" cy="216.1" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
-                    <circle cx="97.7" cy="216.1" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="75.4 94.25" transform="rotate(-90 97.7 216.1)"/>
-                    <circle cx="97.7" cy="216.1" r="7" fill="rgba(255,255,255,.06)"/>
-                    <g class="fds-alert"><circle cx="97.7" cy="216.1" r="21" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/></g>
-                    <text class="fds-lbl fds-c4" id="sim-c4" data-fds-c4 x="97.7" y="246" text-anchor="middle">Client 4</text>
-                  </g>
-                  <g>
-                    <circle cx="46.9" cy="99.9" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
-                    <circle cx="46.9" cy="99.9" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="42.41 94.25" transform="rotate(-90 46.9 99.9)"/>
-                    <circle cx="46.9" cy="99.9" r="7" fill="rgba(255,255,255,.06)"/>
-                    <text class="fds-lbl" x="46.9" y="129" text-anchor="middle">Client 5</text>
-                  </g>
-                </svg>
-                <button type="button" class="fds-node" style="left:50%;top:12.977%" aria-label="Client 1 · 18% attack traffic, Honest update"></button>
-                <button type="button" class="fds-node" style="left:86.972%;top:40.42%" aria-label="Client 2 · 62% attack traffic, Honest update"></button>
-                <button type="button" class="fds-node" style="left:72.861%;top:84.771%" aria-label="Client 3 · 35% attack traffic, Honest update"></button>
-                <button type="button" class="fds-node" style="left:27.139%;top:84.771%" aria-label="Client 4 · 80% attack traffic, Honest update"></button>
-                <button type="button" class="fds-node" style="left:13.028%;top:40.42%" aria-label="Client 5 · 45% attack traffic, Honest update"></button>
-                <div class="fds-tip" role="tooltip" hidden></div>
-              </div>
-            </figure>
-            <div class="fds-panel">
-              <div class="fds-group">
-                <p class="fds-label" id="lbl-threat">Threat</p>
-                <div class="fds-seg" role="group" aria-labelledby="lbl-threat">
-                  <span class="fds-seg-ind" aria-hidden="true"></span>
-                  <button type="button" data-threat="none" aria-pressed="true">None</button>
-                  <button type="button" data-threat="flip" aria-pressed="false">Label flip</button>
-                  <button type="button" data-threat="backdoor" aria-pressed="false">Backdoor</button>
-                  <button type="button" data-threat="byz" aria-pressed="false">Noise</button>
-                </div>
-              </div>
-              <div class="fds-group">
-                <p class="fds-label" id="lbl-def">Aggregation</p>
-                <div class="fds-seg" role="group" aria-labelledby="lbl-def">
-                  <span class="fds-seg-ind" aria-hidden="true"></span>
-                  <button type="button" data-def="fedavg" aria-pressed="true">FedAvg</button>
-                  <button type="button" data-def="clip" aria-pressed="false">Clipping</button>
-                  <button type="button" data-def="median" aria-pressed="false">Median</button>
-                  <button type="button" data-def="krum" aria-pressed="false">Krum</button>
-                </div>
-              </div>
-              <dl class="fds-read">
-                <div><dt>Clients</dt><dd id="r-clients" data-fds-clients>Five clients train on their own traffic and send honest updates. Each ring shows how much attack traffic that client sees.</dd></div>
-                <div><dt>Server</dt><dd id="r-server" data-fds-server>FedAvg averages every update, weighted by each client’s sample count.</dd></div>
-                <div class="fds-scored"><dt>Scored by</dt><dd>Balanced accuracy, MCC, attack-class F1, AUROC and backdoor success rate, over five seeds.</dd></div>
-              </dl>
-              <div class="fds-tel">
-                <dl class="fds-tel-grid">
-                  <div data-tel="ba"><dt>Balanced accuracy</dt><dd><span class="fds-tel-val">0.946</span><span class="fds-tel-delta">baseline</span></dd></div>
-                  <div data-tel="f1"><dt>Attack F1</dt><dd><span class="fds-tel-val">0.928</span><span class="fds-tel-delta">baseline</span></dd></div>
-                  <div data-tel="asr"><dt>Backdoor SR</dt><dd><span class="fds-tel-val">—</span><span class="fds-tel-delta">backdoor only</span></dd></div>
-                </dl>
-                <p class="fds-tel-note">Paper results: mean over five datasets and five seeds, with 20% of clients malicious. The diagram is illustrative.</p>
-              </div>
-              <p class="fds-sr" data-fds-live aria-live="polite"></p>
-            </div>
-          </div>
-        </div>
-          <div class="device-caption">
-            <h2>FedIDS-Bench</h2>
-            <p>An open benchmark for federated intrusion detection. Co-authored research, 2026.</p>
-            <div class="device-actions">
-              <a class="btn btn-sm" href="#work">Explore the work</a>
-              <a class="lnk-light" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-      </div>
+<main id="main">
+  <section class="intro wrap" aria-label="Introduction">
+    <div class="grid">
+      <h1 class="sr-only">Ram Kumar K</h1>
+      <p class="intro-lede">I’m Ram Kumar K, an AI and data science student in Coimbatore. I co-authored <a class="nowrap" href="work/fedids-bench/">FedIDS-Bench</a>, a benchmark that attacks federated intrusion detectors to see which defenses hold, and I build the apps that put models in front of people.</p>
+      <dl class="intro-meta">
+        <div><dt>Studying</dt><dd>B.Tech, AI and Data Science, Sri Eshwar College of Engineering, class of 2027</dd></div>
+        <div><dt>Also completed</dt><dd>Foundation level, IIT Madras BS in Data Science</dd></div>
+        <div><dt>Most recently</dt><dd>Full-stack development intern, Better Tomorrow, 2025</dd></div>
+        <div><dt>Elsewhere</dt><dd><a class="ext" href="https://github.com/ram-kumar-kalimuthu">GitHub</a><br><a class="ext" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a></dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- Overview band (charcoal) -->
-  <section class="chapter overview-band bg-charcoal" data-theme="dark" aria-labelledby="about-title">
-    <div class="wrap">
-      <h2 id="about-title" class="chapter-title reveal">Research rigor.<br>Product instinct.</h2>
-      <p class="lead reveal text-silver mt-8 max-w-[38ch]" style="--d:120ms">I’m an AI &amp; Data Science undergraduate at Sri Eshwar College of Engineering, class of 2027, and I’ve completed the foundation level of IIT Madras’s BS in Data Science. I build LLM and agent pipelines, evaluate models carefully, and ship the APIs and interfaces around them.</p>
-      <div class="glance">
-        <div class="reveal" style="--d:0ms"><p class="glance-num">2</p><p class="glance-cap">Co-authored research manuscripts</p></div>
-        <div class="reveal" style="--d:80ms"><p class="glance-num" data-count>7</p><p class="glance-cap">Projects with public source on GitHub</p></div>
-        <div class="reveal" style="--d:160ms"><p class="glance-num">Band 8</p><p class="glance-cap">IELTS Academic</p></div>
-        <div class="reveal" style="--d:240ms"><p class="glance-num">N5</p><p class="glance-cap">JLPT certified. NAT-TEST 3Q passed. N2 in progress.</p></div>
+  <section class="wrap section flush" id="work" aria-labelledby="work-title">
+    <div class="section-head"><h2 id="work-title">Selected work</h2><p>Research, products and the systems behind them</p></div>
+
+    <article class="project grid" aria-labelledby="p-fedids">
+      <div class="project-text">
+        <p class="kicker">Research paper · 2026</p>
+        <h3 id="p-fedids"><a href="work/fedids-bench/">FedIDS-Bench</a></h3>
+        <p class="summary">When some clients in a federated intrusion detector are attackers, which aggregation rules keep it working? We ran 2,475 experiments on five public datasets to find out.</p>
+        <dl class="facts">
+          <dt>Role</dt><dd>Second of five authors</dd>
+          <dt>Finding</dt><dd>Model poisoning drags FedAvg to 0.54, near chance; a trimmed mean holds 0.92</dd>
+          <dt>Stack</dt><dd>PyTorch, scikit-learn, pandas, pytest</dd>
+        </dl>
+        <p class="links"><a class="arrow" href="work/fedids-bench/">Read the case study</a><a class="ext" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench">Source</a></p>
       </div>
-    </div>
-  </section>
-</div>
+      <figure class="project-figure fig rv">
+        <div class="fig-panel"><table class="hm hm-compact"><thead><tr><th scope="col" class="hm-corner"><span class="sr-only">Attack</span><span aria-hidden="true">Attack ↓ / defense →</span></th><th scope="col"><span class="hm-l">FedAvg</span><span class="hm-s" aria-hidden="true">Avg</span></th><th scope="col"><span class="hm-l">Equal weights</span><span class="hm-s" aria-hidden="true">Equal</span></th><th scope="col"><span class="hm-l">Clipping</span><span class="hm-s" aria-hidden="true">Clip</span></th><th scope="col"><span class="hm-l">Trimmed mean</span><span class="hm-s" aria-hidden="true">Trim</span></th><th scope="col"><span class="hm-l">Median</span><span class="hm-s" aria-hidden="true">Med.</span></th><th scope="col"><span class="hm-l">Krum</span><span class="hm-s" aria-hidden="true">Krum</span></th></tr></thead><tbody><tr><th scope="row"><span class="hm-l">No attack</span><span class="hm-s" aria-hidden="true">None</span></th><td style="--c:#fcfcfc;--t:#111111" data-tip="No attack × FedAvg: balanced accuracy 0.946 (+0.000 against unattacked FedAvg). No malicious clients.">0.95</td><td style="--c:#fcfcfc;--t:#111111" data-tip="No attack × Equal weights: balanced accuracy 0.947 (+0.001 against unattacked FedAvg). No malicious clients.">0.95</td><td style="--c:#fff7f6;--t:#111111" data-tip="No attack × Clipping: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fff7f6;--t:#111111" data-tip="No attack × Trimmed mean: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fff4f2;--t:#111111" data-tip="No attack × Median: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fdbbb3;--t:#111111" data-tip="No attack × Krum: balanced accuracy 0.881 (−0.065 against unattacked FedAvg). No malicious clients.">0.88</td></tr><tr><th scope="row"><span class="hm-l">Label flip</span><span class="hm-s" aria-hidden="true">Flip</span></th><td style="--c:#f6a399;--t:#111111" data-tip="Label flip × FedAvg: balanced accuracy 0.837 (−0.109 against unattacked FedAvg). 20% of clients flip their labels.">0.84</td><td style="--c:#faafa6;--t:#111111" data-tip="Label flip × Equal weights: balanced accuracy 0.860 (−0.086 against unattacked FedAvg). 20% of clients flip their labels.">0.86</td><td style="--c:#f9ada4;--t:#111111" data-tip="Label flip × Clipping: balanced accuracy 0.856 (−0.090 against unattacked FedAvg). 20% of clients flip their labels.">0.86</td><td style="--c:#ffebe8;--t:#111111" data-tip="Label flip × Trimmed mean: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients flip their labels.">0.94</td><td style="--c:#ffe1dd;--t:#111111" data-tip="Label flip × Median: balanced accuracy 0.931 (−0.015 against unattacked FedAvg). 20% of clients flip their labels.">0.93</td><td style="--c:#fcb4ab;--t:#111111" data-tip="Label flip × Krum: balanced accuracy 0.869 (−0.077 against unattacked FedAvg). 20% of clients flip their labels.">0.87</td></tr><tr><th scope="row"><span class="hm-l">Model poisoning</span><span class="hm-s" aria-hidden="true">Poison</span></th><td style="--c:#c22726;--t:#ffffff" data-tip="Model poisoning × FedAvg: balanced accuracy 0.542 (−0.404 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.54</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Model poisoning × Equal weights: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.50</td><td style="--c:#fcb6ad;--t:#111111" data-tip="Model poisoning × Clipping: balanced accuracy 0.872 (−0.074 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.87</td><td style="--c:#ffd8d2;--t:#111111" data-tip="Model poisoning × Trimmed mean: balanced accuracy 0.921 (−0.025 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.92</td><td style="--c:#ffc3bb;--t:#111111" data-tip="Model poisoning × Median: balanced accuracy 0.893 (−0.053 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.89</td><td style="--c:#ffc0b7;--t:#111111" data-tip="Model poisoning × Krum: balanced accuracy 0.888 (−0.058 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.89</td></tr><tr><th scope="row"><span class="hm-l">Byzantine noise</span><span class="hm-s" aria-hidden="true">Noise</span></th><td style="--c:#ffebe8;--t:#111111" data-tip="Byzantine noise × FedAvg: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#fff0ee;--t:#111111" data-tip="Byzantine noise × Equal weights: balanced accuracy 0.942 (−0.004 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffebe8;--t:#111111" data-tip="Byzantine noise × Clipping: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffeeec;--t:#111111" data-tip="Byzantine noise × Trimmed mean: balanced accuracy 0.941 (−0.005 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffe7e3;--t:#111111" data-tip="Byzantine noise × Median: balanced accuracy 0.936 (−0.010 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#f9ada4;--t:#111111" data-tip="Byzantine noise × Krum: balanced accuracy 0.856 (−0.090 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.86</td></tr><tr><th scope="row"><span class="hm-l">Backdoor</span><span class="hm-s" aria-hidden="true">Backdoor</span></th><td style="--c:#fff4f2;--t:#111111" data-tip="Backdoor × FedAvg: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fcfcfc;--t:#111111" data-tip="Backdoor × Equal weights: balanced accuracy 0.946 (+0.000 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.95</td><td style="--c:#fff7f6;--t:#111111" data-tip="Backdoor × Clipping: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fff7f6;--t:#111111" data-tip="Backdoor × Trimmed mean: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fff4f2;--t:#111111" data-tip="Backdoor × Median: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#febcb4;--t:#111111" data-tip="Backdoor × Krum: balanced accuracy 0.883 (−0.063 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.88</td></tr><tr><th scope="row"><span class="hm-l">Count inflation + poisoning</span><span class="hm-s" aria-hidden="true">Inflate</span></th><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × FedAvg: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × Equal weights: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × Clipping: balanced accuracy 0.499 (−0.447 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#ffd8d2;--t:#111111" data-tip="Count inflation + poisoning × Trimmed mean: balanced accuracy 0.921 (−0.025 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.92</td><td style="--c:#ffc3bb;--t:#111111" data-tip="Count inflation + poisoning × Median: balanced accuracy 0.893 (−0.053 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.89</td><td style="--c:#ffc0b7;--t:#111111" data-tip="Count inflation + poisoning × Krum: balanced accuracy 0.888 (−0.058 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.89</td></tr></tbody></table><div class="hm-key" aria-hidden="true"><span class="hm-key-bar" style="background:linear-gradient(90deg, #fcfcfc 0.0%, #ffc1b9 12.5%, #f6a298 25.0%, #ec887d 37.5%, #e27167 50.0%, #d85b52 62.5%, #ce463e 75.0%, #c42e2b 87.5%, #bb0916 100.0%)"></span><span class="hm-key-lo">0.946 · as good as no attack</span><span class="hm-key-hi">0.50 · chance</span></div></div>
+        <figcaption>Balanced accuracy for six attacks against six defenses, averaged over five datasets and five seeds, with 20% of clients malicious. From the paper’s run files.</figcaption>
+      </figure>
+    </article>
 
-<!-- Compare Projects spec matrix -->
-<section id="work" class="chapter bg-studio text-ink" data-theme="light" aria-labelledby="work-title">
-  <div class="wrap">
-    <div class="text-center">
-      <h2 id="work-title" class="chapter-title reveal">Compare the flagships.</h2>
-      <p class="lead reveal text-mute mt-6 mx-auto max-w-[36ch]" style="--d:120ms">Three projects. Three different problems. One standard: measure it, then ship it.</p>
-    </div>
-
-    <div class="compare reveal">
-      <div class="m-sticky">
-        <div class="m-pick">
-          <label class="sr-only" for="pickA">First project to compare</label>
-          <select class="pick" id="pickA">
-            <option value="0" selected>FedIDS-Bench</option>
-            <option value="1">Med Simplifier</option>
-            <option value="2">AI Dashboard</option>
-          </select>
-          <label class="sr-only" for="pickB">Second project to compare</label>
-          <select class="pick" id="pickB">
-            <option value="0">FedIDS-Bench</option>
-            <option value="1" selected>Med Simplifier</option>
-            <option value="2">AI Dashboard</option>
-          </select>
-        </div>
-        <div class="m-names" aria-hidden="true">
-          <span class="m-pill"></span><span>FedIDS-Bench</span><span>Medical Report Simplifier</span><span>Startup AI Dashboard</span>
-        </div>
+    <article class="project grid" aria-labelledby="p-kotoba">
+      <div class="project-text">
+        <p class="kicker">Web app</p>
+        <h3 id="p-kotoba">Kotoba Line</h3>
+        <p class="summary">A Japanese course in the browser: kana, spaced repetition, five games and graded reading, built on 5,298 words and 979 kanji from open data.</p>
+        <dl class="facts">
+          <dt>Detail</dt><dd>Every sentence is built from the same word table as the flashcards, and the build fails if a reading doesn’t match.</dd>
+          <dt>Stack</dt><dd>JavaScript modules, Python build pipeline</dd>
+        </dl>
+        <p class="links"><a class="ext" href="https://github.com/ram-kumar-kalimuthu/japanese_app">Source</a></p>
       </div>
-
-      <div id="matrix">
-        <div class="m-row m-head">
-          <div class="m-cell" data-p="0">
-            <div class="thumb glass" aria-hidden="true">
-              <svg viewBox="0 0 240 180" fill="none">
-                <g stroke="#86868B" stroke-width="1.5" stroke-dasharray="3 4">
-                  <line x1="120" y1="42" x2="120" y2="92"/><line x1="179" y1="76.5" x2="120" y2="92"/><line x1="156.4" y1="132.5" x2="120" y2="92"/><line x1="83.6" y1="132.5" x2="120" y2="92"/><line x1="61" y1="76.5" x2="120" y2="92"/>
-                </g>
-                <circle cx="120" cy="92" r="27" stroke="#86868B" stroke-width="1.5" stroke-dasharray="2 4" fill="#fff"/>
-                <circle cx="120" cy="92" r="15" fill="#1D1D1F"/>
-                <g stroke="#1D1D1F" stroke-width="2" fill="#fff">
-                  <circle cx="120" cy="42" r="9"/><circle cx="179" cy="76.5" r="9"/><circle cx="156.4" cy="132.5" r="9"/><circle cx="83.6" cy="132.5" r="9" stroke-dasharray="3 3"/><circle cx="61" cy="76.5" r="9"/>
-                </g>
-              </svg>
-            </div>
-            <h3 class="m-name">FedIDS-Bench</h3>
-            <p class="m-tag">A standardized benchmark for federated intrusion detection.</p>
-            <p class="mt-4"><a class="lnk text-[15px]" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></p>
-          </div>
-          <div class="m-cell" data-p="1">
-            <div class="thumb glass" aria-hidden="true">
-              <svg viewBox="0 0 240 180" fill="none">
-                <rect x="40" y="38" width="66" height="100" rx="9" stroke="#1D1D1F" stroke-width="2" fill="#fff"/>
-                <g stroke="#86868B" stroke-width="3" stroke-linecap="round">
-                  <line x1="51" y1="56" x2="95" y2="56"/><line x1="51" y1="66" x2="87" y2="66"/><line x1="51" y1="76" x2="93" y2="76"/><line x1="51" y1="86" x2="81" y2="86"/><line x1="51" y1="96" x2="95" y2="96"/><line x1="51" y1="106" x2="89" y2="106"/><line x1="51" y1="116" x2="75" y2="116"/>
-                </g>
-                <path d="M113 88h16m-6-6 6 6-6 6" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="136" y="38" width="66" height="100" rx="9" stroke="#1D1D1F" stroke-width="2" fill="#fff"/>
-                <g stroke="#1D1D1F" stroke-width="4" stroke-linecap="round">
-                  <line x1="148" y1="58" x2="188" y2="58"/><line x1="148" y1="73" x2="180" y2="73"/><line x1="148" y1="88" x2="185" y2="88"/>
-                </g>
-                <circle cx="186" cy="119" r="10" fill="#1D1D1F"/>
-                <path d="M181.5 119.2l3 3 6-6.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="m-name">Medical Report Simplifier</h3>
-            <p class="m-tag">Clinical jargon in. Plain language out. Entirely on-device.</p>
-            <p class="mt-4"><a class="lnk text-[15px]" href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></p>
-          </div>
-          <div class="m-cell" data-p="2">
-            <div class="thumb glass" aria-hidden="true">
-              <svg viewBox="0 0 240 180" fill="none">
-                <rect x="34" y="34" width="172" height="112" rx="11" stroke="#1D1D1F" stroke-width="2" fill="#fff"/>
-                <line x1="34" y1="52" x2="206" y2="52" stroke="#D2D2D7" stroke-width="1.5"/>
-                <g fill="#D2D2D7"><circle cx="45" cy="43" r="2.5"/><circle cx="53" cy="43" r="2.5"/><circle cx="61" cy="43" r="2.5"/></g>
-                <g fill="#86868B"><rect x="48" y="112" width="9" height="22" rx="2"/><rect x="61" y="100" width="9" height="34" rx="2"/><rect x="74" y="106" width="9" height="28" rx="2"/><rect x="87" y="90" width="9" height="44" rx="2"/></g>
-                <polygon points="150,100 166,86 182,74 194,66 194,94 182,96 166,99" fill="#E8E8ED"/>
-                <path d="M108 124 124 112 138 116 150 100" stroke="#1D1D1F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M150 100 166 92 182 85 194 80" stroke="#1D1D1F" stroke-width="2.25" stroke-linecap="round" stroke-dasharray="4 4"/>
-              </svg>
-            </div>
-            <h3 class="m-name">Startup AI Dashboard</h3>
-            <p class="m-tag">Analytics, prediction, NLP and forecasting in one deployable platform.</p>
-            <p class="mt-4"><a class="lnk text-[15px]" href="https://github.com/ram-kumar-kalimuthu/startup_ai_dashboard" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></p>
-          </div>
+      <figure class="project-figure fig rv">
+        <div class="shot-pair">
+          <div class="shot shot-main"><img src="assets/img/kotoba-home.webp" width="1600" height="1000" alt="Kotoba Line home screen: a train line from N5 to N2 showing words known per level, today’s reviews and new words, and tiles for kana, flashcards, games, grammar, reading, listening, speaking, kanji and dictionary." loading="lazy" decoding="async"></div>
+          <div class="shot shot-phone"><img src="assets/img/kotoba-card.webp" width="520" height="893" alt="A Kotoba Line flashcard showing the kanji 私 with the prompt Reading and meaning?" loading="lazy" decoding="async"></div>
         </div>
+        <figcaption>The N5 to N2 line and a flashcard, captured from the app.</figcaption>
+      </figure>
+    </article>
 
-        <div class="m-row">
-          <p class="m-label">Category</p>
-          <p class="m-cell m-text" data-p="0">Research benchmark</p>
-          <p class="m-cell m-text" data-p="1">Local LLM application</p>
-          <p class="m-cell m-text" data-p="2">Full-stack ML platform</p>
-        </div>
-
-        <div class="m-row">
-          <p class="m-label">Role</p>
-          <p class="m-cell m-text" data-p="0">Co-author, second of five. Maintains the open-source repository.</p>
-          <p class="m-cell m-text" data-p="1">Built the LLM pipeline, OCR ingestion and streaming interface.</p>
-          <p class="m-cell m-text" data-p="2">Built the platform. Co-authored the IEEE-format manuscript.</p>
-        </div>
-
-        <div class="m-row">
-          <p class="m-label">By the numbers</p>
-          <div class="m-cell" data-p="0">
-            <div class="stat"><p class="stat-num" data-count>2,475</p><p class="stat-cap">experiment runs in the paper grid</p></div>
-            <div class="stat"><p class="stat-num" data-count>5</p><p class="stat-cap">public intrusion datasets on one 31-feature core</p></div>
-            <div class="stat"><p class="stat-num" data-count>136</p><p class="stat-cap">automated tests</p></div>
-          </div>
-          <div class="m-cell" data-p="1">
-            <div class="stat"><p class="stat-num">0</p><p class="stat-cap">cloud API calls. Inference runs on localhost.</p></div>
-            <div class="stat"><p class="stat-num">2</p><p class="stat-cap">LLM roles: one rewrites, one audits</p></div>
-            <div class="stat"><p class="stat-num">Grade 8</p><p class="stat-cap">target reading level, scored with Flesch–Kincaid</p></div>
-          </div>
-          <div class="m-cell" data-p="2">
-            <div class="stat"><p class="stat-num" data-count>11</p><p class="stat-cap">REST endpoints</p></div>
-            <div class="stat"><p class="stat-num">5</p><p class="stat-cap">modules: analytics, prediction, NLP, forecasting, plain-English query</p></div>
-            <div class="stat"><p class="stat-num">1</p><p class="stat-cap">command to deploy with Docker Compose</p></div>
-          </div>
-        </div>
-
-        <div class="m-row">
-          <p class="m-label">Built with</p>
-          <ul class="m-cell m-list" data-p="0"><li>PyTorch</li><li>FedAvg, FedProx, FedAdam</li><li>Krum, median, trimmed mean</li><li>scikit-learn, pandas</li><li>pytest</li></ul>
-          <ul class="m-cell m-list" data-p="1"><li>Llama 3.2 via Ollama</li><li>LangChain</li><li>Tesseract OCR, PyMuPDF</li><li>Streamlit</li><li>textstat</li></ul>
-          <ul class="m-cell m-list" data-p="2"><li>FastAPI, Pydantic</li><li>Streamlit</li><li>scikit-learn, statsmodels</li><li>VADER sentiment</li><li>SQLAlchemy, SQLite</li><li>Docker Compose</li></ul>
-        </div>
-
-        <div class="m-row">
-          <p class="m-label">Status</p>
-          <p class="m-cell m-text" data-p="0">2026 · Research paper</p>
-          <p class="m-cell m-text" data-p="1">2026 · Prototype</p>
-          <p class="m-cell m-text" data-p="2">2026 · Manuscript</p>
-        </div>
-
-        <div class="m-row">
-          <p class="m-label">Deep dive</p>
-          <div class="m-cell" data-p="0"><button type="button" class="btn btn-sm dd-btn" data-dd="0" aria-expanded="false" aria-controls="drawer"><span class="dd-txt">Open</span> <svg class="dd-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="sr-only"> FedIDS-Bench deep dive</span></button></div>
-          <div class="m-cell" data-p="1"><button type="button" class="btn btn-sm dd-btn" data-dd="1" aria-expanded="false" aria-controls="drawer"><span class="dd-txt">Open</span> <svg class="dd-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="sr-only"> Medical Report Simplifier deep dive</span></button></div>
-          <div class="m-cell" data-p="2"><button type="button" class="btn btn-sm dd-btn" data-dd="2" aria-expanded="false" aria-controls="drawer"><span class="dd-txt">Open</span> <svg class="dd-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="sr-only"> Startup AI Dashboard deep dive</span></button></div>
-        </div>
+    <article class="project grid" aria-labelledby="p-startup">
+      <div class="project-text">
+        <p class="kicker">Full-stack ML platform · 2026</p>
+        <h3 id="p-startup">Startup AI Dashboard</h3>
+        <p class="summary">Analytics, success prediction, pitch analysis and sector forecasts in one platform that comes up with a single <code>docker compose up</code>.</p>
+        <dl class="facts">
+          <dt>Role</dt><dd>Built the platform; co-authored the IEEE-format manuscript</dd>
+          <dt>Stack</dt><dd>FastAPI, Streamlit, scikit-learn, statsmodels, SQLite</dd>
+        </dl>
+        <p class="links"><a class="ext" href="https://github.com/ram-kumar-kalimuthu/startup_ai_dashboard">Source</a></p>
       </div>
-
-      <!-- Deep-dive drawer -->
-      <div class="drawer" id="drawer">
-        <div class="drawer-inner">
-          <article class="dd-panel" data-panel="0" aria-labelledby="dd0-t" hidden>
-            <div class="dd-head">
-              <div><p class="dd-h">Deep dive</p><h3 id="dd0-t" class="chapter-title text-[clamp(2rem,5vw,3rem)]!">FedIDS-Bench</h3></div>
-              <button type="button" class="dd-close" data-dd-close aria-label="Close deep dive"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-            </div>
-            <div class="dd-grid">
-              <div>
-                <p class="dd-h">The problem</p>
-                <p class="dd-p">Federated intrusion-detection results are hard to compare. Scalers get fit before the split, heterogeneity is synthetic, threats are tested one at a time without defenses, and edge costs are typed in rather than measured.</p>
-              </div>
-              <div>
-                <p class="dd-h">What we built</p>
-                <ul class="dd-ul">
-                  <li>Five public corpora (UNSW-NB15, CICIDS2017, CSE-CIC-IDS2018, IoT-23, ToN_IoT) mapped onto one harmonized 31-feature flow core.</li>
-                  <li>Leakage control: de-duplication before splitting, scalers fit on training rows only, and a content-hashed tune and report split.</li>
-                  <li>FedAvg, FedProx and FedAdam under IID, Dirichlet label-skew and Pareto quantity-skew partitions.</li>
-                  <li>Label flipping, model poisoning, Byzantine noise, backdoors and sample-count spoofing, tested against five robust aggregators.</li>
-                  <li>Edge cost (parameters, FLOPs, latency, energy, traffic) computed from the trained model, not assumed.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="dd-foot">
-              <p class="dd-note">Every number in the paper regenerates from run files with <span class="text-ink">make reproduce</span>, and the report generator lists negative findings first.</p>
-              <a class="lnk text-[17px]" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="dd-panel" data-panel="1" aria-labelledby="dd1-t" hidden>
-            <div class="dd-head">
-              <div><p class="dd-h">Deep dive</p><h3 id="dd1-t" class="chapter-title text-[clamp(2rem,5vw,3rem)]!">Medical Report Simplifier</h3></div>
-              <button type="button" class="dd-close" data-dd-close aria-label="Close deep dive"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-            </div>
-            <div class="dd-grid">
-              <div>
-                <p class="dd-h">The problem</p>
-                <p class="dd-p">Clinical reports are written for clinicians. Abbreviations, reference ranges and negations like “no evidence of” are easy for a patient to misread.</p>
-              </div>
-              <div>
-                <p class="dd-h">What I built</p>
-                <ul class="dd-ul">
-                  <li>PDF ingestion with PyMuPDF, falling back to Tesseract OCR when a page is scanned.</li>
-                  <li>Llama 3.2 (3B) through Ollama and LangChain rewrites the report in plain language, streamed live into a Streamlit interface.</li>
-                  <li>A second, auditor prompt checks for dropped findings, flipped negations and invented advice, and triggers a refinement pass when it fails.</li>
-                  <li>Flesch–Kincaid grade scoring before and after, then a shareable PDF export.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="dd-foot">
-              <p class="dd-note">Everything runs on localhost: no report leaves the machine and there is no per-request API cost. A prototype for patient education, not a medical device.</p>
-              <a class="lnk text-[17px]" href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="dd-panel" data-panel="2" aria-labelledby="dd2-t" hidden>
-            <div class="dd-head">
-              <div><p class="dd-h">Deep dive</p><h3 id="dd2-t" class="chapter-title text-[clamp(2rem,5vw,3rem)]!">Startup AI Dashboard</h3></div>
-              <button type="button" class="dd-close" data-dd-close aria-label="Close deep dive"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-            </div>
-            <div class="dd-grid">
-              <div>
-                <p class="dd-h">The problem</p>
-                <p class="dd-p">Startup data is scattered, and most dashboards stop at charts. Analysts need prediction, text signals and forecasts in the same place.</p>
-              </div>
-              <div>
-                <p class="dd-h">What I built</p>
-                <ul class="dd-ul">
-                  <li>A FastAPI backend with 11 REST endpoints and a five-page Streamlit front end.</li>
-                  <li>A startup success predictor using scikit-learn’s GradientBoostingClassifier.</li>
-                  <li>Pitch analysis with VADER sentiment and keyword scoring.</li>
-                  <li>Sector forecasts with Holt-Winters exponential smoothing and confidence intervals.</li>
-                  <li>SQLite through SQLAlchemy, fed by BeautifulSoup scraping with a synthetic-data fallback.</li>
-                  <li>Plain-English questions over the data, with optional local LLM support through Ollama.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="dd-foot">
-              <p class="dd-note">One command, <span class="text-ink">docker compose up</span>, brings up the API and the dashboard. Written up as an IEEE-format manuscript with four co-authors.</p>
-              <a class="lnk text-[17px]" href="https://github.com/ram-kumar-kalimuthu/startup_ai_dashboard" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <!-- Also shipped -->
-    <div class="also">
-      <h3 class="reveal text-[clamp(28px,4vw,40px)] font-bold tracking-[-0.03em] leading-[1.1] text-ink">Also shipped.</h3>
-      <div class="also-grid">
-        <article class="card glass reveal" style="--d:0ms">
-          <h4>Skin-Scan AI</h4>
-          <p>A Flask app serving a Keras CNN trained on HAM10000’s seven lesion classes, with a chat-style interface.</p>
-          <p class="card-tech">TensorFlow · Keras · Flask</p>
-          <a class="lnk" href="https://github.com/ram-kumar-kalimuthu/skin-disease-prediction" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="card glass reveal" style="--d:80ms">
-          <h4>Virtual Keyboard &amp; Mouse</h4>
-          <p>Touchless typing and cursor control from a webcam, with dwell typing, word prediction and gesture mode switching.</p>
-          <p class="card-tech">OpenCV · MediaPipe · PyAutoGUI</p>
-          <a class="lnk" href="https://github.com/ram-kumar-kalimuthu/virtual-keyboard-and-mouse-using-cv" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="card glass reveal" style="--d:160ms">
-          <h4>Kotoba Line</h4>
-          <p>A Japanese course in the browser: kana, spaced repetition, five games and graded reading, built on 5,298 words and 979 kanji from open data.</p>
-          <p class="card-tech">JavaScript · Python build pipeline</p>
-          <a class="lnk" href="https://github.com/ram-kumar-kalimuthu/japanese_app" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="card glass reveal" style="--d:240ms">
-          <h4>Flood Early Warning</h4>
-          <p>An ESP32 water-level monitor with an ultrasonic sensor, three-level alerts and MQTT telemetry, simulated in Wokwi.</p>
-          <p class="card-tech">ESP32 · C++ · MQTT</p>
-          <a class="lnk" href="https://github.com/ram-kumar-kalimuthu/IoT-Flood-Monitoring-System" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-    </div>
+      <figure class="project-figure fig rv">
+        <div class="fig-panel"><div class="dg dg-stack" role="img" aria-label="Architecture. A Streamlit front end with five pages calls a FastAPI backend with 11 REST endpoints. The backend runs five modules: analytics, a success predictor, pitch analysis, sector forecasts and plain-English questions. They read a SQLite database, filled by web scraping with a synthetic-data fallback. One docker compose command starts everything.">
+  <p class="dg-frame-label">One command: <code>docker compose up</code></p>
+  <div class="dg-node dg-mid"><span class="dg-t">Streamlit front end</span><span class="dg-s">Five pages</span></div>
+  <span class="dg-down" aria-hidden="true"></span>
+  <div class="dg-node dg-mid"><span class="dg-t">FastAPI backend</span><span class="dg-s">11 REST endpoints</span></div>
+  <span class="dg-down" aria-hidden="true"></span>
+  <div class="dg-row">
+    <div class="dg-node"><span class="dg-t">Analytics</span><span class="dg-s">Funding trends, sectors, maps</span></div>
+    <div class="dg-node"><span class="dg-t">Predictor</span><span class="dg-s">Gradient-boosted success model</span></div>
+    <div class="dg-node"><span class="dg-t">Pitch analysis</span><span class="dg-s">VADER sentiment, keyword scores</span></div>
+    <div class="dg-node"><span class="dg-t">Forecasts</span><span class="dg-s">Holt-Winters with confidence bands</span></div>
+    <div class="dg-node"><span class="dg-t">Ask the data</span><span class="dg-s">Plain English, optional Ollama</span></div>
   </div>
-</section>
+  <span class="dg-down" aria-hidden="true"></span>
+  <div class="dg-node dg-mid dg-store"><span class="dg-t">SQLite via SQLAlchemy</span><span class="dg-s">Scraped with BeautifulSoup, synthetic fallback</span></div>
+</div></div>
+        <figcaption>How the platform fits together, redrawn from the manuscript’s architecture figure.</figcaption>
+      </figure>
+    </article>
 
-<!-- Tech Specs résumé drawer -->
-<section id="specs" class="chapter bg-white text-ink" data-theme="light" aria-labelledby="specs-title">
-  <div class="wrap">
-    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-      <div>
-        <h2 id="specs-title" class="chapter-title reveal">Tech Specs</h2>
-        <p class="lead reveal text-mute mt-4" style="--d:120ms">Ram Kumar K. AI &amp; Data Science, class of 2027.</p>
+    <article class="project grid" aria-labelledby="p-med">
+      <div class="project-text">
+        <p class="kicker">Local LLM application · 2026</p>
+        <h3 id="p-med">Medical Report Simplifier</h3>
+        <p class="summary">Rewrites a clinical report in plain language on the reader’s own machine, then a second prompt audits the rewrite for dropped findings and flipped negations.</p>
+        <dl class="facts">
+          <dt>Role</dt><dd>Built the LLM pipeline, OCR ingestion and streaming interface</dd>
+          <dt>Stack</dt><dd>Llama 3.2 via Ollama, LangChain, Tesseract, PyMuPDF, Streamlit</dd>
+          <dt>Note</dt><dd>A prototype for patient education, not a medical device</dd>
+        </dl>
+        <p class="links"><a class="ext" href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA">Source</a></p>
       </div>
-      <div class="reveal" style="--d:200ms"><a class="btn" href="Ram_Kumar_K_Resume.pdf" download>Download résumé <span class="text-[14px] opacity-80">PDF</span></a></div>
-    </div>
+      <figure class="project-figure fig rv">
+        <div class="fig-panel"><div class="dg dg-flow" role="img" aria-label="Pipeline. A report PDF has its text extracted with PyMuPDF, or Tesseract OCR for scanned pages. Llama 3.2 rewrites it in plain language through Ollama and LangChain, streamed live. A second prompt audits the rewrite for dropped findings, flipped negations and invented advice, and sends it back for another pass if a check fails. The result is scored with Flesch-Kincaid before and after, then exported as a PDF. Everything runs on localhost.">
+  <div class="dg-node f-pdf"><span class="dg-t">Report PDF</span><span class="dg-s">Typed or scanned</span></div>
+  <span class="dg-right f-a1" aria-hidden="true"></span>
+  <div class="dg-node f-ext"><span class="dg-t">Extract</span><span class="dg-s">PyMuPDF, Tesseract OCR for scans</span></div>
+  <span class="dg-right f-a2" aria-hidden="true"></span>
+  <div class="dg-node f-rw"><span class="dg-t">Rewrite</span><span class="dg-s">Llama 3.2 3B via Ollama and LangChain, streamed</span></div>
+  <span class="dg-loop f-a3" aria-hidden="true"><span class="dg-down"></span><span class="dg-up"></span><span class="dg-loop-label">Fails a check: rewrite again</span></span>
+  <div class="dg-node f-aud dg-hot"><span class="dg-t">Audit</span><span class="dg-s">Second prompt checks for dropped findings, flipped negations, invented advice</span></div>
+  <span class="dg-left f-a4" aria-hidden="true"></span>
+  <div class="dg-node f-sc"><span class="dg-t">Score</span><span class="dg-s">Flesch–Kincaid grade, before and after</span></div>
+  <span class="dg-left f-a5" aria-hidden="true"></span>
+  <div class="dg-node f-ex"><span class="dg-t">Export</span><span class="dg-s">Shareable PDF</span></div>
+  <p class="dg-frame-label f-note">Runs on localhost. No report leaves the machine.</p>
+</div></div>
+        <figcaption>A report’s path through the pipeline. Nothing goes to a cloud API.</figcaption>
+      </figure>
+    </article>
+  </section>
 
-    <div class="spec-sheet reveal">
-      <div class="spec-row">
-        <h3>Focus</h3>
-        <p class="spec-text mt-0!">LLM and agent pipelines, transformer fine-tuning and applied deep learning, plus the backend and frontend systems that put them in front of people.</p>
-      </div>
-      <div class="spec-row">
-        <h3>Experience</h3>
-        <div class="spec-items">
-          <div>
-            <p class="spec-title">Full-Stack Development Intern</p>
-            <p class="spec-meta">Better Tomorrow · 2025</p>
-            <p class="spec-text">Owned backend API design and database architecture on a MERN stack, working in an Agile team with daily Git and GitHub reviews.</p>
-          </div>
-        </div>
-      </div>
-      <div class="spec-row">
-        <h3>Education</h3>
-        <div class="spec-items">
-          <div>
-            <p class="spec-title">B.Tech, Artificial Intelligence and Data Science</p>
-            <p class="spec-meta">Sri Eshwar College of Engineering · 2023–2027</p>
-          </div>
-          <div>
-            <p class="spec-title">BS in Data Science, Foundation level</p>
-            <p class="spec-meta">Indian Institute of Technology Madras · 2023–2025</p>
-          </div>
-        </div>
-      </div>
-      <div class="spec-row">
-        <h3>Toolkit</h3>
-        <div class="toolkit">
-          <div><h4>Programming</h4><p>Python (advanced), TypeScript, JavaScript, Java, C, C++</p></div>
-          <div><h4>LLM and GenAI</h4><p>LangChain, Llama 3.2 via Ollama, multi-agent pipelines, Hugging Face Transformers (BERT and RoBERTa fine-tuning), Tesseract OCR</p></div>
-          <div><h4>ML and deep learning</h4><p>PyTorch, TensorFlow and Keras, scikit-learn, statsmodels, OpenCV, MediaPipe, pandas, NumPy</p></div>
-          <div><h4>Backend and APIs</h4><p>FastAPI, Flask, Node.js and Express, REST API design, SQLAlchemy, MySQL, SQLite</p></div>
-          <div><h4>Frontend</h4><p>React, TypeScript, Tailwind CSS, Streamlit</p></div>
-          <div><h4>Tools and DevOps</h4><p>Docker, Docker Compose, Git, GitHub, BeautifulSoup</p></div>
-        </div>
-      </div>
+  <section class="wrap section" aria-labelledby="more-title">
+    <div class="section-head"><h2 id="more-title">Also built</h2><p>Smaller projects with public source</p></div>
+    <ul class="index-list">
+      <li><h3>Skin-Scan AI</h3><p>A Flask app serving a Keras CNN trained on HAM10000’s seven lesion classes, with a chat-style interface.</p><span class="stack">TensorFlow, Keras, Flask</span><a class="src ext" href="https://github.com/ram-kumar-kalimuthu/skin-disease-prediction" aria-label="Skin-Scan AI source on GitHub">Source</a></li>
+      <li><h3>Virtual Keyboard &amp; Mouse</h3><p>Touchless typing and cursor control from a webcam, with dwell typing, word prediction and gesture mode switching.</p><span class="stack">OpenCV, MediaPipe, PyAutoGUI</span><a class="src ext" href="https://github.com/ram-kumar-kalimuthu/virtual-keyboard-and-mouse-using-cv" aria-label="Virtual Keyboard and Mouse source on GitHub">Source</a></li>
+      <li><h3>Flood Early Warning</h3><p>An ESP32 water-level monitor with an ultrasonic sensor, three-level alerts and MQTT telemetry, simulated in Wokwi.</p><span class="stack">ESP32, C++, MQTT</span><a class="src ext" href="https://github.com/ram-kumar-kalimuthu/IoT-Flood-Monitoring-System" aria-label="Flood Early Warning source on GitHub">Source</a></li>
+    </ul>
+  </section>
 
-      <div class="drawer" id="spec-more">
-        <div class="drawer-inner">
-          <div class="spec-row">
+  <section class="wrap section" id="about" aria-labelledby="about-title">
+    <div class="section-head"><h2 id="about-title">About</h2><p><a class="arrow" href="Ram_Kumar_K_Resume.pdf">Full résumé (PDF)</a></p></div>
+    <div class="grid" style="margin-top:clamp(32px,5vh,56px)">
+      <div class="about-body">
+        <p class="about-lede">I’m in the class of 2027 for a B.Tech in AI and Data Science at Sri Eshwar College of Engineering, and I’ve completed the foundation level of IIT Madras’s BS in Data Science. I work on LLM and agent pipelines, transformer fine-tuning and applied deep learning, and on the backends and interfaces that put them in front of people.</p>
+        <div class="about-grid">
+          <div>
+            <h3>Experience</h3>
+            <p>Full-Stack Development Intern<span class="meta">Better Tomorrow · 2025</span></p>
+            <p style="margin-top:8px">Owned backend API design and database architecture on a MERN stack, in an Agile team with daily Git and GitHub reviews.</p>
+          </div>
+          <div>
             <h3>Research</h3>
-            <div class="spec-items">
-              <div>
-                <p class="spec-title">FedIDS-Bench</p>
-                <p class="spec-meta">Co-author · 2026</p>
-                <p class="spec-text">A standardized cross-dataset, cross-algorithm and cross-threat-model benchmark for federated intrusion detection.</p>
-              </div>
-              <div>
-                <p class="spec-title">AI Startup Ecosystem Intelligence Dashboard</p>
-                <p class="spec-meta">Co-author · 2026</p>
-                <p class="spec-text">An IEEE-format manuscript on one platform for analytics, prediction, NLP and forecasting.</p>
-              </div>
-            </div>
+            <ul>
+              <li><a href="work/fedids-bench/">FedIDS-Bench</a><span class="meta">Co-author · 2026</span></li>
+              <li>AI Startup Ecosystem Intelligence Dashboard<span class="meta">Co-author, IEEE-format manuscript · 2026</span></li>
+            </ul>
           </div>
-          <div class="spec-row">
+          <div>
             <h3>Languages</h3>
-            <div class="spec-items">
-              <div>
-                <p class="spec-title">English</p>
-                <p class="spec-text mt-1!">IELTS Academic, Band 8 (2026)</p>
-              </div>
-              <div>
-                <p class="spec-title">Japanese</p>
-                <p class="spec-text mt-1!">JLPT N5 certified (2025). NAT-TEST 3Q passed (2026). Duolingo Japanese score 130. Preparing for JLPT N2.</p>
-              </div>
-            </div>
+            <ul>
+              <li>English<span class="meta">IELTS Academic, Band 8 (2026)</span></li>
+              <li>Japanese<span class="meta">JLPT N5 (2025), NAT-TEST 3Q (2026), Duolingo score 130. Preparing for JLPT N2.</span></li>
+            </ul>
           </div>
-          <div class="spec-row">
+          <div>
             <h3>Certifications</h3>
-            <div class="spec-items">
-              <div><p class="spec-title">AI Agent Fundamentals</p><p class="spec-meta">KodeKloud · 2026</p></div>
-              <div><p class="spec-title">Affective Computing</p><p class="spec-meta">NPTEL · 2026</p></div>
-              <div><p class="spec-title">GenAI: Common Use Cases and Solutions</p><p class="spec-meta">IIT Madras</p></div>
-              <div><p class="spec-title">Workshops</p><p class="spec-meta">IIT Madras · Interpretable ML, Geometric Deep Learning for Graphs, Gene Expression Data Analysis</p></div>
-            </div>
+            <ul>
+              <li>AI Agent Fundamentals<span class="meta">KodeKloud · 2026</span></li>
+              <li>Affective Computing<span class="meta">NPTEL · 2026</span></li>
+              <li>GenAI: Common Use Cases and Solutions<span class="meta">IIT Madras</span></li>
+              <li>Workshops<span class="meta">IIT Madras · Interpretable ML, Geometric Deep Learning for Graphs, Gene Expression Data Analysis</span></li>
+            </ul>
+          </div>
+          <div style="grid-column:1/-1">
+            <h3>Toolkit</h3>
+            <p>Python, TypeScript, JavaScript, Java, C and C++. PyTorch, TensorFlow and Keras, scikit-learn, statsmodels, Hugging Face Transformers (BERT and RoBERTa fine-tuning), OpenCV and MediaPipe. LangChain, Llama 3.2 via Ollama and multi-agent pipelines. FastAPI, Flask, Node.js and Express, React, Tailwind CSS and Streamlit, on SQLAlchemy, MySQL and SQLite. Docker, Docker Compose, Git and BeautifulSoup.</p>
           </div>
         </div>
       </div>
     </div>
-    <button type="button" class="spec-toggle" id="spec-toggle" aria-expanded="false" aria-controls="spec-more">
-      <span>Show all specs</span>
-      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</section>
+  </section>
+
+  <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+    <div class="grid">
+      <h2 class="contact-line" id="contact-title">Email is the best way to reach me: <a href="mailto:ramkumar.k2023ai-ds@sece.ac.in">ramkumar.k2023ai-ds@sece.ac.in</a></h2>
+      <div class="contact-actions">
+        <button class="btn" type="button" data-copy="ramkumar.k2023ai-ds@sece.ac.in">Copy email</button>
+        <a class="ext" href="https://github.com/ram-kumar-kalimuthu">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a>
+        <a href="Ram_Kumar_K_Resume.pdf">Résumé (PDF)</a>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- Footer CTA -->
-<footer id="contact" class="chapter bg-studio text-ink text-center" data-theme="light" aria-labelledby="contact-title">
-  <div class="wrap">
-    <h2 id="contact-title" class="chapter-title reveal">Let’s engineer<br>the next one.</h2>
-    <p class="lead reveal text-mute mt-6 mx-auto max-w-[34ch]" style="--d:120ms">Have a problem worth measuring? I’d like to hear about it.</p>
-    <div class="reveal mt-10 flex flex-col items-center gap-4" style="--d:200ms">
-      <button type="button" class="btn" id="copy-email" data-email="ramkumar.k2023ai-ds@sece.ac.in">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke="currentColor" stroke-width="1.5"/></svg>
-        <span class="copy-label">Copy email</span>
-      </button>
-      <a class="lnk text-[17px] break-all" id="email-text" href="mailto:ramkumar.k2023ai-ds@sece.ac.in">ramkumar.k2023ai-ds@sece.ac.in</a>
-      <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
-    </div>
-    <ul class="socials reveal" style="--d:260ms">
-      <li><a class="lnk" href="https://github.com/ram-kumar-kalimuthu" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
-      <li><a class="lnk" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
-    </ul>
-    <div class="fine">
-      <p>© 2026 Ram Kumar K.</p>
-      <p>Built with Tailwind CSS, Three.js, GSAP, Lenis and vanilla JavaScript.</p>
-    </div>
-  </div>
+<footer class="site-foot">
+  <div class="wrap"><span>© 2026 Ram Kumar K</span><span>Set in Schibsted Grotesk</span></div>
 </footer>
-
 </body>
 </html>

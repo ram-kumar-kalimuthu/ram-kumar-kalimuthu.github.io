@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FedIDS-Bench · Ram Kumar K</title>
+<meta name="description" content="FedIDS-Bench, a benchmark for federated intrusion detection: which defenses hold when clients attack, measured over 2,475 runs on five public datasets. Case study by co-author Ram Kumar K.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FedIDS-Bench · Ram Kumar K">
+<meta property="og:description" content="Which defenses keep a federated intrusion detector working when some of its clients are attackers?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='36' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../fedids-sim.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="../../assets/site.js"></script>
+<script type="module" src="../../fedids-sim.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="../../" aria-label="Ram Kumar K, home">Ram Kumar K</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact" class="hide-sm">Contact</a>
+      <a class="pdf" href="../../Ram_Kumar_K_Resume.pdf">Résumé <small>PDF</small></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="wrap cs-head">
+    <a class="back" href="../../#work">All work</a>
+    <p class="cs-kicker">Research paper and open-source benchmark · 2026</p>
+    <h1 class="cs-title">FedIDS-Bench</h1>
+    <div class="grid"><p class="cs-dek">Federated learning lets organizations train one intrusion detector without pooling their network traffic. It also lets any participant poison the shared model. We built a benchmark to measure which defenses actually hold, and ran 2,475 experiments on five public datasets.</p></div>
+    <dl class="cs-facts">
+      <div><dt>My role</dt><dd>Second of five authors</dd></div>
+      <div><dt>Authors</dt><dd>Sowmiya S. (corresponding), Ram Kumar K., Rahgul S. A., Naveen Kumar R., Ranjan Kumar S. M.</dd></div>
+      <div><dt>Built with</dt><dd>Python, PyTorch, scikit-learn, pandas, pytest</dd></div>
+      <div><dt>Links</dt><dd><a class="ext" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench">Source on GitHub</a><br><a class="ext" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench/blob/main/paper/supplement.pdf">Supplementary material</a></dd></div>
+    </dl>
+  </header>
+
+  <section class="wrap cs-lead" aria-label="Main result">
+    <figure class="fig rv">
+      <div class="fig-panel"><table class="hm"><caption class="sr-only">Balanced accuracy for each attack and defense. 0.5 is chance.</caption><thead><tr><th scope="col" class="hm-corner"><span class="sr-only">Attack</span><span aria-hidden="true">Attack ↓ / defense →</span></th><th scope="col"><span class="hm-l">FedAvg</span><span class="hm-s" aria-hidden="true">Avg</span></th><th scope="col"><span class="hm-l">Equal weights</span><span class="hm-s" aria-hidden="true">Equal</span></th><th scope="col"><span class="hm-l">Clipping</span><span class="hm-s" aria-hidden="true">Clip</span></th><th scope="col"><span class="hm-l">Trimmed mean</span><span class="hm-s" aria-hidden="true">Trim</span></th><th scope="col"><span class="hm-l">Median</span><span class="hm-s" aria-hidden="true">Med.</span></th><th scope="col"><span class="hm-l">Krum</span><span class="hm-s" aria-hidden="true">Krum</span></th></tr></thead><tbody><tr><th scope="row"><span class="hm-l">No attack</span><span class="hm-s" aria-hidden="true">None</span><span class="sr-only">, no malicious clients</span></th><td style="--c:#fcfcfc;--t:#111111" data-tip="No attack × FedAvg: balanced accuracy 0.946 (+0.000 against unattacked FedAvg). No malicious clients.">0.95</td><td style="--c:#fcfcfc;--t:#111111" data-tip="No attack × Equal weights: balanced accuracy 0.947 (+0.001 against unattacked FedAvg). No malicious clients.">0.95</td><td style="--c:#fff7f6;--t:#111111" data-tip="No attack × Clipping: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fff7f6;--t:#111111" data-tip="No attack × Trimmed mean: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fff4f2;--t:#111111" data-tip="No attack × Median: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fdbbb3;--t:#111111" data-tip="No attack × Krum: balanced accuracy 0.881 (−0.065 against unattacked FedAvg). No malicious clients.">0.88</td></tr><tr><th scope="row"><span class="hm-l">Label flip</span><span class="hm-s" aria-hidden="true">Flip</span><span class="sr-only">, 20% of clients flip their labels</span></th><td style="--c:#f6a399;--t:#111111" data-tip="Label flip × FedAvg: balanced accuracy 0.837 (−0.109 against unattacked FedAvg). 20% of clients flip their labels.">0.84</td><td style="--c:#faafa6;--t:#111111" data-tip="Label flip × Equal weights: balanced accuracy 0.860 (−0.086 against unattacked FedAvg). 20% of clients flip their labels.">0.86</td><td style="--c:#f9ada4;--t:#111111" data-tip="Label flip × Clipping: balanced accuracy 0.856 (−0.090 against unattacked FedAvg). 20% of clients flip their labels.">0.86</td><td style="--c:#ffebe8;--t:#111111" data-tip="Label flip × Trimmed mean: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients flip their labels.">0.94</td><td style="--c:#ffe1dd;--t:#111111" data-tip="Label flip × Median: balanced accuracy 0.931 (−0.015 against unattacked FedAvg). 20% of clients flip their labels.">0.93</td><td style="--c:#fcb4ab;--t:#111111" data-tip="Label flip × Krum: balanced accuracy 0.869 (−0.077 against unattacked FedAvg). 20% of clients flip their labels.">0.87</td></tr><tr><th scope="row"><span class="hm-l">Model poisoning</span><span class="hm-s" aria-hidden="true">Poison</span><span class="sr-only">, 20% of clients scale a poisoned update, γ = 5</span></th><td style="--c:#c22726;--t:#ffffff" data-tip="Model poisoning × FedAvg: balanced accuracy 0.542 (−0.404 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.54</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Model poisoning × Equal weights: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.50</td><td style="--c:#fcb6ad;--t:#111111" data-tip="Model poisoning × Clipping: balanced accuracy 0.872 (−0.074 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.87</td><td style="--c:#ffd8d2;--t:#111111" data-tip="Model poisoning × Trimmed mean: balanced accuracy 0.921 (−0.025 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.92</td><td style="--c:#ffc3bb;--t:#111111" data-tip="Model poisoning × Median: balanced accuracy 0.893 (−0.053 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.89</td><td style="--c:#ffc0b7;--t:#111111" data-tip="Model poisoning × Krum: balanced accuracy 0.888 (−0.058 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.89</td></tr><tr><th scope="row"><span class="hm-l">Byzantine noise</span><span class="hm-s" aria-hidden="true">Noise</span><span class="sr-only">, 20% of clients send Gaussian noise, σ = 1</span></th><td style="--c:#ffebe8;--t:#111111" data-tip="Byzantine noise × FedAvg: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#fff0ee;--t:#111111" data-tip="Byzantine noise × Equal weights: balanced accuracy 0.942 (−0.004 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffebe8;--t:#111111" data-tip="Byzantine noise × Clipping: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffeeec;--t:#111111" data-tip="Byzantine noise × Trimmed mean: balanced accuracy 0.941 (−0.005 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffe7e3;--t:#111111" data-tip="Byzantine noise × Median: balanced accuracy 0.936 (−0.010 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#f9ada4;--t:#111111" data-tip="Byzantine noise × Krum: balanced accuracy 0.856 (−0.090 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.86</td></tr><tr><th scope="row"><span class="hm-l">Backdoor</span><span class="hm-s" aria-hidden="true">Backdoor</span><span class="sr-only">, 20% of clients plant a trigger in attack flows</span></th><td style="--c:#fff4f2;--t:#111111" data-tip="Backdoor × FedAvg: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fcfcfc;--t:#111111" data-tip="Backdoor × Equal weights: balanced accuracy 0.946 (+0.000 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.95</td><td style="--c:#fff7f6;--t:#111111" data-tip="Backdoor × Clipping: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fff7f6;--t:#111111" data-tip="Backdoor × Trimmed mean: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fff4f2;--t:#111111" data-tip="Backdoor × Median: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#febcb4;--t:#111111" data-tip="Backdoor × Krum: balanced accuracy 0.883 (−0.063 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.88</td></tr><tr><th scope="row"><span class="hm-l">Count inflation + poisoning</span><span class="hm-s" aria-hidden="true">Inflate</span><span class="sr-only">, 20% of clients claim a million samples and send a poisoned update</span></th><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × FedAvg: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × Equal weights: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × Clipping: balanced accuracy 0.499 (−0.447 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#ffd8d2;--t:#111111" data-tip="Count inflation + poisoning × Trimmed mean: balanced accuracy 0.921 (−0.025 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.92</td><td style="--c:#ffc3bb;--t:#111111" data-tip="Count inflation + poisoning × Median: balanced accuracy 0.893 (−0.053 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.89</td><td style="--c:#ffc0b7;--t:#111111" data-tip="Count inflation + poisoning × Krum: balanced accuracy 0.888 (−0.058 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.89</td></tr></tbody></table><div class="hm-key" aria-hidden="true"><span class="hm-key-bar" style="background:linear-gradient(90deg, #fcfcfc 0.0%, #ffc1b9 12.5%, #f6a298 25.0%, #ec887d 37.5%, #e27167 50.0%, #d85b52 62.5%, #ce463e 75.0%, #c42e2b 87.5%, #bb0916 100.0%)"></span><span class="hm-key-lo">0.946 · as good as no attack</span><span class="hm-key-hi">0.50 · chance</span></div></div>
+      <figcaption><strong>Figure 1.</strong> Balanced accuracy for every attack and defense, averaged over five datasets and five seeds, with 20% of clients malicious. Darker cells lost more accuracy against an unattacked FedAvg model (0.946); 0.50 is chance. Hover or focus a cell for the attack setup.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="c-problem">
+    <div class="grid">
+      <div class="chapter-label"><h2 id="c-problem">The problem</h2></div>
+      <div class="prose">
+        <p>Published results for federated intrusion detection are hard to compare. Scalers get fit before the train and test split, so test statistics leak into training. Differences between clients are simulated rather than measured. Attacks are tested one at a time, often with no defense to compare against. And edge costs, the latency and energy on a small device, are typed in rather than computed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="c-built">
+    <div class="grid">
+      <div class="chapter-label"><h2 id="c-built">What we built</h2></div>
+      <div class="prose">
+        <p>One pipeline that every experiment runs through, so any number in the paper can be compared with any other.</p>
+        <ul>
+          <li>Five public datasets (UNSW-NB15, CICIDS2017, CSE-CIC-IDS2018, IoT-23 and ToN_IoT) mapped onto one 31-feature flow core. A field a dataset doesn’t record becomes an explicit unknown, never an invented number.</li>
+          <li>Leakage control: de-duplication before splitting, scalers fit on training rows only, and a content-hashed split so rows used for tuning can never appear in a reported test set.</li>
+          <li>FedAvg, FedProx and FedAdam under even, label-skewed and quantity-skewed client partitions, each tuned on validation data by the same random search.</li>
+          <li>A threat engine with label flipping, model poisoning, Byzantine noise, backdoors and sample-count spoofing, against clipping, trimmed mean, median, Krum and equal client weights.</li>
+          <li>Every result as a mean with a 95% confidence interval over five seeds, reported next to the majority-class baseline.</li>
+        </ul>
+        <p>Every number, table and figure in the paper regenerates from run files with one command, <code>make reproduce</code>. The report generator refuses incomplete grids and writes a findings file that lists negative results first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="c-found">
+    <div class="grid">
+      <div class="chapter-label"><h2 id="c-found">What we found</h2><p class="label">Macro averages over five datasets and five seeds</p></div>
+      <div class="prose">
+        <h3 style="margin-top:0">Attacks that corrupt updates break FedAvg</h3>
+        <p>Plain FedAvg shrugs off moderate noise and backdoors, as far as accuracy goes. Model poisoning drops it to <span class="num">0.54</span> balanced accuracy, and poisoning combined with inflated sample counts to <span class="num">0.50</span>, which is chance. A trimmed mean holds both at <span class="num">0.92</span>. Clipping stops the poisoning on its own (<span class="num">0.87</span>) but not once the attacker also inflates its sample count (<span class="num">0.50</span>).</p>
+
+        <h3>Accuracy hides the backdoor</h3>
+        <p>Under the backdoor attack every defense keeps balanced accuracy between <span class="num">0.88</span> and <span class="num">0.95</span>, so that row of Figure 1 looks clean. The trigger still works: under five of the six rules, attack flows stamped with it are classified as benign 93 to 99% of the time. Krum is the exception at 62%, and it pays with the lowest clean accuracy of any rule (<span class="num">0.881</span>).</p>
+      </div>
+      <figure class="wide fig rv">
+        <div class="fig-panel"><ul class="bars" style="--bar:#e03935"><li data-tip="FedAvg: backdoor success 97.9% (95% CI ±2.1 points), balanced accuracy 0.944." tabindex="0"><span class="bars-name">FedAvg</span><span class="bars-track"><span class="bars-fill" style="--v:97.9%"></span></span><span class="bars-val">98%</span></li><li data-tip="Equal weights: backdoor success 99.4% (95% CI ±0.5 points), balanced accuracy 0.946." tabindex="0"><span class="bars-name">Equal weights</span><span class="bars-track"><span class="bars-fill" style="--v:99.4%"></span></span><span class="bars-val">99%</span></li><li data-tip="Clipping: backdoor success 96.1% (95% CI ±8.6 points), balanced accuracy 0.945." tabindex="0"><span class="bars-name">Clipping</span><span class="bars-track"><span class="bars-fill" style="--v:96.1%"></span></span><span class="bars-val">96%</span></li><li data-tip="Trimmed mean: backdoor success 96.2% (95% CI ±4.1 points), balanced accuracy 0.945." tabindex="0"><span class="bars-name">Trimmed mean</span><span class="bars-track"><span class="bars-fill" style="--v:96.2%"></span></span><span class="bars-val">96%</span></li><li data-tip="Median: backdoor success 93.4% (95% CI ±6.2 points), balanced accuracy 0.944." tabindex="0"><span class="bars-name">Median</span><span class="bars-track"><span class="bars-fill" style="--v:93.4%"></span></span><span class="bars-val">93%</span></li><li data-tip="Krum: backdoor success 62.0% (95% CI ±18.9 points), balanced accuracy 0.883." tabindex="0"><span class="bars-name">Krum</span><span class="bars-track"><span class="bars-fill" style="--v:62.0%"></span></span><span class="bars-val">62%</span></li></ul></div>
+        <figcaption><strong>Figure 2.</strong> Backdoor success rate: the share of trigger-stamped attack flows classified as benign under each defense. Balanced accuracy on the same runs stays between 0.88 and 0.95.</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>One lie about data size is enough</h3>
+        <p>FedAvg weights each client by the sample count it reports, and nothing checks the report. When a fifth of the clients claim a million samples each while flipping their labels, the shared model ends up worse than a coin flip. Weighting every client equally holds it at 0.86.</p>
+      </div>
+      <div class="wide stats rv">
+        <p class="stat"><span class="stat-num hot">0.12</span><span class="stat-label">Balanced accuracy of count-weighted FedAvg under inflated counts and label flipping, Dirichlet(0.5) partition</span></p>
+        <p class="stat"><span class="stat-num">0.86</span><span class="stat-label">The same attack with every client weighted equally</span></p>
+      </div>
+      <div class="prose">
+        <h3>Every defense has a breaking point</h3>
+        <p>With 20% of clients poisoning, the trimmed mean is the best rule at <span class="num">0.921</span>. At 30% it collapses to <span class="num">0.601</span> while the median still holds <span class="num">0.886</span>. At 40% the median falls to <span class="num">0.767</span>.</p>
+
+        <h3>Detectors don’t travel between networks</h3>
+        <p>A model trained on one dataset and tested on another is close to chance, and it does barely better than a control that shuffles the feature columns, a gap of <span class="num">0.018</span>. The shared features don’t carry their meaning from one network to the next.</p>
+      </div>
+      <div class="wide stats rv">
+        <p class="stat"><span class="stat-num">4 of 20</span><span class="stat-label">Cross-dataset pairs where a model beats chance with 95% confidence, tested zero-shot</span></p>
+        <p class="stat"><span class="stat-num">−0.43</span><span class="stat-label">Average change in balanced accuracy from the same model’s in-domain score</span></p>
+      </div>
+      <div class="prose">
+        <h3>The algorithm barely matters</h3>
+        <p>FedProx and FedAdam are designed to cope with uneven clients. Of 35 paired comparisons across five datasets and three partitions, one difference survives Holm correction, and it favors FedAvg.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate" aria-labelledby="c-sim">
+    <div class="wrap">
+      <div class="grid">
+        <div class="chapter-label"><h2 id="c-sim">See one round</h2><p class="label">Interactive</p></div>
+        <div class="plate-sim">
+          <div class="fds" data-fedids-sim data-threat="none" data-def="fedavg" role="group" aria-labelledby="sim-title">
+  <div class="fds-bar">
+    <span class="fds-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="fds-title" id="sim-title">FedIDS-Bench<span class="fds-title-more"> · One federated round</span></span>
+    <span class="fds-phase" data-fds-phase aria-hidden="true">Local training</span>
+    <button type="button" class="fds-play" data-fds-play aria-pressed="false" aria-label="Pause the round animation">
+      <svg class="fds-i-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="1" width="2.3" height="8" rx=".8" fill="currentColor"/><rect x="6.1" y="1" width="2.3" height="8" rx=".8" fill="currentColor"/></svg>
+      <svg class="fds-i-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 1.4v7.2a.6.6 0 0 0 .9.5l5.8-3.6a.6.6 0 0 0 0-1L3.5.9a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+    </button>
+    <span class="fds-tag">Illustrative</span>
+  </div>
+  <div class="fds-body">
+    <figure class="fds-figure">
+      <div class="fds-stage">
+        <canvas class="fds-canvas" aria-hidden="true"></canvas>
+        <svg class="fds-overlay" id="sim-svg" viewBox="0 -6 360 262" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
+          <title id="sim-svg-title">Five federated clients sending model updates to a server</title>
+          <desc id="sim-svg-desc">Each client holds a different share of attack traffic. Client 4 can be compromised, and the server can apply a robust aggregation rule.</desc>
+          <!-- update paths, shown only if the canvas layer cannot run -->
+          <g class="fds-static-only" fill="none" stroke="rgba(245,245,247,.32)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="3 6">
+            <path d="M180 48C174.73 57.3 177.1 70.32 180 79"/>
+            <path d="M293.66 104.59C272.47 98.52 247.52 109.57 231.52 119.57"/>
+            <path d="M248.31 201.81C244.37 186.92 228.8 175.9 217.07 169.88"/>
+            <path d="M111.69 201.81C126.49 197.54 137.17 181.74 142.93 169.88"/>
+            <path d="M66.34 104.59C82.44 119.65 109.68 121.19 128.48 119.57"/>
+          </g>
+          <circle class="fds-static-only" cx="180" cy="132" r="42" fill="rgba(255,255,255,.04)"/>
+          <!-- server: aggregation aperture with instrument ticks -->
+          <circle cx="180" cy="132" r="50" fill="none" stroke="rgba(255,255,255,.16)"/>
+          <circle cx="180" cy="132" r="47" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2.5" stroke-dasharray="0.5 4.422"/>
+          <text class="fds-lbl fds-lbl-strong" x="180" y="197" text-anchor="middle">Server</text>
+          <text class="fds-lbl" id="sim-agg" data-fds-agg x="180" y="210" text-anchor="middle">FedAvg</text>
+          <!-- clients: the bright arc is each client's share of attack traffic (non-IID) -->
+          <g>
+            <circle cx="180" cy="28" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+            <circle cx="180" cy="28" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="16.96 94.25" transform="rotate(-90 180 28)"/>
+            <circle cx="180" cy="28" r="7" fill="rgba(255,255,255,.06)"/>
+            <text class="fds-lbl" x="180" y="6" text-anchor="middle">Client 1</text>
+          </g>
+          <g>
+            <circle cx="313.1" cy="99.9" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+            <circle cx="313.1" cy="99.9" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="58.43 94.25" transform="rotate(-90 313.1 99.9)"/>
+            <circle cx="313.1" cy="99.9" r="7" fill="rgba(255,255,255,.06)"/>
+            <text class="fds-lbl" x="313.1" y="129" text-anchor="middle">Client 2</text>
+          </g>
+          <g>
+            <circle cx="262.3" cy="216.1" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+            <circle cx="262.3" cy="216.1" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="32.99 94.25" transform="rotate(-90 262.3 216.1)"/>
+            <circle cx="262.3" cy="216.1" r="7" fill="rgba(255,255,255,.06)"/>
+            <text class="fds-lbl" x="262.3" y="246" text-anchor="middle">Client 3</text>
+          </g>
+          <g>
+            <circle cx="97.7" cy="216.1" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+            <circle cx="97.7" cy="216.1" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="75.4 94.25" transform="rotate(-90 97.7 216.1)"/>
+            <circle cx="97.7" cy="216.1" r="7" fill="rgba(255,255,255,.06)"/>
+            <g class="fds-alert"><circle cx="97.7" cy="216.1" r="21" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/></g>
+            <text class="fds-lbl fds-c4" id="sim-c4" data-fds-c4 x="97.7" y="246" text-anchor="middle">Client 4</text>
+          </g>
+          <g>
+            <circle cx="46.9" cy="99.9" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+            <circle cx="46.9" cy="99.9" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="42.41 94.25" transform="rotate(-90 46.9 99.9)"/>
+            <circle cx="46.9" cy="99.9" r="7" fill="rgba(255,255,255,.06)"/>
+            <text class="fds-lbl" x="46.9" y="129" text-anchor="middle">Client 5</text>
+          </g>
+        </svg>
+        <button type="button" class="fds-node" style="left:50%;top:12.977%" aria-label="Client 1 · 18% attack traffic, Honest update"></button>
+        <button type="button" class="fds-node" style="left:86.972%;top:40.42%" aria-label="Client 2 · 62% attack traffic, Honest update"></button>
+        <button type="button" class="fds-node" style="left:72.861%;top:84.771%" aria-label="Client 3 · 35% attack traffic, Honest update"></button>
+        <button type="button" class="fds-node" style="left:27.139%;top:84.771%" aria-label="Client 4 · 80% attack traffic, Honest update"></button>
+        <button type="button" class="fds-node" style="left:13.028%;top:40.42%" aria-label="Client 5 · 45% attack traffic, Honest update"></button>
+        <div class="fds-tip" role="tooltip" hidden></div>
+      </div>
+    </figure>
+    <div class="fds-panel">
+      <div class="fds-group">
+        <p class="fds-label" id="lbl-threat">Threat</p>
+        <div class="fds-seg" role="group" aria-labelledby="lbl-threat">
+          <span class="fds-seg-ind" aria-hidden="true"></span>
+          <button type="button" data-threat="none" aria-pressed="true">None</button>
+          <button type="button" data-threat="flip" aria-pressed="false">Label flip</button>
+          <button type="button" data-threat="backdoor" aria-pressed="false">Backdoor</button>
+          <button type="button" data-threat="byz" aria-pressed="false">Noise</button>
+        </div>
+      </div>
+      <div class="fds-group">
+        <p class="fds-label" id="lbl-def">Aggregation</p>
+        <div class="fds-seg" role="group" aria-labelledby="lbl-def">
+          <span class="fds-seg-ind" aria-hidden="true"></span>
+          <button type="button" data-def="fedavg" aria-pressed="true">FedAvg</button>
+          <button type="button" data-def="clip" aria-pressed="false">Clipping</button>
+          <button type="button" data-def="median" aria-pressed="false">Median</button>
+          <button type="button" data-def="krum" aria-pressed="false">Krum</button>
+        </div>
+      </div>
+      <dl class="fds-read">
+        <div><dt>Clients</dt><dd id="r-clients" data-fds-clients>Five clients train on their own traffic and send honest updates. Each ring shows how much attack traffic that client sees.</dd></div>
+        <div><dt>Server</dt><dd id="r-server" data-fds-server>FedAvg averages every update, weighted by each client’s sample count.</dd></div>
+        <div class="fds-scored"><dt>Scored by</dt><dd>Balanced accuracy, MCC, attack-class F1, AUROC and backdoor success rate, over five seeds.</dd></div>
+      </dl>
+      <div class="fds-tel">
+        <dl class="fds-tel-grid">
+          <div data-tel="ba"><dt>Balanced accuracy</dt><dd><span class="fds-tel-val">0.946</span><span class="fds-tel-delta">baseline</span></dd></div>
+          <div data-tel="f1"><dt>Attack F1</dt><dd><span class="fds-tel-val">0.928</span><span class="fds-tel-delta">baseline</span></dd></div>
+          <div data-tel="asr"><dt>Backdoor SR</dt><dd><span class="fds-tel-val">—</span><span class="fds-tel-delta">backdoor only</span></dd></div>
+        </dl>
+        <p class="fds-tel-note">Paper results: mean over five datasets and five seeds, with 20% of clients malicious. The diagram is illustrative.</p>
+      </div>
+      <p class="fds-sr" data-fds-live aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+          <p class="fig-cap" style="margin-top:16px">Five clients train locally and send updates to a server. Pick an attack and a defense; the scores are the paper’s macro averages, and the diagram is illustrative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter no-rule" aria-labelledby="c-part">
+    <div class="grid">
+      <div class="chapter-label"><h2 id="c-part">My part</h2></div>
+      <div class="prose">
+        <p>I’m the second of five authors; the corresponding author is Sowmiya S. The repository is published under my GitHub account.</p>
+        <p class="draft-note"><strong>Draft note for Ram, remove before publishing:</strong> add two or three sentences on what you personally built or ran, for example the threat engine, the run grids, the report generator or the edge model. Reviewers read this section first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" aria-labelledby="c-repro">
+    <div class="grid">
+      <div class="chapter-label"><h2 id="c-repro">Reproduce it</h2></div>
+      <div class="prose">
+        <p>The datasets aren’t shipped, for size and licence reasons; the repository documents the files each loader expects. With them in place, one command rebuilds every number in the paper:</p>
+        <pre class="cmd"><code>make reproduce DATA=/path/to/corpora JOBS=8</code></pre>
+        <p>A 30 to 60 minute rehearsal on small settings, <code>make reproduce-quick</code>, writes to a separate folder and stamps its report as not paper-grade.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap next" aria-label="More work">
+    <p class="label">Next</p>
+    <p style="margin-top:10px"><a class="arrow" href="../../#work">Back to all work</a></p>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span>© 2026 Ram Kumar K</span><span>Set in Schibsted Grotesk</span></div>
+</footer>
+</body>
+</html>
