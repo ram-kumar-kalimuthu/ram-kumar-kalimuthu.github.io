@@ -1,0 +1,112 @@
+/*
+  FedIDS-Bench simulator · scoped styles for fedids-sim.js.
+  Everything lives under .fds so the card can be dropped into any page.
+*/
+.fds {
+  --fds-bg: #0B0B0D;
+  --fds-hair: rgba(255, 255, 255, 0.08);
+  --fds-text: #F5F5F7;
+  --fds-dim: #A1A1A6;
+  --fds-mute: #86868B;
+  --fds-titanium: #D2D2D7;
+  --fds-blue: #0071E3;
+  --fds-amber: #FF9F0A;
+  --fds-crimson: #FF453A;
+  --fds-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --fds-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  position: relative;
+  background: var(--fds-bg);
+  color: var(--fds-text);
+  border: 1px solid var(--fds-hair);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 50px 90px -50px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  text-align: left;
+}
+.fds *, .fds *::before, .fds *::after { box-sizing: border-box; }
+
+/* Window bar */
+.fds-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px 0 18px; border-bottom: 1px solid var(--fds-hair); font-size: 13px; color: var(--fds-dim); }
+.fds-dots { display: inline-flex; gap: 6px; flex: none; }
+.fds-dots i { width: 10px; height: 10px; border-radius: 50%; background: #2C2C2E; display: block; }
+.fds-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fds-title-more { display: none; }
+.fds-phase { flex: none; font-size: 12px; color: var(--fds-mute); white-space: nowrap; }
+.fds-play { flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); color: var(--fds-text); cursor: pointer; transition: background-color 0.3s var(--fds-ease); }
+.fds-play:hover { background: rgba(255, 255, 255, 0.15); }
+.fds-play svg { grid-area: 1 / 1; display: block; }
+.fds-play .fds-i-play { display: none; }
+.fds-play[aria-pressed="true"] .fds-i-play { display: block; }
+.fds-play[aria-pressed="true"] .fds-i-pause { display: none; }
+.fds-tag { flex: none; font-size: 11px; color: var(--fds-mute); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 980px; padding: 2px 8px; }
+.fds:not(.fds-ready) .fds-play, .fds:not(.fds-ready) .fds-phase,
+.fds-static .fds-play, .fds-static .fds-phase { display: none; }
+@media (min-width: 640px) { .fds-title-more { display: inline; } }
+@media (max-width: 479px) { .fds-dots { display: none; } .fds-bar { padding-left: 16px; gap: 10px; } }
+@media (max-width: 359px) { .fds-phase { display: none; } }
+
+/* Layout */
+.fds-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px 16px 18px; }
+@media (min-width: 768px) { .fds-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; padding: 22px 28px 26px; align-items: center; } }
+.fds-figure { margin: 0; }
+
+/* Stage: Canvas 2D for motion, SVG for crisp text and rings, buttons for hit targets */
+.fds-stage { position: relative; }
+.fds-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.fds-overlay { position: relative; display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.fds-lbl { font-family: inherit; font-size: 9.5px; font-weight: 500; fill: var(--fds-mute); transition: fill 0.4s var(--fds-ease); }
+.fds-lbl-strong { fill: var(--fds-titanium); font-weight: 600; }
+@media (max-width: 767px) { .fds-lbl { font-size: 12px; } }
+.fds-ready .fds-static-only { display: none; }
+.fds-alert { opacity: 0; transition: opacity 0.5s var(--fds-ease); }
+.fds-alert circle { stroke: var(--fds-crimson); transition: stroke 0.4s var(--fds-ease); }
+.fds:not([data-threat="none"]) .fds-alert { opacity: 1; }
+.fds[data-threat="backdoor"] .fds-alert circle { stroke: var(--fds-amber); }
+.fds:not([data-threat="none"]) .fds-c4 { fill: var(--fds-crimson); }
+.fds[data-threat="backdoor"] .fds-c4 { fill: var(--fds-amber); }
+
+.fds-node { position: absolute; width: 12%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%); margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fds-node:focus-visible { outline: 2px solid var(--fds-blue); outline-offset: 2px; }
+.fds:not(.fds-ready) .fds-node { display: none; }
+
+.fds-tip { position: absolute; z-index: 3; transform: translate(-50%, calc(-100% - 24px)); min-width: 150px; max-width: 210px; padding: 8px 11px; border-radius: 12px; background: rgba(28, 28, 30, 0.94); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.85); font-size: 12px; line-height: 1.4; color: var(--fds-text); pointer-events: none; }
+.fds-tip.fds-tip-below { transform: translate(-50%, 24px); }
+.fds-tip strong { display: block; font-weight: 600; }
+.fds-tip span { display: block; color: var(--fds-dim); }
+.fds-tip .fds-tip-bad { color: var(--fds-amber); }
+
+/* Controls: segmented pills with a sliding indicator */
+.fds-group + .fds-group { margin-top: 12px; }
+.fds-label { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--fds-mute); }
+.fds-seg { position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border-radius: 11px; background: rgba(255, 255, 255, 0.08); }
+.fds-seg-ind { position: absolute; z-index: 0; left: 0; top: 3px; bottom: 3px; width: 0; border-radius: 8px; background: #3A3A3C; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1); transition: transform 0.55s var(--fds-spring), width 0.55s var(--fds-spring); pointer-events: none; }
+.fds-seg button { position: relative; z-index: 1; font: inherit; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--fds-dim); background: transparent; border: 0; border-radius: 8px; padding: 8px 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.35s var(--fds-ease), background-color 0.35s var(--fds-ease); }
+.fds-seg button:hover { color: var(--fds-text); }
+.fds-seg button[aria-pressed="true"] { color: var(--fds-text); background: #3A3A3C; }
+.fds-ready .fds-seg button[aria-pressed="true"] { background: transparent; }
+.fds-seg button:focus-visible { outline: 2px solid var(--fds-blue); outline-offset: 1px; }
+@media (max-width: 359px) { .fds-seg button { font-size: 12px; padding: 8px 2px; } }
+
+/* Readouts */
+.fds-read { margin: 16px 0 0; display: grid; gap: 12px; }
+.fds-read dt { font-size: 12px; font-weight: 600; color: var(--fds-mute); }
+.fds-read dd { margin: 2px 0 0; font-size: 15px; line-height: 1.45; color: var(--fds-text); min-height: 2.9em; }
+.fds-read .fds-scored dd { color: var(--fds-dim); min-height: 0; }
+@media (max-width: 767px) { .fds-read .fds-scored { display: none; } .fds-read dd { font-size: 14px; } }
+
+/* Telemetry strip */
+.fds-tel { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--fds-hair); }
+.fds-tel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.fds-tel-grid dt { font-size: 11px; font-weight: 600; color: var(--fds-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fds-tel-grid dd { margin: 3px 0 0; display: flex; flex-direction: column; gap: 1px; }
+.fds-tel-val { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--fds-text); font-variant-numeric: tabular-nums; }
+.fds-tel-delta { font-size: 11px; line-height: 1.3; color: var(--fds-mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fds-tel-delta[data-sign="neg"] { color: var(--fds-amber); }
+.fds-tel-note { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: var(--fds-mute); }
+@media (max-width: 767px) { .fds-tel { margin-top: 12px; padding-top: 12px; } .fds-tel-grid { gap: 10px; } .fds-tel-grid dt { white-space: normal; line-height: 1.25; min-height: 2.5em; } .fds-tel-val { font-size: 18px; } }
+
+.fds-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fds-seg-ind, .fds-seg button, .fds-alert, .fds-lbl { transition: none; }
+}

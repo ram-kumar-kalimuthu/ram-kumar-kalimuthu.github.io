@@ -38,244 +38,17 @@
     --ease-keynote: cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 </style>
-<style>
-  :root { --ease: cubic-bezier(0.25, 0.1, 0.25, 1); --hdr: 48px; }
-  html { background: #000; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--hdr); }
-  html:not(.rm) { scroll-behavior: smooth; }
-  html, body { overflow-x: clip; }
-  body {
-    margin: 0; background: #000; color: #F5F5F7;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 19px; line-height: 1.5;
-    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
-  }
-  [hidden] { display: none !important; }
-  img, svg { max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-  ::selection { background: rgba(0, 113, 227, 0.25); }
-  :focus-visible { outline: 2px solid #0071E3; outline-offset: 3px; border-radius: 6px; }
-  .skip { position: absolute; left: -9999px; top: 0; }
-  .skip:focus { position: fixed; left: 12px; top: 56px; z-index: 60; background: #fff; color: #1D1D1F; padding: 8px 14px; border-radius: 10px; font-size: 15px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-
-  /* Wait for the Tailwind CDN to compile before showing the page, with a failsafe. */
-  @keyframes failsafe { to { opacity: 1; } }
-  .js body { opacity: 0; animation: failsafe 0s 2.5s forwards; }
-  .js.ready body { opacity: 1; animation: none; transition: opacity .6s var(--ease); }
-  .rm.ready body { transition: none; }
-
-  /* Header */
-  .hdr {
-    position: fixed; inset: 0 0 auto 0; height: var(--hdr); z-index: 50;
-    display: flex; align-items: center; color: #F5F5F7;
-    background: rgba(22, 22, 23, 0.72);
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: background-color .5s var(--ease), color .5s var(--ease), box-shadow .5s var(--ease);
-  }
-  .hdr[data-theme="light"] { background: rgba(251, 251, 253, 0.8); color: #1D1D1F; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); }
-  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    .hdr { background: rgba(22, 22, 23, 0.97); }
-    .hdr[data-theme="light"] { background: rgba(251, 251, 253, 0.97); }
-  }
-  .hdr-inner { width: 100%; max-width: 1024px; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .hdr-name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
-  .hdr-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 28px); font-size: 12px; letter-spacing: 0; }
-  .hdr-nav a.hdr-link { opacity: .8; transition: opacity .3s var(--ease); }
-  .hdr-nav a.hdr-link:hover, .hdr-nav a.hdr-link[aria-current="true"] { opacity: 1; }
-  .hdr-cta { background: #0071E3; color: #fff; border-radius: 980px; padding: 4px 12px; font-size: 12px; line-height: 1.34; white-space: nowrap; transition: background-color .3s var(--ease); }
-  .hdr-cta:hover { background: #0077ED; }
-  @media (max-width: 359px) { .hdr-link-overview { display: none; } }
-
-  /* Buttons and links */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #0071E3; color: #fff; border: 0; border-radius: 980px; padding: 12px 22px; font: inherit; font-size: 17px; line-height: 1.2; cursor: pointer; transition: background-color .3s var(--ease), transform .3s var(--ease); }
-  .btn:hover { background: #0077ED; }
-  .btn:active { transform: scale(0.98); }
-  .btn-sm { padding: 8px 16px; font-size: 14px; }
-  .lnk { color: #0071E3; display: inline-flex; align-items: center; gap: 4px; }
-  .lnk:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .lnk-light { color: #F5F5F7; display: inline-flex; align-items: center; gap: 4px; font-size: 17px; }
-  .lnk-light:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-  /* Chapters */
-  .chapter { padding-block: clamp(140px, 14vw, 180px); }
-  .wrap { max-width: 980px; margin-inline: auto; padding-inline: 22px; }
-  .chapter-title { font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
-  .lead { font-size: clamp(19px, 2.2vw, 21px); line-height: 1.5; letter-spacing: -0.01em; }
-
-  /* Reveal on scroll */
-  .js .reveal { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
-  .js .reveal.in { opacity: 1; transform: none; }
-  .rm .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-
-  /* Hero: static layout first (no JS, reduced motion) */
-  .hero { position: relative; background: #000; }
-  .hero-stage { display: flex; flex-direction: column; align-items: center; gap: 120px; padding: calc(var(--hdr) + 120px) 22px 140px; }
-  .beat { text-align: center; max-width: 920px; margin-inline: auto; }
-  .hero-eyebrow { font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; color: #A1A1A6; letter-spacing: -0.01em; margin-bottom: 14px; }
-  .hero-title, .beat-title { font-size: clamp(2.25rem, 11vw, 5.5rem); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; color: #F5F5F7; }
-  .beat-sub { margin: 24px auto 0; max-width: 34ch; font-size: clamp(19px, 2.4vw, 21px); line-height: 1.5; color: #A1A1A6; }
-  .scroll-hint { display: none; }
-  .device-wrap { width: 100%; max-width: 980px; margin-inline: auto; }
-
-  /* Hero: scroll-scrubbed layout */
-  .js:not(.rm) .hero { height: 420vh; }
-  .js:not(.rm) .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; overflow: hidden; }
-  .js:not(.rm) .beat, .js:not(.rm) .reveal-device {
-    position: absolute; left: 0; right: 0; top: var(--hdr); bottom: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 0 22px; will-change: opacity, transform; max-width: none;
-  }
-  .js:not(.rm) [data-beat="1"], .js:not(.rm) [data-beat="2"], .js:not(.rm) [data-beat="3"] { opacity: 0; }
-  .js:not(.rm) .beat, .js:not(.rm) [data-beat="3"] { pointer-events: none; }
-  .js:not(.rm) .scroll-hint { display: block; pointer-events: none; position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; font-size: 14px; color: #86868B; }
-  .intro { animation: intro 1.2s var(--ease) both; }
-  .intro-2 { animation-delay: .15s; }
-  @keyframes intro { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
-  .rm .intro { animation: none; }
-
-  /* Device mockup */
-  .device { background: #161617; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 28px; overflow: hidden; box-shadow: 0 50px 90px -50px rgba(0, 0, 0, 0.9); text-align: left; }
-  .device-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: #A1A1A6; }
-  .device-dots { display: inline-flex; gap: 6px; flex: none; }
-  .device-dots i { width: 10px; height: 10px; border-radius: 50%; background: #3A3A3C; display: block; }
-  .device-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .device-tag { flex: none; font-size: 11px; color: #86868B; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 980px; padding: 2px 8px; }
-  .device-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px 16px 18px; }
-  @media (min-width: 768px) { .device-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; padding: 22px 28px 28px; align-items: center; } }
-  .sim-figure { margin: 0; }
-  .sim-figure svg { display: block; width: 100%; height: auto; }
-  .seg-group + .seg-group { margin-top: 12px; }
-  .seg-label { font-size: 12px; font-weight: 600; color: #86868B; margin-bottom: 6px; }
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border-radius: 11px; background: rgba(255, 255, 255, 0.08); }
-  .seg button { font: inherit; font-size: 13px; font-weight: 500; line-height: 1.2; color: #A1A1A6; background: transparent; border: 0; border-radius: 8px; padding: 8px 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color .35s var(--ease), color .35s var(--ease); }
-  .seg button:hover { color: #F5F5F7; }
-  .seg button[aria-pressed="true"] { background: #3A3A3C; color: #F5F5F7; }
-  .seg button:focus-visible { outline-offset: 1px; }
-  @media (max-width: 359px) { .seg button { font-size: 12px; padding: 8px 2px; } }
-  .sim-read { margin: 16px 0 0; display: grid; gap: 12px; }
-  .sim-read dt { font-size: 12px; font-weight: 600; color: #86868B; }
-  .sim-read dd { margin: 2px 0 0; font-size: 15px; line-height: 1.45; color: #F5F5F7; min-height: 2.9em; }
-  .sim-read .sim-metric dd { color: #A1A1A6; min-height: 0; }
-  @media (max-width: 767px) { .sim-read .sim-metric { display: none; } .sim-read dd { font-size: 14px; } }
-  .device-caption { text-align: center; margin-top: 24px; }
-  .device-caption h2 { font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; letter-spacing: -0.015em; color: #F5F5F7; }
-  .device-caption p { font-size: 17px; color: #A1A1A6; margin-top: 2px; }
-  .device-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: 16px; }
-  @media (max-width: 767px) {
-    .device-bar { height: 38px; }
-    .device-caption { margin-top: 16px; }
-    .device-caption h2, .device-caption p { display: none; }
-    .device-actions { margin-top: 0; }
-    #sim-svg .lbl { font-size: 12px; }
-  }
-
-  /* Simulator states (pure CSS, driven by data attributes) */
-  #sim-svg .link { stroke: rgba(245, 245, 247, 0.32); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 7; animation: flow 1.1s linear infinite; transition: opacity .5s var(--ease), stroke-width .4s var(--ease), stroke .4s var(--ease); }
-  @keyframes flow { to { stroke-dashoffset: -20; } }
-  .rm #sim-svg .link { animation: none; }
-  #sim-svg:not([data-threat="none"]) .link.c4 { stroke: #F5F5F7; stroke-width: 2.25; stroke-dasharray: 10 6; }
-  #sim-svg:not([data-threat="none"])[data-def="clip"] .link.c4 { opacity: .55; stroke-width: 1.5; }
-  #sim-svg:not([data-threat="none"])[data-def="median"] .link.c4 { opacity: .3; }
-  #sim-svg:not([data-threat="none"])[data-def="krum"] .link.c4 { opacity: .12; }
-  #sim-svg .fade { opacity: 0; transition: opacity .5s var(--ease); }
-  #sim-svg:not([data-def="fedavg"]) .guard { opacity: 1; }
-  #sim-svg:not([data-threat="none"]) .bad { opacity: 1; }
-  #sim-svg:not([data-threat="none"])[data-def="krum"] .reject { opacity: 1; }
-  #sim-svg:not([data-threat="none"])[data-def="fedavg"] .taint { opacity: 1; }
-
-  /* Overview band */
-  .glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; margin-top: 88px; }
-  @media (min-width: 900px) { .glance { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; } .glance > div { padding-inline: 24px; border-left: 1px solid rgba(255, 255, 255, 0.12); } .glance > div:first-child { padding-left: 0; border-left: 0; } }
-  .glance-num { font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: #F5F5F7; }
-  .glance-cap { font-size: 15px; line-height: 1.45; color: #A1A1A6; margin-top: 8px; }
-
-  /* Compare matrix */
-  .compare { margin-top: 72px; }
-  .m-sticky { position: sticky; top: var(--hdr); z-index: 5; background: rgba(245, 245, 247, 0.88); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid #D2D2D7; }
-  .m-pick, .m-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; padding: 10px 0; }
-  .m-names { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; text-align: center; font-size: 15px; font-weight: 600; color: #1D1D1F; padding: 14px 0; }
-  @media (min-width: 768px) { .m-pick { display: none; } .m-names { display: grid; } }
-  .pick { -webkit-appearance: none; appearance: none; width: 100%; border: 0; background-color: transparent; font: inherit; font-size: 17px; font-weight: 600; color: #1D1D1F; padding: 8px 18px 8px 4px; text-align: center; text-align-last: center; border-radius: 10px; cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230071E3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 2px center; background-size: 11px 8px; }
-  .m-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; padding: 32px 0; border-top: 1px solid #D2D2D7; text-align: center; }
-  .m-row.m-head { border-top: 0; padding-top: 40px; }
-  @media (min-width: 768px) { .m-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; } }
-  .no-js .m-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
-  .m-label { grid-column: 1 / -1; order: -1; font-size: 14px; font-weight: 600; color: #6E6E73; margin-bottom: 18px; }
-  .m-cell { min-width: 0; }
-  .thumb { aspect-ratio: 4 / 3; background: #fff; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
-  .thumb svg { width: 86%; height: auto; }
-  .m-name { font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: #1D1D1F; margin-top: 24px; }
-  .m-tag { font-size: 15px; line-height: 1.45; color: #6E6E73; margin: 8px auto 0; max-width: 28ch; }
-  .m-text { font-size: 17px; line-height: 1.45; color: #1D1D1F; max-width: 26ch; margin-inline: auto; }
-  .m-list { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 8px; font-size: 15px; line-height: 1.4; color: #1D1D1F; }
-  .stat + .stat { margin-top: 26px; }
-  .stat-num { font-size: clamp(28px, 6vw, 40px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: #1D1D1F; }
-  .stat-cap { font-size: 14px; line-height: 1.4; color: #6E6E73; margin: 6px auto 0; max-width: 22ch; }
-  .dd-btn .dd-icon { transition: transform .5s var(--ease); }
-  .dd-btn[aria-expanded="true"] .dd-icon { transform: rotate(45deg); }
-
-  /* Drawers (deep dive and specs) */
-  .drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease); }
-  .drawer.open, .no-js .drawer { grid-template-rows: 1fr; }
-  .drawer > .drawer-inner { min-height: 0; overflow: hidden; }
-  .rm .drawer { transition: none; }
-  .no-js .dd-panel { display: block !important; }
-  .dd-panel { background: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 56px); margin-top: 32px; }
-  .js .dd-panel { animation: panelIn .6s var(--ease) both; }
-  .rm .dd-panel { animation: none; }
-  @keyframes panelIn { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
-  .dd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-  .dd-close { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #E8E8ED; color: #1D1D1F; display: grid; place-items: center; cursor: pointer; transition: background-color .3s var(--ease); }
-  .dd-close:hover { background: #D2D2D7; }
-  .no-js .dd-close { display: none; }
-  .dd-grid { display: grid; gap: 32px; margin-top: 32px; }
-  @media (min-width: 768px) { .dd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; } }
-  .dd-h { font-size: 14px; font-weight: 600; color: #6E6E73; margin-bottom: 10px; }
-  .dd-p { font-size: 19px; line-height: 1.5; color: #1D1D1F; }
-  .dd-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 17px; line-height: 1.5; color: #1D1D1F; }
-  .dd-ul li { padding-left: 20px; position: relative; }
-  .dd-ul li::before { content: ""; position: absolute; left: 0; top: .68em; width: 8px; height: 1px; background: #86868B; }
-  .dd-foot { margin-top: 36px; padding-top: 24px; border-top: 1px solid #D2D2D7; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; }
-  .dd-note { font-size: 15px; color: #6E6E73; max-width: 60ch; }
-
-  /* Also shipped */
-  .also { margin-top: clamp(96px, 10vw, 140px); }
-  .also-grid { display: grid; gap: 20px; margin-top: 32px; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 640px) { .also-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1000px) { .also-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .card { background: #fff; border-radius: 22px; padding: 28px 24px; display: flex; flex-direction: column; }
-  .card h4 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: #1D1D1F; }
-  .card p { font-size: 15px; line-height: 1.5; color: #6E6E73; margin-top: 8px; flex: 1; }
-  .card .card-tech { font-size: 13px; color: #86868B; margin-top: 16px; flex: none; }
-  .card .lnk { font-size: 15px; margin-top: 14px; }
-
-  /* Spec sheet */
-  .spec-sheet { margin-top: 72px; border-bottom: 1px solid #D2D2D7; }
-  .spec-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 36px 0; border-top: 1px solid #D2D2D7; }
-  @media (min-width: 768px) { .spec-row { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } }
-  .spec-row > h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #1D1D1F; }
-  .spec-items { display: grid; gap: 26px; }
-  .spec-title { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: #1D1D1F; line-height: 1.3; }
-  .spec-meta { font-size: 15px; color: #6E6E73; margin-top: 2px; }
-  .spec-text { font-size: 19px; line-height: 1.5; color: #1D1D1F; margin-top: 8px; }
-  .toolkit { display: grid; gap: 26px 32px; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 640px) { .toolkit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1000px) { .toolkit { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .toolkit h4 { font-size: 14px; font-weight: 600; color: #6E6E73; margin-bottom: 6px; }
-  .toolkit p { font-size: 17px; line-height: 1.5; color: #1D1D1F; }
-  .spec-toggle { font: inherit; font-size: 17px; color: #0071E3; background: none; border: 0; padding: 24px 0 28px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-  .spec-toggle:hover span { text-decoration: underline; text-underline-offset: 3px; }
-  .spec-toggle svg { transition: transform .5s var(--ease); }
-  .spec-toggle[aria-expanded="true"] svg { transform: rotate(45deg); }
-  .no-js .spec-toggle { display: none; }
-
-  /* Footer */
-  .socials { display: flex; justify-content: center; gap: 28px; margin-top: 36px; font-size: 17px; }
-  .fine { margin-top: 120px; padding-top: 20px; border-top: 1px solid #D2D2D7; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 12px; color: #6E6E73; text-align: left; }
-</style>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fedids-sim.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script defer src="motion.js"></script>
+<script type="module" src="fedids-sim.js"></script>
+<script type="module" src="scene.js"></script>
 </head>
 <body class="font-sans">
 <div id="tw-probe" class="w-[3px]" aria-hidden="true" style="position:absolute;top:0;left:0;height:0;overflow:hidden"></div>
@@ -292,12 +65,13 @@
       <a class="hdr-cta" href="#contact">Contact</a>
     </nav>
   </div>
+  <span class="hdr-progress" aria-hidden="true"></span>
 </header>
 
 <main>
 <div id="overview">
 
-  <!-- Scroll-scrubbed hero chapter -->
+  <!-- Pinned opening: three statements, then the live simulator -->
   <section class="hero" data-theme="dark" aria-label="Introduction">
     <div class="hero-stage">
       <div class="beat" data-beat="0">
@@ -312,94 +86,123 @@
         <h2 class="beat-title">Tested<br>under attack.</h2>
         <p class="beat-sub">Federated models pushed against poisoned data, backdoors and clients that lie about their size.</p>
       </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll</p>
+    </div>
 
-      <div class="reveal-device" data-beat="3">
-        <div class="device-wrap">
-          <div class="device" role="group" aria-labelledby="sim-title">
-            <div class="device-bar">
-              <span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="device-title" id="sim-title">FedIDS-Bench<span class="hidden sm:inline"> · One federated round</span></span>
-              <span class="device-tag">Illustrative</span>
-            </div>
-            <div class="device-body">
-              <figure class="sim-figure">
-                <svg id="sim-svg" data-threat="none" data-def="fedavg" viewBox="0 -8 360 250" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
+    <div class="hero-device" data-beat="3">
+      <div class="device-wrap reveal">
+        <!-- FedIDS-Bench mount: needs fedids-sim.css and <script type="module" src="fedids-sim.js"> -->
+        <div class="fds" data-fedids-sim data-threat="none" data-def="fedavg" role="group" aria-labelledby="sim-title">
+          <div class="fds-bar">
+            <span class="fds-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="fds-title" id="sim-title">FedIDS-Bench<span class="fds-title-more"> · One federated round</span></span>
+            <span class="fds-phase" data-fds-phase aria-hidden="true">Local training</span>
+            <button type="button" class="fds-play" data-fds-play aria-pressed="false" aria-label="Pause the round animation">
+              <svg class="fds-i-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="1" width="2.3" height="8" rx=".8" fill="currentColor"/><rect x="6.1" y="1" width="2.3" height="8" rx=".8" fill="currentColor"/></svg>
+              <svg class="fds-i-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.6 1.4v7.2a.6.6 0 0 0 .9.5l5.8-3.6a.6.6 0 0 0 0-1L3.5.9a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+            </button>
+            <span class="fds-tag">Illustrative</span>
+          </div>
+          <div class="fds-body">
+            <figure class="fds-figure">
+              <div class="fds-stage">
+                <canvas class="fds-canvas" aria-hidden="true"></canvas>
+                <svg class="fds-overlay" id="sim-svg" viewBox="0 -6 360 262" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
                   <title id="sim-svg-title">Five federated clients sending model updates to a server</title>
                   <desc id="sim-svg-desc">Each client holds a different share of attack traffic. Client 4 can be compromised, and the server can apply a robust aggregation rule.</desc>
-                  <!-- update flows -->
-                  <line class="link c1" x1="180" y1="53" x2="180" y2="86"/>
-                  <line class="link c2" x1="285" y1="98.7" x2="215.1" y2="114.2"/>
-                  <line class="link c3" x1="242.3" y1="180.4" x2="206.3" y2="146.6"/>
-                  <line class="link c4" x1="117.7" y1="180.4" x2="153.7" y2="146.6"/>
-                  <line class="link c5" x1="75" y1="98.7" x2="144.9" y2="114.2"/>
-                  <!-- guard ring (robust aggregation) -->
-                  <circle class="fade guard" cx="180" cy="122" r="36" fill="none" stroke="rgba(245,245,247,.55)" stroke-width="1.25" stroke-dasharray="2 4"/>
-                  <!-- taint ring (poison averaged in) -->
-                  <circle class="fade taint" cx="180" cy="122" r="31" fill="none" stroke="#F5F5F7" stroke-width="2" stroke-dasharray="6 4"/>
-                  <!-- Krum rejection mark -->
-                  <g class="fade reject" stroke="#F5F5F7" stroke-width="2" stroke-linecap="round">
-                    <line x1="137.1" y1="152.6" x2="147.1" y2="162.6"/><line x1="147.1" y1="152.6" x2="137.1" y2="162.6"/>
+                  <!-- update paths, shown only if the canvas layer cannot run -->
+                  <g class="fds-static-only" fill="none" stroke="rgba(245,245,247,.32)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="3 6">
+                    <path d="M180 48C174.73 57.3 177.1 70.32 180 79"/>
+                    <path d="M293.66 104.59C272.47 98.52 247.52 109.57 231.52 119.57"/>
+                    <path d="M248.31 201.81C244.37 186.92 228.8 175.9 217.07 169.88"/>
+                    <path d="M111.69 201.81C126.49 197.54 137.17 181.74 142.93 169.88"/>
+                    <path d="M66.34 104.59C82.44 119.65 109.68 121.19 128.48 119.57"/>
                   </g>
-                  <!-- server -->
-                  <circle cx="180" cy="122" r="26" fill="#F5F5F7"/>
-                  <text x="180" y="125.5" text-anchor="middle" font-size="10" font-weight="600" fill="#000">Server</text>
-                  <text id="sim-agg" class="lbl" x="180" y="174" text-anchor="middle" font-size="9.5" fill="#A1A1A6">FedAvg</text>
-                  <!-- clients: ring shows share of attack traffic (non-IID) -->
-                  <g font-size="9.5" fill="#86868B" text-anchor="middle">
-                    <circle cx="180" cy="32" r="15" fill="#161617" stroke="rgba(245,245,247,.18)" stroke-width="3"/>
-                    <circle cx="180" cy="32" r="15" fill="none" stroke="#F5F5F7" stroke-width="3" stroke-dasharray="16.96 94.25" transform="rotate(-90 180 32)"/>
-                    <text class="lbl" x="180" y="7">Client 1</text>
-
-                    <circle cx="305.5" cy="94.2" r="15" fill="#161617" stroke="rgba(245,245,247,.18)" stroke-width="3"/>
-                    <circle cx="305.5" cy="94.2" r="15" fill="none" stroke="#F5F5F7" stroke-width="3" stroke-dasharray="58.43 94.25" transform="rotate(-90 305.5 94.2)"/>
-                    <text class="lbl" x="305.5" y="124">Client 2</text>
-
-                    <circle cx="257.6" cy="194.8" r="15" fill="#161617" stroke="rgba(245,245,247,.18)" stroke-width="3"/>
-                    <circle cx="257.6" cy="194.8" r="15" fill="none" stroke="#F5F5F7" stroke-width="3" stroke-dasharray="32.99 94.25" transform="rotate(-90 257.6 194.8)"/>
-                    <text class="lbl" x="257.6" y="225">Client 3</text>
-
-                    <circle cx="102.4" cy="194.8" r="15" fill="#161617" stroke="rgba(245,245,247,.18)" stroke-width="3"/>
-                    <circle cx="102.4" cy="194.8" r="15" fill="none" stroke="#F5F5F7" stroke-width="3" stroke-dasharray="75.4 94.25" transform="rotate(-90 102.4 194.8)"/>
-                    <g class="fade bad">
-                      <circle cx="102.4" cy="194.8" r="21" fill="none" stroke="#F5F5F7" stroke-width="1.25" stroke-dasharray="3 3"/>
-                      <circle cx="102.4" cy="194.8" r="8" fill="#F5F5F7"/>
-                      <text x="102.4" y="198.6" font-size="11" font-weight="700" fill="#000">!</text>
-                    </g>
-                    <text class="lbl" id="sim-c4" x="102.4" y="225">Client 4</text>
-
-                    <circle cx="54.5" cy="94.2" r="15" fill="#161617" stroke="rgba(245,245,247,.18)" stroke-width="3"/>
-                    <circle cx="54.5" cy="94.2" r="15" fill="none" stroke="#F5F5F7" stroke-width="3" stroke-dasharray="42.41 94.25" transform="rotate(-90 54.5 94.2)"/>
-                    <text class="lbl" x="54.5" y="124">Client 5</text>
+                  <circle class="fds-static-only" cx="180" cy="132" r="42" fill="rgba(255,255,255,.04)"/>
+                  <!-- server: aggregation aperture with instrument ticks -->
+                  <circle cx="180" cy="132" r="50" fill="none" stroke="rgba(255,255,255,.16)"/>
+                  <circle cx="180" cy="132" r="47" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2.5" stroke-dasharray="0.5 4.422"/>
+                  <text class="fds-lbl fds-lbl-strong" x="180" y="197" text-anchor="middle">Server</text>
+                  <text class="fds-lbl" id="sim-agg" data-fds-agg x="180" y="210" text-anchor="middle">FedAvg</text>
+                  <!-- clients: the bright arc is each client's share of attack traffic (non-IID) -->
+                  <g>
+                    <circle cx="180" cy="28" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+                    <circle cx="180" cy="28" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="16.96 94.25" transform="rotate(-90 180 28)"/>
+                    <circle cx="180" cy="28" r="7" fill="rgba(255,255,255,.06)"/>
+                    <text class="fds-lbl" x="180" y="6" text-anchor="middle">Client 1</text>
+                  </g>
+                  <g>
+                    <circle cx="313.1" cy="99.9" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+                    <circle cx="313.1" cy="99.9" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="58.43 94.25" transform="rotate(-90 313.1 99.9)"/>
+                    <circle cx="313.1" cy="99.9" r="7" fill="rgba(255,255,255,.06)"/>
+                    <text class="fds-lbl" x="313.1" y="129" text-anchor="middle">Client 2</text>
+                  </g>
+                  <g>
+                    <circle cx="262.3" cy="216.1" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+                    <circle cx="262.3" cy="216.1" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="32.99 94.25" transform="rotate(-90 262.3 216.1)"/>
+                    <circle cx="262.3" cy="216.1" r="7" fill="rgba(255,255,255,.06)"/>
+                    <text class="fds-lbl" x="262.3" y="246" text-anchor="middle">Client 3</text>
+                  </g>
+                  <g>
+                    <circle cx="97.7" cy="216.1" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+                    <circle cx="97.7" cy="216.1" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="75.4 94.25" transform="rotate(-90 97.7 216.1)"/>
+                    <circle cx="97.7" cy="216.1" r="7" fill="rgba(255,255,255,.06)"/>
+                    <g class="fds-alert"><circle cx="97.7" cy="216.1" r="21" fill="none" stroke-width="1.25" stroke-dasharray="3 3"/></g>
+                    <text class="fds-lbl fds-c4" id="sim-c4" data-fds-c4 x="97.7" y="246" text-anchor="middle">Client 4</text>
+                  </g>
+                  <g>
+                    <circle cx="46.9" cy="99.9" r="15" fill="#0B0B0D" stroke="rgba(245,245,247,.16)" stroke-width="3"/>
+                    <circle cx="46.9" cy="99.9" r="15" fill="none" stroke="#E5E5EA" stroke-width="3" stroke-dasharray="42.41 94.25" transform="rotate(-90 46.9 99.9)"/>
+                    <circle cx="46.9" cy="99.9" r="7" fill="rgba(255,255,255,.06)"/>
+                    <text class="fds-lbl" x="46.9" y="129" text-anchor="middle">Client 5</text>
                   </g>
                 </svg>
-              </figure>
-              <div class="sim-panel">
-                <div class="seg-group">
-                  <p class="seg-label" id="lbl-threat">Threat</p>
-                  <div class="seg" role="group" aria-labelledby="lbl-threat">
-                    <button type="button" data-threat="none" aria-pressed="true">None</button>
-                    <button type="button" data-threat="flip" aria-pressed="false">Label flip</button>
-                    <button type="button" data-threat="backdoor" aria-pressed="false">Backdoor</button>
-                    <button type="button" data-threat="byz" aria-pressed="false">Noise</button>
-                  </div>
-                </div>
-                <div class="seg-group">
-                  <p class="seg-label" id="lbl-def">Aggregation</p>
-                  <div class="seg" role="group" aria-labelledby="lbl-def">
-                    <button type="button" data-def="fedavg" aria-pressed="true">FedAvg</button>
-                    <button type="button" data-def="clip" aria-pressed="false">Clipping</button>
-                    <button type="button" data-def="median" aria-pressed="false">Median</button>
-                    <button type="button" data-def="krum" aria-pressed="false">Krum</button>
-                  </div>
-                </div>
-                <dl class="sim-read" aria-live="polite">
-                  <div><dt>Clients</dt><dd id="r-clients">Five clients train on their own traffic and send honest updates. Each ring shows how much attack traffic that client sees.</dd></div>
-                  <div><dt>Server</dt><dd id="r-server">FedAvg averages every update, weighted by each client’s sample count.</dd></div>
-                  <div class="sim-metric"><dt>Scored by</dt><dd>Balanced accuracy, MCC, attack-class F1, AUROC and backdoor success rate, over five seeds.</dd></div>
-                </dl>
+                <button type="button" class="fds-node" style="left:50%;top:12.977%" aria-label="Client 1 · 18% attack traffic, Honest update"></button>
+                <button type="button" class="fds-node" style="left:86.972%;top:40.42%" aria-label="Client 2 · 62% attack traffic, Honest update"></button>
+                <button type="button" class="fds-node" style="left:72.861%;top:84.771%" aria-label="Client 3 · 35% attack traffic, Honest update"></button>
+                <button type="button" class="fds-node" style="left:27.139%;top:84.771%" aria-label="Client 4 · 80% attack traffic, Honest update"></button>
+                <button type="button" class="fds-node" style="left:13.028%;top:40.42%" aria-label="Client 5 · 45% attack traffic, Honest update"></button>
+                <div class="fds-tip" role="tooltip" hidden></div>
               </div>
+            </figure>
+            <div class="fds-panel">
+              <div class="fds-group">
+                <p class="fds-label" id="lbl-threat">Threat</p>
+                <div class="fds-seg" role="group" aria-labelledby="lbl-threat">
+                  <span class="fds-seg-ind" aria-hidden="true"></span>
+                  <button type="button" data-threat="none" aria-pressed="true">None</button>
+                  <button type="button" data-threat="flip" aria-pressed="false">Label flip</button>
+                  <button type="button" data-threat="backdoor" aria-pressed="false">Backdoor</button>
+                  <button type="button" data-threat="byz" aria-pressed="false">Noise</button>
+                </div>
+              </div>
+              <div class="fds-group">
+                <p class="fds-label" id="lbl-def">Aggregation</p>
+                <div class="fds-seg" role="group" aria-labelledby="lbl-def">
+                  <span class="fds-seg-ind" aria-hidden="true"></span>
+                  <button type="button" data-def="fedavg" aria-pressed="true">FedAvg</button>
+                  <button type="button" data-def="clip" aria-pressed="false">Clipping</button>
+                  <button type="button" data-def="median" aria-pressed="false">Median</button>
+                  <button type="button" data-def="krum" aria-pressed="false">Krum</button>
+                </div>
+              </div>
+              <dl class="fds-read">
+                <div><dt>Clients</dt><dd id="r-clients" data-fds-clients>Five clients train on their own traffic and send honest updates. Each ring shows how much attack traffic that client sees.</dd></div>
+                <div><dt>Server</dt><dd id="r-server" data-fds-server>FedAvg averages every update, weighted by each client’s sample count.</dd></div>
+                <div class="fds-scored"><dt>Scored by</dt><dd>Balanced accuracy, MCC, attack-class F1, AUROC and backdoor success rate, over five seeds.</dd></div>
+              </dl>
+              <div class="fds-tel">
+                <dl class="fds-tel-grid">
+                  <div data-tel="ba"><dt>Balanced accuracy</dt><dd><span class="fds-tel-val">0.946</span><span class="fds-tel-delta">baseline</span></dd></div>
+                  <div data-tel="f1"><dt>Attack F1</dt><dd><span class="fds-tel-val">0.928</span><span class="fds-tel-delta">baseline</span></dd></div>
+                  <div data-tel="asr"><dt>Backdoor SR</dt><dd><span class="fds-tel-val">—</span><span class="fds-tel-delta">backdoor only</span></dd></div>
+                </dl>
+                <p class="fds-tel-note">Paper results: mean over five datasets and five seeds, with 20% of clients malicious. The diagram is illustrative.</p>
+              </div>
+              <p class="fds-sr" data-fds-live aria-live="polite"></p>
             </div>
           </div>
+        </div>
           <div class="device-caption">
             <h2>FedIDS-Bench</h2>
             <p>An open benchmark for federated intrusion detection. Co-authored research, 2026.</p>
@@ -408,21 +211,18 @@
               <a class="lnk-light" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-        </div>
       </div>
-
-      <p class="scroll-hint" aria-hidden="true">Scroll</p>
     </div>
   </section>
 
   <!-- Overview band (charcoal) -->
-  <section class="chapter bg-charcoal" data-theme="dark" aria-labelledby="about-title">
+  <section class="chapter overview-band bg-charcoal" data-theme="dark" aria-labelledby="about-title">
     <div class="wrap">
       <h2 id="about-title" class="chapter-title reveal">Research rigor.<br>Product instinct.</h2>
       <p class="lead reveal text-silver mt-8 max-w-[38ch]" style="--d:120ms">I’m an AI &amp; Data Science undergraduate at Sri Eshwar College of Engineering, class of 2027, and I’ve completed the foundation level of IIT Madras’s BS in Data Science. I build LLM and agent pipelines, evaluate models carefully, and ship the APIs and interfaces around them.</p>
       <div class="glance">
         <div class="reveal" style="--d:0ms"><p class="glance-num">2</p><p class="glance-cap">Co-authored research manuscripts</p></div>
-        <div class="reveal" style="--d:80ms"><p class="glance-num">7</p><p class="glance-cap">Projects with public source on GitHub</p></div>
+        <div class="reveal" style="--d:80ms"><p class="glance-num" data-count>7</p><p class="glance-cap">Projects with public source on GitHub</p></div>
         <div class="reveal" style="--d:160ms"><p class="glance-num">Band 8</p><p class="glance-cap">IELTS Academic</p></div>
         <div class="reveal" style="--d:240ms"><p class="glance-num">N5</p><p class="glance-cap">JLPT certified. NAT-TEST 3Q passed. N2 in progress.</p></div>
       </div>
@@ -455,14 +255,14 @@
           </select>
         </div>
         <div class="m-names" aria-hidden="true">
-          <span>FedIDS-Bench</span><span>Medical Report Simplifier</span><span>Startup AI Dashboard</span>
+          <span class="m-pill"></span><span>FedIDS-Bench</span><span>Medical Report Simplifier</span><span>Startup AI Dashboard</span>
         </div>
       </div>
 
       <div id="matrix">
         <div class="m-row m-head">
           <div class="m-cell" data-p="0">
-            <div class="thumb" aria-hidden="true">
+            <div class="thumb glass" aria-hidden="true">
               <svg viewBox="0 0 240 180" fill="none">
                 <g stroke="#86868B" stroke-width="1.5" stroke-dasharray="3 4">
                   <line x1="120" y1="42" x2="120" y2="92"/><line x1="179" y1="76.5" x2="120" y2="92"/><line x1="156.4" y1="132.5" x2="120" y2="92"/><line x1="83.6" y1="132.5" x2="120" y2="92"/><line x1="61" y1="76.5" x2="120" y2="92"/>
@@ -479,7 +279,7 @@
             <p class="mt-4"><a class="lnk text-[15px]" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></p>
           </div>
           <div class="m-cell" data-p="1">
-            <div class="thumb" aria-hidden="true">
+            <div class="thumb glass" aria-hidden="true">
               <svg viewBox="0 0 240 180" fill="none">
                 <rect x="40" y="38" width="66" height="100" rx="9" stroke="#1D1D1F" stroke-width="2" fill="#fff"/>
                 <g stroke="#86868B" stroke-width="3" stroke-linecap="round">
@@ -499,7 +299,7 @@
             <p class="mt-4"><a class="lnk text-[15px]" href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></p>
           </div>
           <div class="m-cell" data-p="2">
-            <div class="thumb" aria-hidden="true">
+            <div class="thumb glass" aria-hidden="true">
               <svg viewBox="0 0 240 180" fill="none">
                 <rect x="34" y="34" width="172" height="112" rx="11" stroke="#1D1D1F" stroke-width="2" fill="#fff"/>
                 <line x1="34" y1="52" x2="206" y2="52" stroke="#D2D2D7" stroke-width="1.5"/>
@@ -533,9 +333,9 @@
         <div class="m-row">
           <p class="m-label">By the numbers</p>
           <div class="m-cell" data-p="0">
-            <div class="stat"><p class="stat-num">2,475</p><p class="stat-cap">experiment runs in the paper grid</p></div>
-            <div class="stat"><p class="stat-num">5</p><p class="stat-cap">public intrusion datasets on one 31-feature core</p></div>
-            <div class="stat"><p class="stat-num">136</p><p class="stat-cap">automated tests</p></div>
+            <div class="stat"><p class="stat-num" data-count>2,475</p><p class="stat-cap">experiment runs in the paper grid</p></div>
+            <div class="stat"><p class="stat-num" data-count>5</p><p class="stat-cap">public intrusion datasets on one 31-feature core</p></div>
+            <div class="stat"><p class="stat-num" data-count>136</p><p class="stat-cap">automated tests</p></div>
           </div>
           <div class="m-cell" data-p="1">
             <div class="stat"><p class="stat-num">0</p><p class="stat-cap">cloud API calls. Inference runs on localhost.</p></div>
@@ -543,7 +343,7 @@
             <div class="stat"><p class="stat-num">Grade 8</p><p class="stat-cap">target reading level, scored with Flesch–Kincaid</p></div>
           </div>
           <div class="m-cell" data-p="2">
-            <div class="stat"><p class="stat-num">11</p><p class="stat-cap">REST endpoints</p></div>
+            <div class="stat"><p class="stat-num" data-count>11</p><p class="stat-cap">REST endpoints</p></div>
             <div class="stat"><p class="stat-num">5</p><p class="stat-cap">modules: analytics, prediction, NLP, forecasting, plain-English query</p></div>
             <div class="stat"><p class="stat-num">1</p><p class="stat-cap">command to deploy with Docker Compose</p></div>
           </div>
@@ -662,25 +462,25 @@
     <div class="also">
       <h3 class="reveal text-[clamp(28px,4vw,40px)] font-bold tracking-[-0.03em] leading-[1.1] text-ink">Also shipped.</h3>
       <div class="also-grid">
-        <article class="card reveal" style="--d:0ms">
+        <article class="card glass reveal" style="--d:0ms">
           <h4>Skin-Scan AI</h4>
           <p>A Flask app serving a Keras CNN trained on HAM10000’s seven lesion classes, with a chat-style interface.</p>
           <p class="card-tech">TensorFlow · Keras · Flask</p>
           <a class="lnk" href="https://github.com/ram-kumar-kalimuthu/skin-disease-prediction" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="card reveal" style="--d:80ms">
+        <article class="card glass reveal" style="--d:80ms">
           <h4>Virtual Keyboard &amp; Mouse</h4>
           <p>Touchless typing and cursor control from a webcam, with dwell typing, word prediction and gesture mode switching.</p>
           <p class="card-tech">OpenCV · MediaPipe · PyAutoGUI</p>
           <a class="lnk" href="https://github.com/ram-kumar-kalimuthu/virtual-keyboard-and-mouse-using-cv" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="card reveal" style="--d:160ms">
+        <article class="card glass reveal" style="--d:160ms">
           <h4>Kotoba Line</h4>
           <p>A Japanese course in the browser: kana, spaced repetition, five games and graded reading, built on 5,298 words and 979 kanji from open data.</p>
           <p class="card-tech">JavaScript · Python build pipeline</p>
           <a class="lnk" href="https://github.com/ram-kumar-kalimuthu/japanese_app" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="card reveal" style="--d:240ms">
+        <article class="card glass reveal" style="--d:240ms">
           <h4>Flood Early Warning</h4>
           <p>An ESP32 water-level monitor with an ultrasonic sensor, three-level alerts and MQTT telemetry, simulated in Wokwi.</p>
           <p class="card-tech">ESP32 · C++ · MQTT</p>
@@ -811,305 +611,10 @@
     </ul>
     <div class="fine">
       <p>© 2026 Ram Kumar K.</p>
-      <p>Built with Tailwind CSS and vanilla JavaScript.</p>
+      <p>Built with Tailwind CSS, Three.js, GSAP, Lenis and vanilla JavaScript.</p>
     </div>
   </div>
 </footer>
 
-<script>
-(function () {
-  'use strict';
-  var root = document.documentElement;
-  var isRM = function () { return root.classList.contains('rm'); };
-
-  /* cubic-bezier(0.25, 0.1, 0.25, 1) for scroll-linked motion */
-  function bezier(x1, y1, x2, y2) {
-    var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
-    var cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
-    function sx(t) { return ((ax * t + bx) * t + cx) * t; }
-    function sy(t) { return ((ay * t + by) * t + cy) * t; }
-    function dx(t) { return (3 * ax * t + 2 * bx) * t + cx; }
-    return function (x) {
-      if (x <= 0) return 0; if (x >= 1) return 1;
-      var t = x;
-      for (var i = 0; i < 8; i++) {
-        var e = sx(t) - x; if (Math.abs(e) < 1e-5) break;
-        var d = dx(t); if (Math.abs(d) < 1e-6) break;
-        t -= e / d;
-      }
-      return sy(Math.min(1, Math.max(0, t)));
-    };
-  }
-  var ease = bezier(0.25, 0.1, 0.25, 1);
-  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
-
-  /* Hero scroll scrub */
-  var hero = document.querySelector('.hero');
-  var stage = hero.querySelector('.hero-stage');
-  var beats = Array.prototype.slice.call(hero.querySelectorAll('[data-beat]'));
-  var deviceLayer = hero.querySelector('[data-beat="3"]');
-  var deviceInner = deviceLayer.querySelector('.device-wrap');
-  var hint = hero.querySelector('.scroll-hint');
-  var fit = 1;
-
-  function setLayer(el, o, y, s) {
-    el.style.opacity = o.toFixed(3);
-    el.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
-  }
-  function clearLayer(el) { el.style.opacity = ''; el.style.transform = ''; el.style.pointerEvents = ''; }
-
-  function computeFit() {
-    if (isRM()) { fit = 1; return; }
-    var avail = stage.clientHeight - 48 - 24;
-    var h = deviceInner.offsetHeight;
-    fit = h > 0 ? Math.min(1, avail / h) : 1;
-  }
-
-  function heroProgress() {
-    var total = hero.offsetHeight - stage.offsetHeight;
-    return total > 0 ? clamp01(-hero.getBoundingClientRect().top / total) : 0;
-  }
-
-  function scrubHero() {
-    if (isRM()) { beats.forEach(clearLayer); return; }
-    var p = heroProgress();
-    var out0 = ease(seg(p, 0.06, 0.18));
-    setLayer(beats[0], 1 - out0, -20 * out0, 1 + 0.06 * ease(seg(p, 0, 0.18)));
-    var in1 = ease(seg(p, 0.20, 0.28)), out1 = ease(seg(p, 0.38, 0.46));
-    setLayer(beats[1], in1 * (1 - out1), 24 * (1 - in1) - 20 * out1, 0.98 + 0.02 * in1 + 0.04 * out1);
-    var in2 = ease(seg(p, 0.48, 0.56)), out2 = ease(seg(p, 0.64, 0.70));
-    setLayer(beats[2], in2 * (1 - out2), 24 * (1 - in2) - 20 * out2, 0.98 + 0.02 * in2 + 0.04 * out2);
-    var in3 = ease(seg(p, 0.70, 0.82));
-    setLayer(deviceLayer, in3, 24 * (1 - in3), fit * (0.96 + 0.04 * in3));
-    deviceLayer.style.pointerEvents = in3 > 0.5 ? 'auto' : 'none';
-    if (hint) hint.style.opacity = (1 - seg(p, 0, 0.05)).toFixed(3);
-  }
-
-  /* Keyboard users tabbing into the hidden mockup get scrolled to it. */
-  deviceLayer.addEventListener('focusin', function () {
-    if (isRM()) return;
-    if (parseFloat(deviceLayer.style.opacity || '0') > 0.9) return;
-    var total = hero.offsetHeight - stage.offsetHeight;
-    window.scrollTo({ top: hero.offsetTop + total * 0.9, behavior: 'auto' });
-  });
-
-  /* Header theme follows the chapter underneath it, plus scroll-spy. */
-  var header = document.querySelector('.hdr');
-  var themed = Array.prototype.slice.call(document.querySelectorAll('main [data-theme], footer[data-theme]'));
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.hdr-link'));
-  function updateHeader() {
-    var t = 'dark';
-    for (var i = 0; i < themed.length; i++) {
-      var r = themed[i].getBoundingClientRect();
-      if (r.top <= 24 && r.bottom > 24) { t = themed[i].getAttribute('data-theme'); break; }
-    }
-    if (header.getAttribute('data-theme') !== t) header.setAttribute('data-theme', t);
-    var y = window.innerHeight * 0.35, current = null;
-    navLinks.forEach(function (a) {
-      var sec = document.querySelector(a.getAttribute('href'));
-      if (!sec) return;
-      var r = sec.getBoundingClientRect();
-      if (r.top <= y && r.bottom > y) current = a;
-    });
-    navLinks.forEach(function (a) { if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  }
-
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { ticking = false; scrubHero(); updateHeader(); });
-  }
-  function onResize() { computeFit(); applyMatrix(); scrubHero(); updateHeader(); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onResize);
-
-  var rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var onRM = function (e) { root.classList.toggle('rm', e.matches); revealAll(); onResize(); };
-  if (rmQuery.addEventListener) rmQuery.addEventListener('change', onRM); else if (rmQuery.addListener) rmQuery.addListener(onRM);
-
-  /* Scroll reveals */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  function revealAll() { revealEls.forEach(function (el) { el.classList.add('in'); }); }
-  if ('IntersectionObserver' in window && !isRM()) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else { revealAll(); }
-
-  /* Federated-round simulator */
-  var svg = document.getElementById('sim-svg');
-  var sim = { threat: 'none', def: 'fedavg' };
-  var THREAT = {
-    none: 'Five clients train on their own traffic and send honest updates. Each ring shows how much attack traffic that client sees.',
-    flip: 'Client 4 trains on flipped labels, nudging the shared model to call attacks benign.',
-    backdoor: 'Client 4 plants a hidden trigger so chosen attack flows get waved through.',
-    byz: 'Client 4 sends random noise instead of a real update.'
-  };
-  var DEF_IDLE = {
-    fedavg: 'FedAvg averages every update, weighted by each client’s sample count.',
-    clip: 'Norm clipping caps how far any single update can move the model.',
-    median: 'Coordinate-wise median keeps the middle value for every parameter.',
-    krum: 'Krum scores each update against its neighbors and keeps the most central one.'
-  };
-  var DEF_ACTIVE = {
-    fedavg: 'FedAvg averages the bad update in like any other. The benchmark measures the damage.',
-    clip: 'Clipping shrinks the bad update before averaging. The benchmark measures what it recovers.',
-    median: 'The median sidelines extreme values from the bad update. The benchmark measures what it recovers.',
-    krum: 'Krum drops the update that sits farthest from the rest. The benchmark measures what it recovers.'
-  };
-  var AGG = { fedavg: 'FedAvg', clip: 'Norm clipping', median: 'Coordinate median', krum: 'Krum' };
-  var rClients = document.getElementById('r-clients');
-  var rServer = document.getElementById('r-server');
-  var aggLabel = document.getElementById('sim-agg');
-  var c4Label = document.getElementById('sim-c4');
-  var simButtons = Array.prototype.slice.call(document.querySelectorAll('.sim-panel button'));
-  function renderSim() {
-    svg.setAttribute('data-threat', sim.threat);
-    svg.setAttribute('data-def', sim.def);
-    rClients.textContent = THREAT[sim.threat];
-    rServer.textContent = sim.threat === 'none' ? DEF_IDLE[sim.def] : DEF_ACTIVE[sim.def];
-    aggLabel.textContent = AGG[sim.def];
-    c4Label.textContent = sim.threat === 'none' ? 'Client 4' : 'Client 4 · compromised';
-    simButtons.forEach(function (b) {
-      var on = b.hasAttribute('data-threat') ? b.getAttribute('data-threat') === sim.threat : b.getAttribute('data-def') === sim.def;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  simButtons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.hasAttribute('data-threat')) sim.threat = b.getAttribute('data-threat');
-      else sim.def = b.getAttribute('data-def');
-      renderSim();
-    });
-  });
-
-  /* Compare matrix: three columns on desktop, two pickable columns on mobile. */
-  var desk = window.matchMedia('(min-width: 768px)');
-  var picks = [document.getElementById('pickA'), document.getElementById('pickB')];
-  var shown = [0, 1];
-  function applyMatrix() {
-    var cells = document.querySelectorAll('#matrix [data-p]');
-    for (var i = 0; i < cells.length; i++) {
-      var c = cells[i], p = +c.getAttribute('data-p');
-      if (desk.matches) { c.hidden = false; c.style.order = ''; }
-      else { var k = shown.indexOf(p); c.hidden = k < 0; c.style.order = k < 0 ? '' : String(k); }
-    }
-  }
-  picks.forEach(function (s, i) {
-    s.addEventListener('change', function () {
-      var v = +s.value, other = 1 - i;
-      if (shown[other] === v) { shown[other] = shown[i]; picks[other].value = String(shown[other]); }
-      shown[i] = v;
-      applyMatrix();
-    });
-  });
-  if (desk.addEventListener) desk.addEventListener('change', applyMatrix); else if (desk.addListener) desk.addListener(applyMatrix);
-
-  /* Deep-dive drawer */
-  var drawer = document.getElementById('drawer');
-  var panels = Array.prototype.slice.call(drawer.querySelectorAll('.dd-panel'));
-  var ddButtons = Array.prototype.slice.call(document.querySelectorAll('[data-dd]'));
-  var openIdx = -1, closeTimer = null;
-  function setDrawer(i) {
-    var next = i === openIdx ? -1 : i;
-    openIdx = next;
-    clearTimeout(closeTimer);
-    ddButtons.forEach(function (b) {
-      var on = +b.getAttribute('data-dd') === openIdx;
-      b.setAttribute('aria-expanded', on ? 'true' : 'false');
-      b.querySelector('.dd-txt').textContent = on ? 'Close' : 'Open';
-    });
-    if (next >= 0) {
-      panels.forEach(function (p, k) { p.hidden = k !== next; });
-      drawer.classList.add('open');
-      setTimeout(function () {
-        var r = drawer.getBoundingClientRect();
-        if (r.top > window.innerHeight * 0.7 || r.top < 0) {
-          window.scrollTo({ top: window.scrollY + r.top - 120, behavior: isRM() ? 'auto' : 'smooth' });
-        }
-      }, 60);
-    } else {
-      drawer.classList.remove('open');
-      closeTimer = setTimeout(function () { if (openIdx < 0) panels.forEach(function (p) { p.hidden = true; }); }, isRM() ? 0 : 700);
-    }
-  }
-  ddButtons.forEach(function (b) { b.addEventListener('click', function () { setDrawer(+b.getAttribute('data-dd')); }); });
-  drawer.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-dd-close]');
-    if (!btn) return;
-    var was = openIdx;
-    setDrawer(openIdx);
-    var trigger = ddButtons.filter(function (b) { return +b.getAttribute('data-dd') === was && !b.closest('[hidden]'); })[0];
-    if (trigger) trigger.focus({ preventScroll: true });
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openIdx >= 0) setDrawer(openIdx); });
-
-  /* Spec drawer */
-  var specBtn = document.getElementById('spec-toggle');
-  var specMore = document.getElementById('spec-more');
-  var specInner = specMore.querySelector('.drawer-inner');
-  specInner.setAttribute('inert', '');
-  specBtn.addEventListener('click', function () {
-    var open = specBtn.getAttribute('aria-expanded') !== 'true';
-    specBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    specMore.classList.toggle('open', open);
-    if (open) specInner.removeAttribute('inert'); else specInner.setAttribute('inert', '');
-    specBtn.querySelector('span').textContent = open ? 'Show fewer specs' : 'Show all specs';
-  });
-
-  /* One-click copy email */
-  var copyBtn = document.getElementById('copy-email');
-  var copyLabel = copyBtn.querySelector('.copy-label');
-  var copyStatus = document.getElementById('copy-status');
-  var copyTimer = null;
-  function legacyCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function copied(ok) {
-    copyLabel.textContent = ok ? 'Copied' : 'Select and copy below';
-    copyStatus.textContent = ok ? 'Email address copied to clipboard.' : 'Copy failed. The address is shown below.';
-    if (!ok) {
-      var range = document.createRange();
-      range.selectNodeContents(document.getElementById('email-text'));
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    }
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(function () { copyLabel.textContent = 'Copy email'; }, 2200);
-  }
-  copyBtn.addEventListener('click', function () {
-    var email = copyBtn.getAttribute('data-email');
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(email).then(function () { copied(true); }, function () { copied(legacyCopy(email)); });
-    } else {
-      copied(legacyCopy(email));
-    }
-  });
-
-  renderSim();
-  onResize();
-
-  /* Reveal the page once the Tailwind CDN has compiled (or after 2 s). */
-  var probe = document.getElementById('tw-probe');
-  var t0 = performance.now();
-  (function waitForTailwind() {
-    if ((probe && probe.offsetWidth === 3) || performance.now() - t0 > 2000) {
-      root.classList.add('ready');
-      onResize();
-    } else {
-      requestAnimationFrame(waitForTailwind);
-    }
-  })();
-})();
-</script>
 </body>
 </html>
