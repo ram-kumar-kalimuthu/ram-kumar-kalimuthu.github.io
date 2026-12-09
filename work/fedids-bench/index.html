@@ -98,8 +98,8 @@
         <p>FedAvg weights each client by the sample count it reports, and nothing checks the report. When a fifth of the clients claim a million samples each while flipping their labels, the shared model ends up worse than a coin flip. Weighting every client equally holds it at 0.86.</p>
       </div>
       <div class="wide stats rv">
-        <p class="stat"><span class="stat-num hot">0.12</span><span class="stat-label">Balanced accuracy of count-weighted FedAvg under inflated counts and label flipping, Dirichlet(0.5) partition</span></p>
-        <p class="stat"><span class="stat-num">0.86</span><span class="stat-label">The same attack with every client weighted equally</span></p>
+        <p class="stat"><span class="stat-num hot" data-from="0.95">0.12</span><span class="stat-label">Balanced accuracy of count-weighted FedAvg under inflated counts and label flipping, Dirichlet(0.5) partition</span></p>
+        <p class="stat"><span class="stat-num" data-from="0.95">0.86</span><span class="stat-label">The same attack with every client weighted equally</span></p>
       </div>
       <div class="prose">
         <h3>Every defense has a breaking point</h3>
@@ -109,8 +109,8 @@
         <p>A model trained on one dataset and tested on another is close to chance, and it does barely better than a control that shuffles the feature columns, a gap of <span class="num">0.018</span>. The shared features don’t carry their meaning from one network to the next.</p>
       </div>
       <div class="wide stats rv">
-        <p class="stat"><span class="stat-num">4 of 20</span><span class="stat-label">Cross-dataset pairs where a model beats chance with 95% confidence, tested zero-shot</span></p>
-        <p class="stat"><span class="stat-num">−0.43</span><span class="stat-label">Average change in balanced accuracy from the same model’s in-domain score</span></p>
+        <p class="stat"><span class="stat-num" data-from="0">4 of 20</span><span class="stat-label">Cross-dataset pairs where a model beats chance with 95% confidence, tested zero-shot</span></p>
+        <p class="stat"><span class="stat-num" data-from="0">−0.43</span><span class="stat-label">Average change in balanced accuracy from the same model’s in-domain score</span></p>
       </div>
       <div class="prose">
         <h3>The algorithm barely matters</h3>

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="assets/site.js"></script>
+<script defer src="assets/round.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -41,6 +42,36 @@
         <div><dt>Most recently</dt><dd>Full-stack development intern, Better Tomorrow, 2025</dd></div>
         <div><dt>Elsewhere</dt><dd><a class="ext" href="https://github.com/ram-kumar-kalimuthu">GitHub</a><br><a class="ext" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a></dd></div>
       </dl>
+      <figure class="round-fig rv" data-round aria-labelledby="round-cap">
+        <div class="round-panel">
+          <div class="round-read">
+            <p class="round-set"><span data-r="rule">FedAvg</span>, <span data-r="k">2</span> of 10 poisoned</p>
+            <p class="round-num" data-r="num">0.542</p>
+            <p class="round-unit" data-r="unit">Balanced accuracy the paper measured</p>
+          </div>
+          <ul class="round-key" aria-hidden="true">
+            <li><i></i>Honest client</li>
+            <li><i class="k-poison"></i>Poisoned client</li>
+            <li><i class="k-update"></i>Update in flight</li>
+          </ul>
+          <canvas class="round-canvas" role="img" aria-label="Illustration of federated learning under attack. Ten clients send updates along cables to a shared model. Red clients send poisoned updates that push the model toward chance; with a trimmed mean, the poisoned updates bounce off a ring around the model instead."></canvas>
+        </div>
+        <div class="round-bar">
+          <div class="seg" role="group" aria-label="Aggregation rule">
+            <button type="button" data-rule="fedavg" aria-pressed="true">FedAvg</button>
+            <button type="button" data-rule="trimmed" aria-pressed="false">Trimmed mean</button>
+          </div>
+          <div class="step" role="group" aria-label="Poisoned clients">
+            <button type="button" data-step="-1" aria-label="One fewer poisoned client">−</button>
+            <span class="step-val"><span data-r="k">2</span> poisoned</span>
+            <button type="button" data-step="1" aria-label="One more poisoned client">+</button>
+          </div>
+          <button type="button" class="round-pause" data-pause aria-pressed="false">Pause</button>
+          <p class="round-hint">Tap a client to poison it<span class="mv">, or drag it to pull the cables</span>.</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-r="live"></p>
+        <figcaption id="round-cap">An illustration in two dimensions, not the experiment. Red clients send updates five times larger, pointed the wrong way. FedAvg averages every update; a trimmed mean first drops the two most extreme values on each axis, which holds until a third attacker joins. The number is what the paper measured for the same rule and share of attackers.</figcaption>
+      </figure>
     </div>
   </section>
 

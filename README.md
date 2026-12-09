@@ -5,7 +5,8 @@ Personal portfolio of Ram Kumar K, served by GitHub Pages at https://ram-kumar-k
 - `index.html`: the home page. Intro, selected work, smaller projects, about and contact.
 - `work/fedids-bench/index.html`: the FedIDS-Bench case study, served at `/work/fedids-bench/`.
 - `assets/site.css`: the whole design system (colours, type scale, grid, figures, diagrams).
-- `assets/site.js`: small enhancements only (header rule on scroll, figure tooltips, copy email, fade-in for figures). Every page works without it.
+- `assets/site.js`: small enhancements only (header rule on scroll, figure tooltips, copy email, figures that fill in, draw and count as they enter). Every page works without it, and all motion is off for readers who ask for reduced motion.
+- `assets/round.js`: the physics sketch at the top of the home page, one federated round on a Canvas 2D cable simulation. Drag a client, tap one to poison it, or switch the aggregation rule. It pauses when off screen and shows one still frame under reduced motion.
 - `assets/fonts/`: Schibsted Grotesk, self-hosted, under the SIL Open Font License (`OFL-Schibsted-Grotesk.txt`).
 - `assets/img/`: screenshots captured from Kotoba Line.
 - `fedids-sim.js` and `fedids-sim.css`: the interactive FedIDS-Bench round on the case study page. Every `[data-fedids-sim]` element mounts itself.
@@ -14,6 +15,8 @@ Personal portfolio of Ram Kumar K, served by GitHub Pages at https://ram-kumar-k
 ## Where the numbers come from
 
 The FedIDS-Bench heatmap, the backdoor chart and the findings quote the paper's run files in the FedIDS-Bench repository: `results/runs/robustness` (macro-average over five datasets and five seeds, 20% malicious clients), `results/report/claims.md` and `results/report/tables/backdoor_asr.csv`. The heatmap colours are computed from those values; change a number only by regenerating it there.
+
+The home page sketch is a two-dimensional toy, not the experiment. Its readout quotes the paper's model-poisoning sweep for ten clients (γ = 5; `results/report/tables/sweep_fraction.csv`, with 0 of 10 from the clean robustness runs). Its trimmed mean cuts two values from each end of each coordinate, like the benchmark's `trim_ratio: 0.2`.
 
 ## Adding a case study
 
