@@ -56,6 +56,8 @@ a:hover { text-decoration-color: currentColor; }
 .skip:focus { top: 12px; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+/* A flung screen leaves the page edge without widening the page (clip keeps sticky elements working). */
+main { overflow-x: clip; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
 
 /* Header */
@@ -116,8 +118,8 @@ a:hover .arrow::after, a.arrow:hover::after { transform: translateX(3px); }
 .step button:hover:not(:disabled) { border-color: var(--ink); }
 .step button:disabled { opacity: .35; cursor: default; }
 .step-val { min-width: 5.6em; text-align: center; font-variant-numeric: tabular-nums; }
-.round-pause { border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 6px 14px; transition: border-color .2s; }
-.round-pause:hover { border-color: var(--ink); }
+.round-pause, .pill { appearance: none; font: inherit; font-weight: 500; font-size: 14px; cursor: pointer; border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 6px 14px; transition: border-color .2s; }
+.round-pause:hover, .pill:hover { border-color: var(--ink); }
 .round-hint { flex: 1 1 13em; text-align: right; font-size: 13.5px; color: var(--ink-2); }
 .round-fig.is-still .round-pause, .round-fig.is-still .round-hint .mv { display: none; }
 .round-key { position: absolute; left: clamp(18px, 2.2vw, 28px); bottom: clamp(14px, 1.8vw, 22px); display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); pointer-events: none; }
@@ -226,6 +228,33 @@ a:hover .arrow::after, a.arrow:hover::after { transform: translateX(3px); }
   .dg-loop { justify-content: flex-start; padding-left: calc(50% - 21px); }
   .dg-loop-label { right: auto; left: calc(50% + 24px); }
 }
+
+/* Screen deck: real app screens to flick through (deck.js) */
+.deck-frame { position: relative; aspect-ratio: 16 / 10; margin-top: 28px; }
+.deck-card { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; background: #0e1117; box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 26px 50px -30px rgba(0, 0, 0, .6); will-change: transform; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.deck-card img { position: relative; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.deck-card::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--paper-2); opacity: var(--dim, 0); pointer-events: none; }
+.deck-card::after { content: ""; position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 45%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.deck-card.is-lit::after { opacity: 1; }
+.deck.is-live .deck-card.is-top { cursor: grab; }
+.deck.is-dragging .deck-card.is-top { cursor: grabbing; }
+.deck-bar { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.deck-label { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14.5px; font-weight: 600; }
+.deck-count { font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.deck-btn { appearance: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--rule-2); border-radius: 50%; background: var(--paper); cursor: pointer; transition: border-color .2s; }
+.deck-btn:hover { border-color: var(--ink); }
+.deck-btn::before { content: ""; width: 14px; height: 11px; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M0 5h11.5M7.5 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M0 5h11.5M7.5 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.deck-prev::before { transform: scaleX(-1); }
+.deck:not(.is-live) .deck-frame { aspect-ratio: auto; margin-top: 0; }
+.deck:not(.is-live) .deck-card { position: relative; margin-bottom: 14px; }
+.deck:not(.is-live) .deck-bar { display: none; }
+
+/* Pipeline sketch for the Medical Report Simplifier (audit.js) */
+.audit-panel { background: var(--paper-2); border-radius: 14px; overflow: hidden; container-type: inline-size; }
+.audit-canvas { display: block; width: 100%; height: clamp(280px, 21vw, 300px); }
+@container (max-width: 519px) { .audit-canvas { height: 244px; } }
+.audit-fig:not(.is-live) .audit-panel, .audit-fig:not(.is-live) .audit-bar { display: none; }
+.audit-fig.is-still [data-audit-pause] { display: none; }
 
 /* Index of smaller projects */
 .index-list li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); padding-block: 22px; border-bottom: 1px solid var(--rule); align-items: baseline; }
@@ -369,7 +398,8 @@ a:hover .arrow::after, a.arrow:hover::after { transform: translateX(3px); }
   .intro-lede, .contact-line { grid-column: 1 / -1; }
   .intro-meta { grid-template-columns: 1fr 1fr; }
   .round-hint { text-align: left; }
-  .round-panel { border-radius: 10px; }
+  .round-panel, .audit-panel { border-radius: 10px; }
+  .deck-frame { margin-top: 20px; }
   .about-grid { grid-template-columns: 1fr; }
   .hm { border-spacing: 2px; margin: -2px; }
   .hm .hm-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

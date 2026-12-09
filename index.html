@@ -15,6 +15,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="assets/site.js"></script>
 <script defer src="assets/round.js"></script>
+<script defer src="assets/deck.js"></script>
+<script defer src="assets/audit.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -128,23 +130,22 @@
         <p class="links"><a class="ext" href="https://github.com/ram-kumar-kalimuthu/startup_ai_dashboard">Source</a></p>
       </div>
       <figure class="project-figure fig rv">
-        <div class="fig-panel"><div class="dg dg-stack" role="img" aria-label="Architecture. A Streamlit front end with five pages calls a FastAPI backend with 11 REST endpoints. The backend runs five modules: analytics, a success predictor, pitch analysis, sector forecasts and plain-English questions. They read a SQLite database, filled by web scraping with a synthetic-data fallback. One docker compose command starts everything.">
-  <p class="dg-frame-label">One command: <code>docker compose up</code></p>
-  <div class="dg-node dg-mid"><span class="dg-t">Streamlit front end</span><span class="dg-s">Five pages</span></div>
-  <span class="dg-down" aria-hidden="true"></span>
-  <div class="dg-node dg-mid"><span class="dg-t">FastAPI backend</span><span class="dg-s">11 REST endpoints</span></div>
-  <span class="dg-down" aria-hidden="true"></span>
-  <div class="dg-row">
-    <div class="dg-node"><span class="dg-t">Analytics</span><span class="dg-s">Funding trends, sectors, maps</span></div>
-    <div class="dg-node"><span class="dg-t">Predictor</span><span class="dg-s">Gradient-boosted success model</span></div>
-    <div class="dg-node"><span class="dg-t">Pitch analysis</span><span class="dg-s">VADER sentiment, keyword scores</span></div>
-    <div class="dg-node"><span class="dg-t">Forecasts</span><span class="dg-s">Holt-Winters with confidence bands</span></div>
-    <div class="dg-node"><span class="dg-t">Ask the data</span><span class="dg-s">Plain English, optional Ollama</span></div>
-  </div>
-  <span class="dg-down" aria-hidden="true"></span>
-  <div class="dg-node dg-mid dg-store"><span class="dg-t">SQLite via SQLAlchemy</span><span class="dg-s">Scraped with BeautifulSoup, synthetic fallback</span></div>
-</div></div>
-        <figcaption>How the platform fits together, redrawn from the manuscript’s architecture figure.</figcaption>
+        <div class="deck" data-deck>
+          <div class="deck-frame">
+            <div class="deck-card" data-name="Analytics" style="z-index:5"><img src="assets/img/sad-analytics.webp" width="1600" height="1000" alt="Analytics page: totals for 500 startups, 8 sectors and $27.9B in funding, a chart of funding and startups founded by year, and a donut of funding by sector, with filters for sector, funding, year and stage in the sidebar." loading="lazy" decoding="async"></div>
+            <div class="deck-card" data-name="Success predictor" style="z-index:4"><img src="assets/img/sad-predictor.webp" width="1600" height="1000" alt="Success predictor: a form for company age, funding, investors, sector, stage, team size and revenue growth, beside a gauge reading 90.4% and a feature-importance chart led by funding stage." loading="lazy" decoding="async"></div>
+            <div class="deck-card" data-name="Pitch analyzer" style="z-index:3"><img src="assets/img/sad-pitch.webp" width="1600" height="1000" alt="Pitch analyzer: a sample fintech pitch scored for positive sentiment, an innovation score of 65 out of 100 and readability, with extracted themes such as blockchain and payments." loading="lazy" decoding="async"></div>
+            <div class="deck-card" data-name="Sector forecast" style="z-index:2"><img src="assets/img/sad-forecast.webp" width="1600" height="1000" alt="Sector forecast: AI and ML funding by year since 2010 with a three-year forecast and confidence band, and projected growth of 2.1%." loading="lazy" decoding="async"></div>
+            <div class="deck-card" data-name="Plain-English query" style="z-index:1"><img src="assets/img/sad-query.webp" width="1600" height="1000" alt="Plain-English query: the question Top 10 startups by funding, answered by the rule-based engine with a table of startups, sectors, funding and stage." loading="lazy" decoding="async"></div>
+          </div>
+          <div class="deck-bar">
+            <p class="deck-label"><span data-deck-name>Analytics</span><span class="deck-count" data-deck-count>1 / 5</span></p>
+            <button type="button" class="deck-btn deck-prev" data-deck-prev aria-label="Previous screen"></button>
+            <button type="button" class="deck-btn" data-deck-next aria-label="Next screen"></button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-deck-live></p>
+        </div>
+        <figcaption>Real screens, captured from the app running locally on its bundled sample data. Drag or tap the top screen to flip through them.</figcaption>
       </figure>
     </article>
 
@@ -160,22 +161,16 @@
         </dl>
         <p class="links"><a class="ext" href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA">Source</a></p>
       </div>
-      <figure class="project-figure fig rv">
-        <div class="fig-panel"><div class="dg dg-flow" role="img" aria-label="Pipeline. A report PDF has its text extracted with PyMuPDF, or Tesseract OCR for scanned pages. Llama 3.2 rewrites it in plain language through Ollama and LangChain, streamed live. A second prompt audits the rewrite for dropped findings, flipped negations and invented advice, and sends it back for another pass if a check fails. The result is scored with Flesch-Kincaid before and after, then exported as a PDF. Everything runs on localhost.">
-  <div class="dg-node f-pdf"><span class="dg-t">Report PDF</span><span class="dg-s">Typed or scanned</span></div>
-  <span class="dg-right f-a1" aria-hidden="true"></span>
-  <div class="dg-node f-ext"><span class="dg-t">Extract</span><span class="dg-s">PyMuPDF, Tesseract OCR for scans</span></div>
-  <span class="dg-right f-a2" aria-hidden="true"></span>
-  <div class="dg-node f-rw"><span class="dg-t">Rewrite</span><span class="dg-s">Llama 3.2 3B via Ollama and LangChain, streamed</span></div>
-  <span class="dg-loop f-a3" aria-hidden="true"><span class="dg-down"></span><span class="dg-up"></span><span class="dg-loop-label">Fails a check: rewrite again</span></span>
-  <div class="dg-node f-aud dg-hot"><span class="dg-t">Audit</span><span class="dg-s">Second prompt checks for dropped findings, flipped negations, invented advice</span></div>
-  <span class="dg-left f-a4" aria-hidden="true"></span>
-  <div class="dg-node f-sc"><span class="dg-t">Score</span><span class="dg-s">Flesch–Kincaid grade, before and after</span></div>
-  <span class="dg-left f-a5" aria-hidden="true"></span>
-  <div class="dg-node f-ex"><span class="dg-t">Export</span><span class="dg-s">Shareable PDF</span></div>
-  <p class="dg-frame-label f-note">Runs on localhost. No report leaves the machine.</p>
-</div></div>
-        <figcaption>A report’s path through the pipeline. Nothing goes to a cloud API.</figcaption>
+      <figure class="project-figure fig rv audit-fig" data-audit>
+        <div class="audit-panel">
+          <canvas class="audit-canvas" role="img" aria-label="Illustration of the pipeline. A report is extracted, rewritten by Llama 3.2 running locally, then checked by a second prompt. A rewrite that flips a negation, drops a finding or invents advice is sent back for another pass; one that passes is exported."></canvas>
+        </div>
+        <div class="round-bar audit-bar">
+          <button type="button" class="pill" data-audit-error>Slip an error into the next rewrite</button>
+          <button type="button" class="pill" data-audit-pause aria-pressed="false">Pause</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-audit-live></p>
+        <figcaption>An illustration of the pipeline, not a recording of the model. The audit checks for the three errors the app’s second prompt names, and a rewrite that fails goes back for another pass.</figcaption>
       </figure>
     </article>
   </section>
@@ -234,9 +229,9 @@
 
   <section class="wrap contact" id="contact" aria-labelledby="contact-title">
     <div class="grid">
-      <h2 class="contact-line" id="contact-title">Email is the best way to reach me: <a href="mailto:ramkumar.k2023ai-ds@sece.ac.in">ramkumar.k2023ai-ds@sece.ac.in</a></h2>
+      <h2 class="contact-line" id="contact-title">Email is the best way to reach me: <a href="mailto:ramkumartvkr@gmail.com">ramkumartvkr@gmail.com</a></h2>
       <div class="contact-actions">
-        <button class="btn" type="button" data-copy="ramkumar.k2023ai-ds@sece.ac.in">Copy email</button>
+        <button class="btn" type="button" data-copy="ramkumartvkr@gmail.com">Copy email</button>
         <a class="ext" href="https://github.com/ram-kumar-kalimuthu">GitHub</a>
         <a class="ext" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a>
         <a href="Ram_Kumar_K_Resume.pdf">Résumé (PDF)</a>
