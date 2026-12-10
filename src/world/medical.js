@@ -13,7 +13,9 @@ const GATES = [
   { x: 2.1, name: 'Audit' },
   { x: 6.2, name: 'Export' },
 ];
-const BELT_Y = 0.42, END = 8.7, START = -10.5, SPEED = 1.7;
+// The belt starts just left of Extract, so on a wide screen it stays clear of the text.
+const BELT_Y = 0.42, END = 8.7, START = -8.4, SPEED = 1.7;
+const BELT_W = 18, BELT_X = 0.1, BELT_REP = 23;
 
 export function createMedical(ctx) {
   const { renderer, small } = ctx;
@@ -23,8 +25,8 @@ export function createMedical(ctx) {
   const rig = studio(scene, renderer, { span: 14, key: [-0.45, 1.0, 0.6], fog: [70, 140], shadow: 0.17, sky: 1.5, keyI: 2.3, mapSize: small ? 1024 : 2048 });
 
   // ------------------------------------------------------------------ belt
-  const bed = new THREE.Mesh(roundedBox(20.5, 0.36, 2.4, 0.12, 2), clay(0xe2ded6));
-  bed.position.set(-1, BELT_Y / 2 - 0.02, 0);
+  const bed = new THREE.Mesh(roundedBox(BELT_W + 0.3, 0.36, 2.4, 0.12, 2), clay(0xe2ded6));
+  bed.position.set(BELT_X, BELT_Y / 2 - 0.02, 0);
   bed.castShadow = true; bed.receiveShadow = true;
   scene.add(bed);
   const beltTex = canvasTexture(128, 32, (g, w, h) => {
@@ -32,10 +34,10 @@ export function createMedical(ctx) {
     g.fillStyle = '#353535'; g.fillRect(0, 0, 14, h);
   });
   beltTex.texture.wrapS = THREE.RepeatWrapping;
-  beltTex.texture.repeat.set(26, 1);
-  const belt = new THREE.Mesh(new THREE.PlaneGeometry(20.2, 2.1), new THREE.MeshStandardMaterial({ map: beltTex.texture, roughness: 0.7 }));
+  beltTex.texture.repeat.set(BELT_REP, 1);
+  const belt = new THREE.Mesh(new THREE.PlaneGeometry(BELT_W, 2.1), new THREE.MeshStandardMaterial({ map: beltTex.texture, roughness: 0.7 }));
   belt.rotation.x = -Math.PI / 2;
-  belt.position.set(-1, BELT_Y + 0.165, 0);
+  belt.position.set(BELT_X, BELT_Y + 0.165, 0);
   belt.receiveShadow = true;
   scene.add(belt);
 
@@ -104,7 +106,8 @@ export function createMedical(ctx) {
     const mesh = new THREE.Mesh(cardGeo, looks.scan);
     mesh.castShadow = true; mesh.receiveShadow = true;
     scene.add(mesh);
-    cards.push({ mesh, x: START, y: BELT_Y + 0.2, z: (rand() - 0.5) * 0.3, vx: 0, vy: 0, vz: 0, spin: 0, ry: (rand() - 0.5) * 0.15, state: 'belt', look: 'scan', err: null, stage: 0, hop: 0 });
+    mesh.scale.setScalar(0.001);
+    cards.push({ mesh, x: START, y: BELT_Y + 0.2, z: (rand() - 0.5) * 0.3, vx: 0, vy: 0, vz: 0, spin: 0, ry: (rand() - 0.5) * 0.15, state: 'belt', look: 'scan', err: null, stage: 0, hop: 0, age: 0 });
   }
   function setLook(c, look) { c.look = look; c.mesh.material = looks[look]; }
 
@@ -126,7 +129,7 @@ export function createMedical(ctx) {
     camera.fov = portrait ? 40 : 28;
     frame(camera, view.w, view.h, {
       target, radius: portrait ? 7.0 : 8.6, azim: (portrait ? 34 : 16) + scrollP * 8 + hx * 4, elev: 24 - scrollP * 4 + hy * 3,
-      at: view.wide ? [0.67, 0.52] : [0.5, portrait ? 0.42 : 0.44], fill: 1,
+      at: view.wide ? [0.69, 0.52] : [0.5, portrait ? 0.42 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
     });
   }
 
@@ -136,7 +139,7 @@ export function createMedical(ctx) {
     scrollP = damp(scrollP, p, 6, dt);
     hx = damp(hx, htx, 3, dt); hy = damp(hy, hty, 3, dt);
     if (dt > 0) {
-      beltTex.texture.offset.x -= (SPEED * dt) / (20.2 / 26);
+      beltTex.texture.offset.x -= (SPEED * dt) / (BELT_W / BELT_REP);
       spawnT -= dt;
       if (spawnT <= 0) { spawn(); spawnT = 2.6; }
       eventT -= dt;
@@ -186,6 +189,8 @@ export function createMedical(ctx) {
           }
         }
       }
+      // A new scan grows in where the belt begins instead of popping into place.
+      if (c.age < 0.4) { c.age = Math.min(0.4, c.age + (ctx.still ? 0.4 : dt)); c.mesh.scale.setScalar(Math.max(0.001, 1 - (1 - c.age / 0.4) ** 3)); }
       c.mesh.position.set(c.x, c.y, c.z);
       c.mesh.rotation.y = c.ry;
     }
@@ -216,7 +221,7 @@ export function createMedical(ctx) {
   }
 
   // Start with the line already running.
-  for (let i = 0; i < 4; i++) { spawn(); cards[cards.length - 1].x = START + 2 + i * SPEED * 2.6; }
+  for (let i = 0; i < 4; i++) { spawn(); const c = cards[cards.length - 1]; c.x = START + 2 + i * SPEED * 2.6; c.age = 0.4; c.mesh.scale.setScalar(1); }
   cards.forEach((c) => { if (c.x >= GATES[0].x) { c.stage = 1; setLook(c, 'draft'); } if (c.x >= GATES[1].x) { c.stage = 2; setLook(c, 'plain'); } });
   spawnT = 1.2;
   return { scene, camera, resize, update, settle, pointer, status, act, actions: true, shadowLight: rig.sun };

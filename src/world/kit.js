@@ -136,12 +136,15 @@ export function canvasTexture(w, h, draw) {
 // Point a camera at a target from (azimuth, elevation) far enough away that a sphere
 // of `radius` fits, then slide the picture so the target lands at `at` (fractions of
 // the stage, 0..1 from the left and the top).
-export function frame(camera, w, h, { target, radius, azim = 0, elev = 30, at = [0.5, 0.5], fill = 1 }) {
+// keep: on screens narrower than this aspect ratio, pull back so the scene keeps the same
+// share of the width (a scene beside a text column must not grow into it).
+export function frame(camera, w, h, { target, radius, azim = 0, elev = 30, at = [0.5, 0.5], fill = 1, keep = 0 }) {
   camera.aspect = w / h;
   const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
   const hf = Math.atan(Math.tan(vf) * camera.aspect);
   const f = Math.min(vf, hf);
-  const dist = radius / Math.sin(f) / fill;
+  let dist = radius / Math.sin(f) / fill;
+  if (keep && camera.aspect < keep) dist *= keep / camera.aspect;
   const a = THREE.MathUtils.degToRad(azim), e = THREE.MathUtils.degToRad(elev);
   camera.position.set(
     target.x + dist * Math.cos(e) * Math.sin(a),

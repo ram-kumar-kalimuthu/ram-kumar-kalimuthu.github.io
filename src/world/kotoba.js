@@ -186,7 +186,7 @@ export function createKotoba(ctx) {
     camera.fov = portrait ? 42 : 28;
     frame(camera, view.w, view.h, {
       target, radius: portrait ? 7.6 : 8.4, azim: 30 + scrollP * 8 + hx * 4, elev: 29 - scrollP * 4 + hy * 3,
-      at: view.wide ? [0.7, 0.53] : [0.5, portrait ? 0.4 : 0.44], fill: 1,
+      at: view.wide ? [0.72, 0.53] : [0.5, portrait ? 0.4 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
     });
   }
 

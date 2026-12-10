@@ -106,7 +106,9 @@ function boot() {
     return c;
   }
 
-  function layoutOf(s) { return { wide: s.w >= 861, small }; }
+  // Wide: text sits over the left of the stage, so the scene keeps to the right. Project
+  // sections stack (scene, then text) up to 1100 px, the intro and contact up to 860.
+  function layoutOf(s) { return { wide: s.w >= (s.el.closest('.show') ? 1101 : 861), small }; }
 
   function ensure(s) {
     if (s.inst || s.failed) return !!s.inst;

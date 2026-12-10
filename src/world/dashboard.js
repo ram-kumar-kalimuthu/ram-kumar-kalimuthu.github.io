@@ -147,7 +147,7 @@ export function createDashboard(ctx) {
     camera.fov = portrait ? 38 : 28;
     frame(camera, view.w, view.h, {
       target, radius: portrait ? 5.6 : 6.4, azim: 16 + scrollP * 9 + hx * 5, elev: 10 - scrollP * 4 + hy * 3,
-      at: view.wide ? [0.66, 0.5] : [0.5, portrait ? 0.42 : 0.44], fill: 1,
+      at: view.wide ? [0.66, 0.5] : [0.5, portrait ? 0.42 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
     });
   }
   function update(dt, time, p) {

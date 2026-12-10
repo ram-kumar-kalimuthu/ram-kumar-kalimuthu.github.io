@@ -97,13 +97,15 @@ html:not(.js) [data-stage="calm"], html.no-webgl [data-stage="calm"] { backgroun
 .show .stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .92) 28%, rgba(255, 255, 255, 0) 47%); }
 .show + .show { border-top: 1px solid var(--rule); }
 .show-text { position: relative; z-index: 5; padding-block: 120px 140px; pointer-events: none; }
-.show-text > * { max-width: 33rem; }
+.show-text > * { max-width: min(33rem, 38vw); }
 .show-text a, .show-text button { pointer-events: auto; }
 .show-title { margin: 14px 0 0 -.04em; font-size: clamp(50px, 6.6vw, 106px); font-weight: 800; letter-spacing: -.05em; line-height: .9; }
-.show-lede { margin-top: 24px; font-size: clamp(17px, 1.3vw, 19.5px); line-height: 1.48; color: var(--ink-2); }
+.show-lede { margin-top: 24px; font-size: clamp(17px, 1.3vw, 19.5px); line-height: 1.48; color: var(--ink-2); text-shadow: 0 0 12px #fff, 0 0 4px #fff, 0 0 1px #fff; }
 .show-lede code { font-size: .8em; }
 .show-small { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
 .show .stage-ui { left: 44%; }
+/* The railway and the belt enter from the left, under the text: a longer white fade keeps the copy clear. */
+#kotoba .stage::after, #medical .stage::after { background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .95) 37%, rgba(255, 255, 255, 0) 53%); }
 
 /* ------------------------------------------------------------------ path */
 .path { padding-block: clamp(100px, 15vh, 170px) clamp(80px, 12vh, 140px); border-top: 1px solid var(--rule); }
@@ -138,21 +140,24 @@ html:not(.js) [data-stage="calm"], html.no-webgl [data-stage="calm"] { backgroun
 .showcase .site-foot { border-top: 0; }
 
 /* ------------------------------------------------------------------ tablets and phones */
-@media (max-width: 1080px) {
-  .show .stage::after { background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .92) 32%, rgba(255, 255, 255, 0) 54%); }
+/* Below 1100 px the text column would run into the scenes, so each project stacks:
+   its scene on a full-width band, then the text. */
+@media (max-width: 1100px) {
+  .show { display: block; min-height: 0; }
+  .show .stage { position: relative; inset: auto; height: clamp(400px, 66svh, 620px); }
+  .show .stage::after { display: none; }
+  .show-text { padding-block: 26px 64px; pointer-events: auto; }
+  .show-text > * { max-width: 33rem; }
+  .show .stage-ui { left: 0; bottom: 18px; gap: 8px; }
+  .stage-note { top: 82px; left: var(--gutter); right: var(--gutter); max-width: none; text-align: left; }
+  html:not(.js) .show [data-stage], html.no-webgl .show [data-stage] { background-position: 68% center; }
 }
 @media (max-width: 860px) {
   .dots { display: none; }
   .hero { min-height: max(640px, 100svh); }
   .hero .stage::after { background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, .82) 42%, rgba(255, 255, 255, 0) 62%); }
-  .hero .stage-ui, .show .stage-ui { left: 0; }
-  .show { display: block; min-height: 0; }
-  .show .stage { position: relative; inset: auto; height: clamp(400px, 66svh, 620px); }
-  .show .stage::after { display: none; }
-  .show-text { padding-block: 26px 64px; pointer-events: auto; }
-  .stage-note { top: 82px; left: var(--gutter); right: var(--gutter); max-width: none; text-align: left; }
+  .hero .stage-ui { left: 0; }
   .stage .stage-ui { bottom: 18px; gap: 8px; }
-  html:not(.js) .show [data-stage], html.no-webgl .show [data-stage] { background-position: 68% center; }
   html:not(.js) .hero [data-stage], html.no-webgl .hero [data-stage] { background-position: 66% 100%; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .timeline li { grid-template-columns: minmax(0, 1fr); }

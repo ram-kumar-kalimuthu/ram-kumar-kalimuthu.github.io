@@ -300,7 +300,7 @@ export function createFedids(ctx) {
     camera.fov = portrait ? 40 : 30;
     frame(camera, view.w, view.h, {
       target, radius: RING + 1.4, azim: 14 + scrollP * 10 + hx * 4, elev: 34 - scrollP * 5 + hy * 3,
-      at: view.wide ? [0.69, 0.5] : [0.5, portrait ? 0.4 : 0.42], fill: view.wide ? 0.95 : 1.0,
+      at: view.wide ? [0.69, 0.5] : [0.5, portrait ? 0.4 : 0.42], fill: view.wide ? 0.95 : 1.0, keep: view.wide ? 1.6 : 0,
     });
   }
 
