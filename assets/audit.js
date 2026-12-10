@@ -14,7 +14,13 @@
   if (!ctx) return;
   fig.classList.add('is-live');
 
-  const INK = '#111111', INK2 = '#595959', RULE = '#c2c2c2', RED = '#d0140f', PANEL = '#f2f2f1', PAPER = '#ffffff';
+  // Page colours come from the stylesheet. The report cards stay paper-coloured with dark text, so their red is the deep one.
+  const css = getComputedStyle(document.documentElement);
+  const hex = (n, d) => { const v = css.getPropertyValue(n).trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : d; };
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',');
+  const INK = hex('--ink', '#111111'), INK2 = hex('--ink-2', '#595959'), RULE = hex('--rule-2', '#c2c2c2'), RED = hex('--accent', '#d0140f'), PANEL = hex('--paper-2', '#f2f2f1'), PAGE = hex('--paper', '#ffffff');
+  const INKc = rgb(INK), REDc = rgb(RED);
+  const PAPER = '#eef0f2', CARD_INK = '#2e3034', CARD_RED = '#d0140f';
   const FONT = '"Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
   const ERRORS = ['Negation flipped', 'Finding dropped', 'Advice invented'];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -177,23 +183,23 @@
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(x, y); ctx.rotate(r * Math.PI / 180);
-    ctx.fillStyle = 'rgba(0,0,0,0.10)'; rrect(-cw / 2 + 2, -ch / 2 + 4, cw, ch, 4); ctx.fill();
-    ctx.fillStyle = PAPER; ctx.strokeStyle = 'rgba(17,17,17,0.55)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; rrect(-cw / 2 + 2, -ch / 2 + 4, cw, ch, 4); ctx.fill();
+    ctx.fillStyle = PAPER; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1;
     rrect(-cw / 2, -ch / 2, cw, ch, 4); ctx.fill(); ctx.stroke();
     if (c) {
       const pad = cw * 0.16, lh = (ch - pad * 2) / 6.4;
       c.lines.forEach((l, i) => {
         const ly = -ch / 2 + pad + lh * (i + 0.5);
-        ctx.fillStyle = mix('#3a3a3a', RED, Math.max(0, Math.min(1, l.c)));
+        ctx.fillStyle = mix(CARD_INK, CARD_RED, Math.max(0, Math.min(1, l.c)));
         rrect(-cw / 2 + pad, ly - 1.4, (cw - pad * 2) * l.w, small ? 2.4 : 2.8, 1.2); ctx.fill();
         if (l.flag > 0.05) { ctx.globalAlpha = alpha * Math.min(1, l.flag * 2); ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(cw / 2 + 5, ly, 3, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = alpha; }
       });
       if (c.scan !== undefined && c.scan >= 0) {
         const sy = -ch / 2 + ch * c.scan;
         const g = ctx.createLinearGradient(0, sy - 10, 0, sy + 2);
-        g.addColorStop(0, 'rgba(17,17,17,0)'); g.addColorStop(1, 'rgba(17,17,17,0.16)');
+        g.addColorStop(0, 'rgba(46,48,52,0)'); g.addColorStop(1, 'rgba(46,48,52,0.18)');
         ctx.fillStyle = g; ctx.fillRect(-cw / 2, sy - 10, cw, 12);
-        ctx.fillStyle = c.stage === 'audit' ? RED : INK; ctx.fillRect(-cw / 2 - 3, sy, cw + 6, 1.4);
+        ctx.fillStyle = c.stage === 'audit' ? CARD_RED : CARD_INK; ctx.fillRect(-cw / 2 - 3, sy, cw + 6, 1.4);
       }
     }
     ctx.restore();
@@ -206,8 +212,8 @@
     ctx.translate(x, y - ch / 2 - (small ? 16 : 20));
     ctx.font = `600 ${small ? 10.5 : 11.5}px ${FONT}`;
     const w = ctx.measureText(c.stamp).width + 16, h = small ? 20 : 22;
-    ctx.fillStyle = bad ? RED : INK; rrect(-w / 2, -h / 2, w, h, h / 2); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = bad ? CARD_RED : INK; rrect(-w / 2, -h / 2, w, h, h / 2); ctx.fill();
+    ctx.fillStyle = bad ? '#ffffff' : PAGE; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(c.stamp, 0, 0.5);
     ctx.restore();
   }
@@ -224,7 +230,7 @@
     text(small ? 'Your machine only' : 'Runs on the reader’s machine: no cloud API', 24, 26, 'left', INK2);
 
     // Rail and stations.
-    ctx.strokeStyle = 'rgba(17,17,17,0.45)'; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = `rgba(${INKc},0.45)`; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(xs.start + cw * 0.6, railY); ctx.lineTo(xs.export + cw, railY); ctx.stroke();
     const labelY = railY + (small ? 26 : 30);
     const st = [
@@ -251,10 +257,10 @@
     // The loop back from the audit to the rewrite.
     const ly = railY - ch - (small ? 48 : 52);
     ctx.save();
-    ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(208,20,15,0.55)'; ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = `rgba(${REDc},0.6)`; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(xs.audit, ly + 10); ctx.quadraticCurveTo((xs.audit + xs.rewrite) / 2, ly - 12, xs.rewrite + 6, ly + 10); ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = 'rgba(208,20,15,0.75)';
+    ctx.fillStyle = `rgba(${REDc},0.85)`;
     ctx.beginPath(); ctx.moveTo(xs.rewrite + 2, ly + 13); ctx.lineTo(xs.rewrite + 12, ly + 9); ctx.lineTo(xs.rewrite + 5, ly + 3); ctx.fill();
     text(small ? 'Fails a check' : 'Fails a check: rewrite again', (xs.audit + xs.rewrite) / 2, ly - 12, 'center', RED, 600, small ? 10.5 : 11.5);
 
@@ -262,13 +268,13 @@
     for (const f of fx) {
       const t = f.t / f.dur, e = 1 - t;
       if (f.type === 'pulse') {
-        ctx.strokeStyle = `rgba(17,17,17,${0.35 * e})`; ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(${INKc},${0.35 * e})`; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(f.x, railY - ch / 2 - 4, ch * 0.45 + 30 * t, 0, Math.PI * 2); ctx.stroke();
       } else if (f.type === 'kick') {
-        ctx.strokeStyle = `rgba(208,20,15,${0.8 * e})`; ctx.lineWidth = 2;
+        ctx.strokeStyle = `rgba(${REDc},${0.8 * e})`; ctx.lineWidth = 2;
         for (let i = 0; i < 3; i++) { const yy = railY - ch * (0.25 + i * 0.25); ctx.beginPath(); ctx.moveTo(f.x - cw / 2 - 8 - 30 * t, yy); ctx.lineTo(f.x - cw / 2 - 20 - 46 * t, yy); ctx.stroke(); }
       } else if (f.type === 'pass') {
-        ctx.strokeStyle = `rgba(17,17,17,${0.5 * e})`; ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(${INKc},${0.5 * e})`; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(f.x, railY - ch / 2 - 4, ch * 0.5 + 24 * t, 0, Math.PI * 2); ctx.stroke();
       }
     }

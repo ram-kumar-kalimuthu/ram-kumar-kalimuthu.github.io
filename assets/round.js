@@ -33,7 +33,13 @@
   const ANG = 25 * Math.PI / 180;
   const DIR = { x: Math.cos(ANG), y: Math.sin(ANG) };
   const ORDER = [2, 7, 4, 9, 0, 5, 1, 6, 3, 8];   // which client the + button poisons next
-  const INK = '#111111', INK2 = '#595959', RULE = '#b9b9b9', RED = '#d0140f', RED_D = '#9a0e0a', PANEL = '#f2f2f1';
+  // Colours come from the stylesheet, so the sketch follows the page's palette.
+  const css = getComputedStyle(document.documentElement);
+  const hex = (n, d) => { const v = css.getPropertyValue(n).trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : d; };
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',');
+  const INK = hex('--ink', '#111111'), INK2 = hex('--ink-2', '#595959'), RULE = hex('--rule-2', '#b9b9b9'), RED = hex('--accent', '#d0140f'), PANEL = hex('--paper-2', '#f2f2f1');
+  const INKc = rgb(INK), REDc = rgb(RED);
+  const BALL_SILVER = ['#ffffff', '#cdd0d5', '#7c8189'], BALL_RED = ['#ffa39b', '#f2483e', '#9e1d17'];
   const FONT = '"Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
   const SEG = 12;               // rope segments per cable
 
@@ -450,6 +456,12 @@
     ctx.strokeText(str, x, y);
     ctx.fillStyle = color; ctx.fillText(str, x, y);
   }
+  // Clients and the model are lit balls: silver for honest, red for poisoned.
+  function ball(x, y, r, stops) {
+    const g = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.08, x, y, r);
+    g.addColorStop(0, stops[0]); g.addColorStop(0.5, stops[1]); g.addColorStop(1, stops[2]);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
   function disc(x, y, r, fill, stroke, lw) {
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
@@ -467,7 +479,7 @@
     ctx.restore();
     const la = ANG + Math.PI;
     text('Chance · 0.50', cx + Math.cos(la) * (R + 9), cy + Math.sin(la) * (R + 9), 'right', INK2);
-    ctx.strokeStyle = 'rgba(17,17,17,0.55)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(${INKc},0.55)`; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(cx - 7, cy); ctx.lineTo(cx + 7, cy); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx, cy + 7); ctx.stroke();
     const away = Math.hypot(hub.x - cx, hub.y - cy);
     const ta = Math.max(0, Math.min(1, (away - ringR - 10) / 22));
@@ -475,7 +487,7 @@
 
     // Where the shared model has been, one dot per round.
     if (trail.length > 1) {
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(17,17,17,0.14)';
+      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${INKc},0.14)`;
       ctx.beginPath();
       trail.forEach((p, i) => { const x = cx + p.x * R, y = cy + p.y * R; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
       ctx.stroke();
@@ -486,7 +498,7 @@
     // The model going out to the clients.
     if (pulseR > 0) {
       const a = Math.max(0, 1 - pulseR / (Math.max(rx, ry) + 40));
-      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(17,17,17,${0.22 * a})`;
+      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${INKc},${0.22 * a})`;
       ctx.beginPath(); ctx.ellipse(hub.x, hub.y, pulseR, pulseR * (ry / rx), 0, 0, Math.PI * 2); ctx.stroke();
     }
 
@@ -497,7 +509,7 @@
       for (let j = 1; j < SEG; j++) ctx.quadraticCurveTo(r.x[j], r.y[j], (r.x[j] + r.x[j + 1]) / 2, (r.y[j] + r.y[j + 1]) / 2);
       ctx.lineTo(r.x[SEG], r.y[SEG]);
       ctx.lineWidth = c.poison ? 1.3 : 1.1;
-      ctx.strokeStyle = c.poison ? 'rgba(208,20,15,0.45)' : 'rgba(17,17,17,0.3)';
+      ctx.strokeStyle = c.poison ? `rgba(${REDc},0.5)` : `rgba(${INKc},0.28)`;
       ctx.stroke();
     });
 
@@ -507,7 +519,7 @@
       ctx.globalAlpha = ringA;
       ctx.setLineDash([3, 4]);
       ctx.lineDashOffset = still ? 0 : -performance.now() / 60;
-      ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(17,17,17,0.62)';
+      ctx.lineWidth = 1.3; ctx.strokeStyle = `rgba(${INKc},0.62)`;
       ctx.beginPath(); ctx.arc(hub.x, hub.y, ringR * (0.85 + 0.15 * ringA), 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
@@ -516,10 +528,10 @@
     for (const f of fx) {
       const t = f.t / f.dur, e = 1 - t;
       if (f.type === 'arc') {
-        ctx.lineWidth = 2.6; ctx.strokeStyle = `rgba(208,20,15,${e})`; ctx.lineCap = 'round';
+        ctx.lineWidth = 2.6; ctx.strokeStyle = `rgba(${REDc},${e})`; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.arc(hub.x, hub.y, ringR, f.a - 0.34, f.a + 0.34); ctx.stroke(); ctx.lineCap = 'butt';
       } else if (f.type === 'spark') {
-        ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(208,20,15,${e})`;
+        ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(${REDc},${e})`;
         ctx.beginPath();
         for (let i = 0; i < 7; i++) {
           const a = f.a + (i - 3) * 0.36, r0 = 3 + 10 * t, r1 = r0 + 5 * e + 2;
@@ -527,18 +539,18 @@
         }
         ctx.stroke();
       } else if (f.type === 'ring') {
-        ctx.lineWidth = 1.6; ctx.strokeStyle = `rgba(208,20,15,${0.8 * e})`;
+        ctx.lineWidth = 1.6; ctx.strokeStyle = `rgba(${REDc},${0.8 * e})`;
         ctx.beginPath(); ctx.arc(hub.x, hub.y, hubR + 4 + 26 * t, 0, Math.PI * 2); ctx.stroke();
       } else if (f.type === 'shock') {
-        ctx.lineWidth = 1; ctx.strokeStyle = `rgba(17,17,17,${0.3 * e})`;
+        ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${INKc},${0.3 * e})`;
         ctx.beginPath(); ctx.arc(f.x, f.y, 8 + 150 * t, 0, Math.PI * 2); ctx.stroke();
       }
     }
 
-    // Updates in flight: honest ones small and black, poisoned ones red with five times the area.
+    // Updates in flight: honest ones small, poisoned ones red with five times the area.
     for (const p of particles) {
       const r = p.poison ? 3.1 * Math.sqrt(5) : 3.1;
-      const col = p.poison ? '208,20,15' : '17,17,17';
+      const col = p.poison ? REDc : INKc;
       const life = p.free ? Math.max(0, p.life) : 1;
       if (p.tr.length >= 4) {
         ctx.lineWidth = r * 1.1; ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(${col},${0.18 * life})`;
@@ -556,8 +568,8 @@
       const r = nodeR * (1 + c.pop);
       ctx.drawImage(shadow, c.x - r * 1.7, c.y - r * 0.9 + r * 0.75, r * 3.4, r * 1.8 * 1.2);
       const hot = hover === c || c.drag;
-      if (c.poison) disc(c.x, c.y, r, RED, RED_D, hot ? 2 : 1);
-      else disc(c.x, c.y, r, '#ffffff', INK, hot ? 2.2 : 1.5);
+      ball(c.x, c.y, r, c.poison ? BALL_RED : BALL_SILVER);
+      if (hot) disc(c.x, c.y, r + 1.6, null, c.poison ? RED : INK, 1.4);
       if (c.train >= 0) {
         ctx.lineWidth = 1.6; ctx.strokeStyle = c.poison ? RED : INK2;
         ctx.beginPath(); ctx.arc(c.x, c.y, r + 4.5, -Math.PI / 2, -Math.PI / 2 + c.train * Math.PI * 2); ctx.stroke();
@@ -567,8 +579,8 @@
     // The shared model.
     const hr = hubR * (1 + hub.s);
     ctx.drawImage(shadow, hub.x - hr * 1.8, hub.y - hr * 0.2, hr * 3.6, hr * 2.2);
-    disc(hub.x, hub.y, hr, INK);
-    disc(hub.x, hub.y, hr * 0.42, null, '#ffffff', 1.5);
+    ball(hub.x, hub.y, hr, BALL_SILVER);
+    disc(hub.x, hub.y, hr * 0.42, null, PANEL, 1.5);
     text('Shared model', hub.x - Math.max(hr + 9, ringA * (ringR + 8)), hub.y, 'right', INK, 600);
 
     if (round > 0 && !still) text(`Round ${round}`, W - 14, H - 14, 'right', INK2);

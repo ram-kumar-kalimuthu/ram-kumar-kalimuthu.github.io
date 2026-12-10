@@ -4,7 +4,7 @@ Personal portfolio of Ram Kumar K, served by GitHub Pages at https://ram-kumar-k
 
 - `index.html`: the home page. Intro, selected work, smaller projects, about and contact.
 - `work/fedids-bench/index.html`: the FedIDS-Bench case study, served at `/work/fedids-bench/`.
-- `assets/site.css`: the whole design system (colours, type scale, grid, figures, diagrams).
+- `assets/site.css`: the whole design system (colours, type scale, grid, figures). Black, white and silver, with red kept for attacks and errors; the canvas sketches read their colours from its custom properties.
 - `assets/site.js`: small enhancements only (header rule on scroll, figure tooltips, copy email, figures that fill in, draw and count as they enter). Every page works without it, and all motion is off for readers who ask for reduced motion.
 - `assets/round.js`: the physics sketch at the top of the home page, one federated round on a Canvas 2D cable simulation. Drag a client, tap one to poison it, or switch the aggregation rule. It pauses when off screen and shows one still frame under reduced motion.
 - `assets/deck.js`: the stack of Startup AI Dashboard screens on the home page. Each screen is a spring body: drag or tap the top one to fling it to the back, or use the arrow buttons and keys. Without script the screens simply stack.
