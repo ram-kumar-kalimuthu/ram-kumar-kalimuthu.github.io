@@ -37,12 +37,17 @@
   const counters = [];
   document.querySelectorAll('[data-from]').forEach((el) => {
     const final = el.textContent.trim();
-    const m = final.match(/^([\u2212-]?)(\d+(?:\.(\d+))?)(.*)$/);
+    const m = final.match(/^([\u2212-]?)(\d[\d,]*(?:\.(\d+))?)(.*)$/);
     if (!m || !motionOK || !('IntersectionObserver' in window)) return;
-    const to = (m[1] ? -1 : 1) * parseFloat(m[2]);
+    const to = (m[1] ? -1 : 1) * parseFloat(m[2].replace(/,/g, ''));
     const dec = m[3] ? m[3].length : 0;
+    const group = m[2].includes(',');
     const from = parseFloat(el.getAttribute('data-from')) || 0;
-    const fmt = (v) => { const a = Math.abs(v).toFixed(dec); return (v < 0 && parseFloat(a) !== 0 ? '\u2212' : '') + a + m[4]; };
+    const fmt = (v) => {
+      let a = Math.abs(v).toFixed(dec);
+      if (group) a = Number(a).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      return (v < 0 && parseFloat(a) !== 0 ? '\u2212' : '') + a + m[4];
+    };
     const shown = document.createElement('span');
     shown.setAttribute('aria-hidden', 'true');
     shown.textContent = fmt(from);
@@ -138,6 +143,52 @@
   document.addEventListener('focusout', hide);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   window.addEventListener('scroll', () => { if (current && document.activeElement !== current) hide(); }, { passive: true });
+
+  // Section dots on the home page: mark the section that holds the middle of the screen.
+  const dots = [...document.querySelectorAll('[data-dot]')];
+  if (dots.length) {
+    const targets = dots.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    let ticking = false;
+    const mark = () => {
+      ticking = false;
+      const mid = window.innerHeight * 0.5;
+      let on = 0;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= mid) on = i; });
+      dots.forEach((a, i) => { if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
+
+  // Project cards lean toward the pointer on a spring, then settle back.
+  if (motionOK && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach((card) => {
+      const st = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, run: false };
+      let last = 0;
+      const step = (now) => {
+        const dt = Math.min(0.033, (now - last) / 1000 || 0.016); last = now;
+        for (const k of ['x', 'y']) {
+          const v = 'v' + k, t = 't' + k;
+          st[v] += (170 * (st[t] - st[k]) - 15 * st[v]) * dt;
+          st[k] += st[v] * dt;
+        }
+        card.style.transform = `perspective(900px) rotateX(${(-st.y * 7).toFixed(2)}deg) rotateY(${(st.x * 9).toFixed(2)}deg) translateZ(0)`;
+        const resting = Math.abs(st.x - st.tx) + Math.abs(st.y - st.ty) + Math.abs(st.vx) + Math.abs(st.vy) < 0.002;
+        if (resting && st.tx === 0 && st.ty === 0) { st.run = false; card.style.transform = ''; return; }
+        requestAnimationFrame(step);
+      };
+      const go = () => { if (!st.run) { st.run = true; last = performance.now(); requestAnimationFrame(step); } };
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = card.getBoundingClientRect();
+        st.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        st.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+        go();
+      });
+      card.addEventListener('pointerleave', () => { st.tx = 0; st.ty = 0; go(); });
+    });
+  }
 
   // Copy the email address.
   document.querySelectorAll('[data-copy]').forEach((btn) => {
