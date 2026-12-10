@@ -16,6 +16,7 @@
     deck.classList.add('is-live');
     const nameEl = deck.querySelector('[data-deck-name]');
     const countEl = deck.querySelector('[data-deck-count]');
+    const fullEl = deck.querySelector('[data-deck-full]');
     const live = deck.querySelector('[data-deck-live]');
     const prevBtn = deck.querySelector('[data-deck-prev]');
     const nextBtn = deck.querySelector('[data-deck-next]');
@@ -47,10 +48,14 @@
         cards[ci].style.zIndex = String(n - k);
         cards[ci].classList.toggle('is-top', k === 0);
       });
-      const top = cards[order[0]];
-      const name = top.getAttribute('data-name') || '';
-      if (nameEl) nameEl.textContent = name;
+      label();
+    }
+    // The bar names the top screen, and the full-size button opens its image.
+    function label() {
+      const top = cards[order[0]], img = top.querySelector('img');
+      if (nameEl) nameEl.textContent = top.getAttribute('data-name') || '';
       if (countEl) countEl.textContent = `${order[0] + 1} / ${n}`;
+      if (fullEl && img) fullEl.setAttribute('href', img.getAttribute('src'));
     }
     function announce() {
       if (live) live.textContent = `${cards[order[0]].getAttribute('data-name') || 'Screen'}, ${order[0] + 1} of ${n}`;
@@ -121,9 +126,7 @@
       });
       cards[ci].style.zIndex = String(n + 2);
       cards[ci].classList.remove('is-top');
-      const top = cards[order[0]];
-      if (nameEl) nameEl.textContent = top.getAttribute('data-name') || '';
-      if (countEl) countEl.textContent = `${order[0] + 1} / ${n}`;
+      label();
       announce();
       wake();
     }

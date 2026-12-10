@@ -245,6 +245,8 @@ a:hover .arrow::after, a.arrow:hover::after { transform: translateX(3px); }
 .deck-btn:hover { border-color: var(--ink); }
 .deck-btn::before { content: ""; width: 14px; height: 11px; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M0 5h11.5M7.5 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M0 5h11.5M7.5 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat; }
 .deck-prev::before { transform: scaleX(-1); }
+.deck-full { display: none; text-decoration: none; }
+.deck-full::before { width: 13px; height: 13px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9' fill='none' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat; }
 .deck:not(.is-live) .deck-frame { aspect-ratio: auto; margin-top: 0; }
 .deck:not(.is-live) .deck-card { position: relative; margin-bottom: 14px; }
 .deck:not(.is-live) .deck-bar { display: none; }
@@ -380,8 +382,9 @@ a:hover .arrow::after, a.arrow:hover::after { transform: translateX(3px); }
 }
 @media (max-width: 860px) {
   .project-text, .project-figure { grid-column: 1 / -1; position: static; }
-  .intro-meta { grid-column: 1 / -1; grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
-  .round-fig { grid-column: 1 / -1; grid-row: 2; }
+  .intro-meta { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
+  .round-fig { grid-column: 1 / -1; grid-row: 3; margin-top: 36px; }
+  .deck-full { display: grid; }
   .about-body { grid-column: 1 / -1; }
   .chapter-label, .prose, .wide, .plate-sim { grid-column: 1 / -1; }
   .chapter-label { margin-bottom: 20px; }
@@ -414,6 +417,52 @@ a:hover .arrow::after, a.arrow:hover::after { transform: translateX(3px); }
   .cs-facts { grid-template-columns: 1fr; }
   .prose { font-size: 1.12rem; }
   .fig-panel { border-radius: 10px; }
+  .intro { padding-top: 36px; padding-bottom: 44px; }
+  .section { padding-block: 44px; }
+  .project { padding-block: 40px; }
+  .chapter > .grid { padding-block: 44px; }
+  .cs-head { padding-top: 32px; }
+  .next { padding-block: 48px; }
+  .contact { padding-block: 64px 40px; }
+  .contact-actions { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 18px 24px; margin-top: 28px; }
+  .contact-actions .btn { grid-column: 1 / -1; justify-self: start; }
+  .cmd code { white-space: pre-wrap; overflow-wrap: anywhere; padding: 0; }
+  .toolkit { text-wrap: balance; }
+  .contact-line { font-size: min(1.75rem, calc((100vw - 40px) / 12)); }
+  .hm-key { grid-template-columns: 1fr auto; }
+  .bars li { grid-template-columns: 7.4em 1fr 2.8em; }
+}
+/* Narrow phones: the header keeps one row */
+@media (max-width: 400px) {
+  .site-head .wrap { gap: 12px; }
+  .site-nav { gap: 14px; }
+  .site-nav .pdf small { display: none; }
+  .hm thead th.hm-corner { width: 24%; }
+}
+@media (max-width: 340px) {
+  .wordmark { font-size: 17px; }
+  .site-nav { gap: 12px; font-size: 15px; }
+  .fig-panel { padding-inline: 12px; }
+  .hm thead th.hm-corner { width: 25%; }
+  .hm thead th { font-size: 11.5px; padding-inline: 0; }
+  .hm tbody th { font-size: 11.5px; }
+  .hm td { font-size: 12px; }
+  .contact-actions { column-gap: 16px; }
+}
+/* Touch screens: finger-sized targets without changing the look */
+@media (pointer: coarse) {
+  .wordmark { padding-block: 10px; margin-block: -10px; }
+  .site-nav a { padding: 12px 4px; margin-inline: -4px; }
+  .links a, .contact-actions a, .index-list a.src, .back, .about-grid a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .intro-meta dd:has(a), .cs-facts dd:has(a) { display: flex; flex-wrap: wrap; gap: 14px 20px; }
+  .intro-meta dd br, .cs-facts dd br { display: none; }
+  .intro-meta dd a, .cs-facts dd a { padding-block: 10px; margin-block: -10px; }
+  .step button { width: 40px; height: 40px; }
+  .deck-btn { width: 44px; height: 44px; }
+  .seg button { padding: 10px 16px; }
+  .pill, .round-pause { padding: 10px 16px; }
+  .plate .fds-seg button { padding-block: 13px; }
+  .fds-node::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 }
 @media print {
   .site-head, .skip, .btn, .plate, .round-fig { display: none; }
