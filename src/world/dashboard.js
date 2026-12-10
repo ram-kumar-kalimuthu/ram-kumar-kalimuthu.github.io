@@ -144,10 +144,12 @@ export function createDashboard(ctx) {
   const target = new THREE.Vector3(1.0, 2.7, -2.0);
   function place() {
     const portrait = view.h > view.w * 1.05;
+    // A phone's full-screen sheet: look down a little more and sit lower, between the note and the controls.
+    const tall = !view.wide && view.h > view.w * 1.6;
     camera.fov = portrait ? 38 : 28;
     frame(camera, view.w, view.h, {
-      target, radius: portrait ? 5.6 : 6.4, azim: 16 + scrollP * 9 + hx * 5, elev: 10 - scrollP * 4 + hy * 3,
-      at: view.wide ? [0.66, 0.5] : [0.5, portrait ? 0.42 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
+      target, radius: portrait ? 5.6 : 6.4, azim: 16 + scrollP * 9 + hx * 5, elev: (tall ? 13 : 10) - scrollP * 4 + hy * 3,
+      at: view.wide ? [0.66, 0.5] : [0.5, tall ? 0.46 : portrait ? 0.42 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
     });
   }
   function update(dt, time, p) {

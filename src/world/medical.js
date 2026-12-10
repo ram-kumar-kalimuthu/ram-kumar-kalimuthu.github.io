@@ -126,10 +126,14 @@ export function createMedical(ctx) {
   const target = new THREE.Vector3(0.2, 1.1, 0);
   function place() {
     const portrait = view.h > view.w * 1.05;
+    // A phone's full-screen sheet: look down a little more and sit lower, between the note and the controls.
+    const tall = !view.wide && view.h > view.w * 1.6;
+    // Upright phone views put this note across the Extract gate; the text already names the model.
+    sub.show = !portrait;
     camera.fov = portrait ? 40 : 28;
     frame(camera, view.w, view.h, {
-      target, radius: portrait ? 7.0 : 8.6, azim: (portrait ? 34 : 16) + scrollP * 8 + hx * 4, elev: 24 - scrollP * 4 + hy * 3,
-      at: view.wide ? [0.69, 0.52] : [0.5, portrait ? 0.42 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
+      target, radius: portrait ? 7.0 : 8.6, azim: (portrait ? 34 : 16) + scrollP * 8 + hx * 4, elev: (tall ? 32 : 24) - scrollP * 4 + hy * 3,
+      at: view.wide ? [0.69, 0.52] : [0.5, tall ? 0.47 : portrait ? 0.42 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
     });
   }
 

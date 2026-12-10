@@ -110,7 +110,7 @@ html:not(.js) [data-stage="calm"], html.no-webgl [data-stage="calm"] { backgroun
 /* ------------------------------------------------------------------ path */
 .path { padding-block: clamp(100px, 15vh, 170px) clamp(80px, 12vh, 140px); border-top: 1px solid var(--rule); }
 .path-inner { max-width: 1180px; }
-.path-title { margin: 14px 0 0 -.04em; font-size: clamp(46px, 6vw, 96px); font-weight: 800; letter-spacing: -.05em; line-height: .92; }
+.path-title { margin: 14px 0 0 -.04em; font-size: clamp(46px, 6vw, 96px); font-weight: 800; letter-spacing: -.05em; line-height: .92; text-wrap: balance; }
 .path-lede { max-width: 36rem; margin-top: 22px; font-size: clamp(17px, 1.3vw, 19.5px); line-height: 1.48; color: var(--ink-2); }
 .timeline { margin-top: clamp(48px, 7vh, 80px); border-top: 1px solid var(--rule); }
 .timeline li { display: grid; grid-template-columns: minmax(120px, 210px) minmax(0, 1fr); gap: 8px 24px; padding-block: 26px 28px; border-bottom: 1px solid var(--rule); }
@@ -183,6 +183,13 @@ html:not(.js) [data-stage="calm"], html.no-webgl [data-stage="calm"] { backgroun
   .contact-head { font-size: min(13vw, 68px); }
   .pill-lg { height: 54px; padding: 0 22px; font-size: min(4.6vw, 18px); }
   .path-title { font-size: min(13.5vw, 64px); }
+  /* Each project opens on its text. Scrolling on, its scene rises over the text like a
+     sheet and covers it, so the words and the scene each get the whole screen. The sheet's
+     edge peeks in at the bottom as a cue. */
+  .show { display: flex; flex-direction: column; align-items: stretch; }
+  .show-text { order: -1; position: sticky; top: 0; z-index: 0; display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 30px); padding-block: 78px 34px; }
+  .show-title { margin-top: 12px; }
+  .show .stage { z-index: 1; height: 100svh; border-radius: 26px 26px 0 0; box-shadow: 0 -1px 0 var(--rule), 0 -22px 44px -30px rgba(0, 0, 0, .5); }
 }
 @media (max-width: 400px) {
   .site-nav .motion [data-motion-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

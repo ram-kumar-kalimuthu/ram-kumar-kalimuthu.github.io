@@ -297,10 +297,12 @@ export function createFedids(ctx) {
   const target = new THREE.Vector3(0, 0.6, 0);
   function place() {
     const portrait = view.h > view.w * 1.05;
+    // A phone's full-screen sheet: look down a little more and sit lower, between the note and the controls.
+    const tall = !view.wide && view.h > view.w * 1.6;
     camera.fov = portrait ? 40 : 30;
     frame(camera, view.w, view.h, {
-      target, radius: RING + 1.4, azim: 14 + scrollP * 10 + hx * 4, elev: 34 - scrollP * 5 + hy * 3,
-      at: view.wide ? [0.69, 0.5] : [0.5, portrait ? 0.4 : 0.42], fill: view.wide ? 0.95 : 1.0, keep: view.wide ? 1.6 : 0,
+      target, radius: RING + 1.4, azim: 14 + scrollP * 10 + hx * 4, elev: (tall ? 44 : 34) - scrollP * 5 + hy * 3,
+      at: view.wide ? [0.69, 0.5] : [0.5, tall ? 0.47 : portrait ? 0.4 : 0.42], fill: view.wide ? 0.95 : 1.0, keep: view.wide ? 1.6 : 0,
     });
   }
 

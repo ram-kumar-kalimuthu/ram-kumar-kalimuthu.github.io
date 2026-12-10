@@ -183,10 +183,12 @@ export function createKotoba(ctx) {
   const target = stations.reduce((a, st) => a.add(st.center), new THREE.Vector3()).multiplyScalar(1 / stations.length).setY(1.1);
   function place() {
     const portrait = view.h > view.w * 1.05;
+    // A phone's full-screen sheet: look down a little more and sit lower, between the note and the controls.
+    const tall = !view.wide && view.h > view.w * 1.6;
     camera.fov = portrait ? 42 : 28;
     frame(camera, view.w, view.h, {
-      target, radius: portrait ? 7.6 : 8.4, azim: 30 + scrollP * 8 + hx * 4, elev: 29 - scrollP * 4 + hy * 3,
-      at: view.wide ? [0.72, 0.53] : [0.5, portrait ? 0.4 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
+      target, radius: portrait ? 7.6 : 8.4, azim: 30 + scrollP * 8 + hx * 4, elev: (tall ? 38 : 29) - scrollP * 4 + hy * 3,
+      at: view.wide ? [0.72, 0.53] : [0.5, tall ? 0.47 : portrait ? 0.4 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
     });
   }
 
