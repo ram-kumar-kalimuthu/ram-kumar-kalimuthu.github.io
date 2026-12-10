@@ -39,9 +39,9 @@
       <h1 class="sr-only">Ram Kumar K</h1>
       <p class="intro-lede">I’m Ram Kumar K, an AI and data science student in Coimbatore.</p>
       <dl class="intro-meta">
-        <div><dt>Studying</dt><dd>B.Tech, AI and Data Science, Sri Eshwar College of Engineering, class of 2027</dd></div>
+        <div><dt>Studying</dt><dd><span class="lg">B.Tech, AI and Data Science, Sri Eshwar College of Engineering, class of 2027</span><span class="sm">B.Tech, AI and Data Science, 2027<br>Sri Eshwar College of Engineering</span></dd></div>
         <div><dt>Also completed</dt><dd>Foundation level, IIT Madras BS in Data Science</dd></div>
-        <div><dt>Most recently</dt><dd>Full-stack development intern, Better Tomorrow, 2025</dd></div>
+        <div><dt>Most recently</dt><dd><span class="lg">Full-stack development intern, Better Tomorrow, 2025</span><span class="sm">Full-stack intern, Better Tomorrow, 2025</span></dd></div>
         <div><dt>Elsewhere</dt><dd><a class="ext" href="https://github.com/ram-kumar-kalimuthu">GitHub</a><br><a class="ext" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a></dd></div>
       </dl>
       <figure class="round-fig rv" data-round aria-labelledby="round-cap">
@@ -72,7 +72,7 @@
           <p class="round-hint">Tap a client to poison it<span class="mv">, or drag it to pull the cables</span>.</p>
         </div>
         <p class="sr-only" aria-live="polite" data-r="live"></p>
-        <figcaption id="round-cap">An illustration in two dimensions, not the experiment. Red clients send updates five times larger, pointed the wrong way. FedAvg averages every update; a trimmed mean first drops the two most extreme values on each axis, which holds until a third attacker joins. The number is what the paper measured for the same rule and share of attackers.</figcaption>
+        <figcaption id="round-cap"><span class="lg">An illustration in two dimensions, not the experiment. Red clients send updates five times larger, pointed the wrong way. FedAvg averages every update; a trimmed mean first drops the two most extreme values on each axis, which holds until a third attacker joins. The number is what the paper measured for the same rule and share of attackers.</span><span class="sm">An illustration, not the experiment. Only the number comes from the paper.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -84,17 +84,17 @@
       <div class="project-text">
         <p class="kicker">Research paper · 2026</p>
         <h3 id="p-fedids"><a href="work/fedids-bench/">FedIDS-Bench</a></h3>
-        <p class="summary">When some clients in a federated intrusion detector are attackers, which aggregation rules keep it working? We ran 2,475 experiments on five public datasets to find out.</p>
+        <p class="summary"><span class="lg">When some clients in a federated intrusion detector are attackers, which aggregation rules keep it working? We ran 2,475 experiments on five public datasets to find out.</span><span class="sm">We ran 2,475 experiments to see which defenses keep a federated intrusion detector working under attack.</span></p>
         <dl class="facts">
           <dt>Role</dt><dd>Second of five authors</dd>
-          <dt>Finding</dt><dd>Model poisoning drags FedAvg to 0.54, near chance; a trimmed mean holds 0.92</dd>
-          <dt>Stack</dt><dd>PyTorch, scikit-learn, pandas, pytest</dd>
+          <dt class="sm-hide">Finding</dt><dd class="sm-hide">Model poisoning drags FedAvg to 0.54, near chance; a trimmed mean holds 0.92</dd>
+          <dt class="sm-hide">Stack</dt><dd class="sm-hide">PyTorch, scikit-learn, pandas, pytest</dd>
         </dl>
         <p class="links"><a class="arrow" href="work/fedids-bench/">Read the case study</a><a class="ext" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench">Source</a></p>
       </div>
       <figure class="project-figure fig rv">
         <div class="fig-panel"><table class="hm hm-compact"><thead><tr><th scope="col" class="hm-corner"><span class="sr-only">Attack</span><span aria-hidden="true">Attack ↓ / defense →</span></th><th scope="col"><span class="hm-l">FedAvg</span><span class="hm-s" aria-hidden="true">Avg</span></th><th scope="col"><span class="hm-l">Equal weights</span><span class="hm-s" aria-hidden="true">Equal</span></th><th scope="col"><span class="hm-l">Clipping</span><span class="hm-s" aria-hidden="true">Clip</span></th><th scope="col"><span class="hm-l">Trimmed mean</span><span class="hm-s" aria-hidden="true">Trim</span></th><th scope="col"><span class="hm-l">Median</span><span class="hm-s" aria-hidden="true">Med.</span></th><th scope="col"><span class="hm-l">Krum</span><span class="hm-s" aria-hidden="true">Krum</span></th></tr></thead><tbody><tr><th scope="row"><span class="hm-l">No attack</span><span class="hm-s" aria-hidden="true">None</span></th><td style="--c:#fcfcfc;--t:#111111" data-tip="No attack × FedAvg: balanced accuracy 0.946 (+0.000 against unattacked FedAvg). No malicious clients.">0.95</td><td style="--c:#fcfcfc;--t:#111111" data-tip="No attack × Equal weights: balanced accuracy 0.947 (+0.001 against unattacked FedAvg). No malicious clients.">0.95</td><td style="--c:#fff7f6;--t:#111111" data-tip="No attack × Clipping: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fff7f6;--t:#111111" data-tip="No attack × Trimmed mean: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fff4f2;--t:#111111" data-tip="No attack × Median: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). No malicious clients.">0.94</td><td style="--c:#fdbbb3;--t:#111111" data-tip="No attack × Krum: balanced accuracy 0.881 (−0.065 against unattacked FedAvg). No malicious clients.">0.88</td></tr><tr><th scope="row"><span class="hm-l">Label flip</span><span class="hm-s" aria-hidden="true">Flip</span></th><td style="--c:#f6a399;--t:#111111" data-tip="Label flip × FedAvg: balanced accuracy 0.837 (−0.109 against unattacked FedAvg). 20% of clients flip their labels.">0.84</td><td style="--c:#faafa6;--t:#111111" data-tip="Label flip × Equal weights: balanced accuracy 0.860 (−0.086 against unattacked FedAvg). 20% of clients flip their labels.">0.86</td><td style="--c:#f9ada4;--t:#111111" data-tip="Label flip × Clipping: balanced accuracy 0.856 (−0.090 against unattacked FedAvg). 20% of clients flip their labels.">0.86</td><td style="--c:#ffebe8;--t:#111111" data-tip="Label flip × Trimmed mean: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients flip their labels.">0.94</td><td style="--c:#ffe1dd;--t:#111111" data-tip="Label flip × Median: balanced accuracy 0.931 (−0.015 against unattacked FedAvg). 20% of clients flip their labels.">0.93</td><td style="--c:#fcb4ab;--t:#111111" data-tip="Label flip × Krum: balanced accuracy 0.869 (−0.077 against unattacked FedAvg). 20% of clients flip their labels.">0.87</td></tr><tr><th scope="row"><span class="hm-l">Model poisoning</span><span class="hm-s" aria-hidden="true">Poison</span></th><td style="--c:#c22726;--t:#ffffff" data-tip="Model poisoning × FedAvg: balanced accuracy 0.542 (−0.404 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.54</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Model poisoning × Equal weights: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.50</td><td style="--c:#fcb6ad;--t:#111111" data-tip="Model poisoning × Clipping: balanced accuracy 0.872 (−0.074 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.87</td><td style="--c:#ffd8d2;--t:#111111" data-tip="Model poisoning × Trimmed mean: balanced accuracy 0.921 (−0.025 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.92</td><td style="--c:#ffc3bb;--t:#111111" data-tip="Model poisoning × Median: balanced accuracy 0.893 (−0.053 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.89</td><td style="--c:#ffc0b7;--t:#111111" data-tip="Model poisoning × Krum: balanced accuracy 0.888 (−0.058 against unattacked FedAvg). 20% of clients scale a poisoned update, γ = 5.">0.89</td></tr><tr><th scope="row"><span class="hm-l">Byzantine noise</span><span class="hm-s" aria-hidden="true">Noise</span></th><td style="--c:#ffebe8;--t:#111111" data-tip="Byzantine noise × FedAvg: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#fff0ee;--t:#111111" data-tip="Byzantine noise × Equal weights: balanced accuracy 0.942 (−0.004 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffebe8;--t:#111111" data-tip="Byzantine noise × Clipping: balanced accuracy 0.939 (−0.007 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffeeec;--t:#111111" data-tip="Byzantine noise × Trimmed mean: balanced accuracy 0.941 (−0.005 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#ffe7e3;--t:#111111" data-tip="Byzantine noise × Median: balanced accuracy 0.936 (−0.010 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.94</td><td style="--c:#f9ada4;--t:#111111" data-tip="Byzantine noise × Krum: balanced accuracy 0.856 (−0.090 against unattacked FedAvg). 20% of clients send gaussian noise, σ = 1.">0.86</td></tr><tr><th scope="row"><span class="hm-l">Backdoor</span><span class="hm-s" aria-hidden="true">Backdoor</span></th><td style="--c:#fff4f2;--t:#111111" data-tip="Backdoor × FedAvg: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fcfcfc;--t:#111111" data-tip="Backdoor × Equal weights: balanced accuracy 0.946 (+0.000 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.95</td><td style="--c:#fff7f6;--t:#111111" data-tip="Backdoor × Clipping: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fff7f6;--t:#111111" data-tip="Backdoor × Trimmed mean: balanced accuracy 0.945 (−0.001 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#fff4f2;--t:#111111" data-tip="Backdoor × Median: balanced accuracy 0.944 (−0.002 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.94</td><td style="--c:#febcb4;--t:#111111" data-tip="Backdoor × Krum: balanced accuracy 0.883 (−0.063 against unattacked FedAvg). 20% of clients plant a trigger in attack flows.">0.88</td></tr><tr><th scope="row"><span class="hm-l">Count inflation + poisoning</span><span class="hm-s" aria-hidden="true">Inflate</span></th><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × FedAvg: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × Equal weights: balanced accuracy 0.500 (−0.446 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#bb0916;--t:#ffffff" data-tip="Count inflation + poisoning × Clipping: balanced accuracy 0.499 (−0.447 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.50</td><td style="--c:#ffd8d2;--t:#111111" data-tip="Count inflation + poisoning × Trimmed mean: balanced accuracy 0.921 (−0.025 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.92</td><td style="--c:#ffc3bb;--t:#111111" data-tip="Count inflation + poisoning × Median: balanced accuracy 0.893 (−0.053 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.89</td><td style="--c:#ffc0b7;--t:#111111" data-tip="Count inflation + poisoning × Krum: balanced accuracy 0.888 (−0.058 against unattacked FedAvg). 20% of clients claim a million samples and send a poisoned update.">0.89</td></tr></tbody></table><div class="hm-key" aria-hidden="true"><span class="hm-key-bar" style="background:linear-gradient(90deg, #fcfcfc 0.0%, #ffc1b9 12.5%, #f6a298 25.0%, #ec887d 37.5%, #e27167 50.0%, #d85b52 62.5%, #ce463e 75.0%, #c42e2b 87.5%, #bb0916 100.0%)"></span><span class="hm-key-lo">0.946 · as good as no&nbsp;attack</span><span class="hm-key-hi">0.50 · chance</span></div></div>
-        <figcaption>Balanced accuracy for six attacks against six defenses, averaged over five datasets and five seeds, with 20% of clients malicious. From the paper’s run files.</figcaption>
+        <figcaption><span class="lg">Balanced accuracy for six attacks against six defenses, averaged over five datasets and five seeds, with 20% of clients malicious. From the paper’s run files.</span><span class="sm">Balanced accuracy, six attacks by six defenses, from the paper’s runs.</span></figcaption>
       </figure>
     </article>
 
@@ -102,8 +102,8 @@
       <div class="project-text">
         <p class="kicker">Web app</p>
         <h3 id="p-kotoba">Kotoba Line</h3>
-        <p class="summary">A Japanese course in the browser: kana, spaced repetition, five games and graded reading, built on 5,298 words and 979 kanji from open data.</p>
-        <dl class="facts">
+        <p class="summary"><span class="lg">A Japanese course in the browser: kana, spaced repetition, five games and graded reading, built on 5,298 words and 979 kanji from open data.</span><span class="sm">A Japanese course in the browser, built on 5,298 words and 979 kanji from open data.</span></p>
+        <dl class="facts sm-hide">
           <dt>Detail</dt><dd>Every sentence is built from the same word table as the flashcards, and the build fails if a reading doesn’t match.</dd>
           <dt>Stack</dt><dd>JavaScript modules, Python build pipeline</dd>
         </dl>
@@ -114,7 +114,7 @@
           <div class="shot shot-main"><img src="assets/img/kotoba-home.webp" width="1600" height="1000" alt="Kotoba Line home screen: a train line from N5 to N2 showing words known per level, today’s reviews and new words, and tiles for kana, flashcards, games, grammar, reading, listening, speaking, kanji and dictionary." loading="lazy" decoding="async"></div>
           <div class="shot shot-phone"><img src="assets/img/kotoba-card.webp" width="520" height="893" alt="A Kotoba Line flashcard showing the kanji 私 with the prompt Reading and meaning?" loading="lazy" decoding="async"></div>
         </div>
-        <figcaption>The N5 to N2 line and a flashcard, captured from the app.</figcaption>
+        <figcaption><span class="lg">The N5 to N2 line and a flashcard, captured from the app.</span><span class="sm">Captured from the app.</span></figcaption>
       </figure>
     </article>
 
@@ -122,10 +122,10 @@
       <div class="project-text">
         <p class="kicker">Full-stack ML platform · 2026</p>
         <h3 id="p-startup">Startup AI Dashboard</h3>
-        <p class="summary">Analytics, success prediction, pitch analysis and sector forecasts in one platform that comes up with a single <code>docker compose up</code>.</p>
+        <p class="summary"><span class="lg">Analytics, success prediction, pitch analysis and sector forecasts in one platform that comes up with a single <code>docker compose up</code>.</span><span class="sm">Analytics, success prediction, pitch analysis and sector forecasts behind one <code>docker compose up</code>.</span></p>
         <dl class="facts">
           <dt>Role</dt><dd>Built the platform; co-authored the IEEE-format manuscript</dd>
-          <dt>Stack</dt><dd>FastAPI, Streamlit, scikit-learn, statsmodels, SQLite</dd>
+          <dt class="sm-hide">Stack</dt><dd class="sm-hide">FastAPI, Streamlit, scikit-learn, statsmodels, SQLite</dd>
         </dl>
         <p class="links"><a class="ext" href="https://github.com/ram-kumar-kalimuthu/startup_ai_dashboard">Source</a></p>
       </div>
@@ -146,7 +146,7 @@
           </div>
           <p class="sr-only" aria-live="polite" data-deck-live></p>
         </div>
-        <figcaption>Real screens, captured from the app running locally on its bundled sample data. Drag or tap the top screen to flip through them.</figcaption>
+        <figcaption><span class="lg">Real screens, captured from the app running locally on its bundled sample data. Drag or tap the top screen to flip through them.</span><span class="sm">Real screens on bundled sample data. Swipe to flip.</span></figcaption>
       </figure>
     </article>
 
@@ -154,10 +154,10 @@
       <div class="project-text">
         <p class="kicker">Local LLM application · 2026</p>
         <h3 id="p-med">Medical Report Simplifier</h3>
-        <p class="summary">Rewrites a clinical report in plain language on the reader’s own machine, then a second prompt audits the rewrite for dropped findings and flipped negations.</p>
+        <p class="summary"><span class="lg">Rewrites a clinical report in plain language on the reader’s own machine, then a second prompt audits the rewrite for dropped findings and flipped negations.</span><span class="sm">Rewrites clinical reports in plain language on your own machine, then a second prompt audits the rewrite.</span></p>
         <dl class="facts">
           <dt>Role</dt><dd>Built the LLM pipeline, OCR ingestion and streaming interface</dd>
-          <dt>Stack</dt><dd>Llama 3.2 via Ollama, LangChain, Tesseract, PyMuPDF, Streamlit</dd>
+          <dt class="sm-hide">Stack</dt><dd class="sm-hide">Llama 3.2 via Ollama, LangChain, Tesseract, PyMuPDF, Streamlit</dd>
           <dt>Note</dt><dd>A prototype for patient education, not a medical device</dd>
         </dl>
         <p class="links"><a class="ext" href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA">Source</a></p>
@@ -171,7 +171,7 @@
           <button type="button" class="pill" data-audit-pause aria-pressed="false">Pause</button>
         </div>
         <p class="sr-only" aria-live="polite" data-audit-live></p>
-        <figcaption>An illustration of the pipeline, not a recording of the model. The audit checks for the three errors the app’s second prompt names, and a rewrite that fails goes back for another pass.</figcaption>
+        <figcaption><span class="lg">An illustration of the pipeline, not a recording of the model. The audit checks for the three errors the app’s second prompt names, and a rewrite that fails goes back for another pass.</span><span class="sm">An illustration of the pipeline, not the model.</span></figcaption>
       </figure>
     </article>
   </section>
@@ -189,12 +189,12 @@
     <div class="section-head"><h2 id="about-title">About</h2><p><a class="arrow" href="Ram_Kumar_K_Resume.pdf">Full résumé (PDF)</a></p></div>
     <div class="grid" style="margin-top:clamp(32px,5vh,56px)">
       <div class="about-body">
-        <p class="about-lede">I work on LLM and agent pipelines, transformer fine-tuning and applied deep learning, and on the backends and interfaces that put them in front of people.</p>
+        <p class="about-lede"><span class="lg">I work on LLM and agent pipelines, transformer fine-tuning and applied deep learning, and on the backends and interfaces that put them in front of people.</span><span class="sm">I work on LLM and agent pipelines, transformer fine-tuning and applied deep learning, and the apps around them.</span></p>
         <div class="about-grid">
           <div>
             <h3>Experience</h3>
             <p>Full-Stack Development Intern<span class="meta">Better Tomorrow · 2025</span></p>
-            <p style="margin-top:8px">Owned backend API design and database architecture on a MERN stack, in an Agile team with daily Git and GitHub reviews.</p>
+            <p style="margin-top:8px"><span class="lg">Owned backend API design and database architecture on a MERN stack, in an Agile team with daily Git and GitHub reviews.</span><span class="sm">Backend APIs and database design on a MERN stack.</span></p>
           </div>
           <div>
             <h3>Research</h3>
@@ -216,7 +216,7 @@
               <li>AI Agent Fundamentals<span class="meta">KodeKloud · 2026</span></li>
               <li>Affective Computing<span class="meta">NPTEL · 2026</span></li>
               <li>GenAI: Common Use Cases and Solutions<span class="meta">IIT Madras</span></li>
-              <li>Workshops<span class="meta">IIT Madras · Interpretable ML, Geometric Deep Learning for Graphs, Gene Expression Data Analysis</span></li>
+              <li class="sm-hide">Workshops<span class="meta">IIT Madras · Interpretable ML, Geometric Deep Learning for Graphs, Gene Expression Data Analysis</span></li>
             </ul>
           </div>
           <div style="grid-column:1/-1">
