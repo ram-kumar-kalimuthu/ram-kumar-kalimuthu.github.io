@@ -3,8 +3,8 @@
   "private": true,
   "description": "Source for the 3D scenes on the home page. The site itself is static: run the build only after editing src/world.",
   "scripts": {
-    "build": "esbuild src/world/main.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=assets/world.js",
-    "watch": "esbuild src/world/main.js --bundle --format=esm --sourcemap --target=es2020 --outfile=assets/world.js --watch"
+    "build": "esbuild src/world/world.js --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=assets/js/world.js",
+    "watch": "esbuild src/world/world.js --bundle --format=esm --sourcemap=inline --target=es2020 --outfile=assets/js/world.js --watch"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

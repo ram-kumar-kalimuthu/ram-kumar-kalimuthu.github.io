@@ -3,7 +3,8 @@
 // and the rest step forward. The screens are captures of the running app on its bundled
 // sample data, not mock-ups.
 import * as THREE from 'three';
-import { studio, clay, roundedBox, frame, pick, damp, Spring, CLAY } from './kit.js';
+import { studio, clay, twin, printed, puddle, temari, roundedBox, frame, pick, damp, Spring, CLAY } from './kit.js';
+import { Scatter } from './scatter.js';
 
 const SCREENS = [
   { file: 'analytics', name: 'Analytics' },
@@ -21,31 +22,40 @@ export function createDashboard(ctx) {
   const rig = studio(scene, renderer, { span: 12, key: [-0.5, 1.0, 0.7], fog: [70, 140], shadow: 0.2, sky: 1.6, keyI: 2.2, mapSize: small ? 1024 : 2048 });
 
   const loader = new THREE.TextureLoader();
-  const base = (document.querySelector('[data-stage="dash"] [data-full]')?.getAttribute('href') || 'assets/img/sad-analytics.webp').replace(/sad-analytics\.webp$/, '');
+  const base = ctx.images;
   const bodyGeo = roundedBox(W + 0.3, H + 0.3, 0.18, 0.14, 3);
   const faceGeo = new THREE.PlaneGeometry(W, H);
-  const bodyMat = clay(0xf6f4f0);
+  const bodyMat = clay(0xf6f4f0, {}, { colour: '#8d5a50', size: 0.2, stroke: 0.7, wash: 1.2, line: 1, bleach: 0.35 });
 
   const screens = SCREENS.map((sc, i) => {
     const g = new THREE.Group();
     const body = new THREE.Mesh(bodyGeo, bodyMat);
     body.castShadow = true; body.receiveShadow = true;
+    // A frame holds blank paper until both of its pictures are here.
+    let here = 0;
+    const arrived = () => { if (++here === 2) face.visible = true; ctx.request?.(); };
     // Upload each screen to the GPU in idle time once it arrives, not on the frame where
     // the deck first scrolls into view.
     const tex = loader.load(`${base}sad-${sc.file}-1280.webp`, (t) => {
-      (window.requestIdleCallback || setTimeout)(() => { try { renderer.initTexture(t); } catch (e) { /* first draw uploads it */ } ctx.request?.(); });
+      (window.requestIdleCallback || setTimeout)(() => { try { renderer.initTexture(t); } catch (e) { /* first draw uploads it */ } arrived(); });
     });
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const faceMat = new THREE.MeshBasicMaterial({ map: tex, color: 0xffffff, toneMapped: false });
+    // In the painting each screen is printed in one ink, and its own colours soak in once it is in front.
+    const print = loader.load(`${base}ink-${sc.file}.webp`, arrived);
+    print.anisotropy = 4;
+    const sheet = printed({ ink: print, full: tex, wet: 0 });
+    twin(faceMat, sheet);
     const face = new THREE.Mesh(faceGeo, faceMat);
     face.position.z = 0.095;
+    face.visible = false;
     g.add(body, face);
     g.userData.i = i;
     body.userData.i = i; face.userData.i = i;
     scene.add(g);
     const S = (x) => new Spring(x, 90, 13);
-    return { ...sc, i, g, face, faceMat, x: S(0), y: S(0), z: S(0), ry: S(0), rz: S(0), rx: S(0) };
+    return { ...sc, i, g, face, faceMat, sheet, tex, bleed: 0, x: S(0), y: S(0), z: S(0), ry: S(0), rz: S(0), rx: S(0) };
   });
 
   let order = screens.map((s) => s.i);       // front first
@@ -80,7 +90,12 @@ export function createDashboard(ctx) {
       order = [order[order.length - 1]].concat(order.slice(0, -1));
       s.x.kick(-9); s.y.kick(6); s.rz.kick(2.2);
     }
+    b.vx += side * 3.4; b.vz += 1.2; b.vy = 3;
     retarget(ctx.still);
+    told();
+  }
+  function told() {
+    ctx.onFront?.(order[0]);
     ctx.announce?.(`${screens[order[0]].name}, ${order[0] + 1} of 5.`);
   }
 
@@ -98,7 +113,7 @@ export function createDashboard(ctx) {
     if (type === 'hover') {
       htx = ndc.x; hty = ndc.y;
       const hit = pick(camera, v2, screens.map((s) => s.g), true);
-      if (ctx.el) ctx.el.style.cursor = hit && hit.object.userData.i === order[0] ? 'grab' : '';
+      if (ctx.el) ctx.el.style.cursor = !hit ? '' : hit.object.userData.i === order[0] ? 'grab' : 'pointer';
       return false;
     }
     if (type === 'down') {
@@ -131,16 +146,37 @@ export function createDashboard(ctx) {
     }
     if (type === 'tap') {
       const hit = pick(camera, v2, screens.map((s) => s.g), true);
-      if (hit && hit.object.userData.i === order[0]) { flip(1); return true; }
+      if (!hit) return false;
+      if (hit.object.userData.i === order[0]) flip(1);
+      else { show(hit.object.userData.i); told(); }        // one from behind comes to the front
+      return true;
     }
     return false;
   }
   function act(name) { if (name === 'next') flip(1); else if (name === 'prev') flip(-1); }
 
+  // ------------------------------------------------------------------ only in the painting
+  scene.add(puddle([10, 7.5], { strength: 0.5, seed: 0.81 }));
+  const petals = new Scatter(scene, {
+    count: small ? 40 : 90, size: 0.42, seed: 41, small, every: 0.8, top: 7, ground: () => 0,
+    spot: (r) => [-6.5 + r() * 14, r() < 0.75 ? 0.7 + r() * 4.5 : -7 + r() * 8],
+  });
+  // The ball lies at the foot of the deck. A screen thrown to the back sends it rolling.
+  const BR = 0.5, ball = temari(ctx, BR), b = { x: -3.1, z: 1.7, y: 0, vx: 0, vy: 0, vz: 0 }, home = { x: -3.1, z: 1.7 }, turn = new THREE.Quaternion(), about = new THREE.Vector3();
+  scene.add(ball);
+  function roll(dt) {
+    b.vx += ((home.x - b.x) * 5 - b.vx * 1.5) * dt; b.vz += ((home.z - b.z) * 5 - b.vz * 1.5) * dt;
+    b.vy -= 22 * dt; b.x += b.vx * dt; b.z += b.vz * dt; b.y += b.vy * dt;
+    if (b.y < 0) { b.y = 0; b.vy = b.vy < -1.2 ? -b.vy * 0.45 : 0; }
+    const sp = Math.hypot(b.vx, b.vz);
+    if (sp > 1e-3) ball.quaternion.premultiply(turn.setFromAxisAngle(about.set(b.vz / sp, 0, -b.vx / sp), (sp * dt) / BR));
+    ball.position.set(b.x, b.y + BR, b.z);
+  }
+
   // ------------------------------------------------------------------ framing and loop
   const view = { w: 1, h: 1, wide: true };
   let scrollP = 0, hx = 0, hy = 0, htx = 0, hty = 0;
-  function resize(w, h, layout) { view.w = w; view.h = h; view.wide = layout.wide; }
+  function resize(w, h, layout) { view.w = w; view.h = h; view.wide = layout.wide; view.frame = layout.frame; }
   const target = new THREE.Vector3(1.0, 2.7, -2.0);
   function place() {
     const portrait = view.h > view.w * 1.05;
@@ -150,6 +186,7 @@ export function createDashboard(ctx) {
     frame(camera, view.w, view.h, {
       target, radius: portrait ? 5.6 : 6.4, azim: 16 + scrollP * 9 + hx * 5, elev: (tall ? 13 : 10) - scrollP * 4 + hy * 3,
       at: view.wide ? [0.66, 0.5] : [0.5, tall ? 0.46 : portrait ? 0.42 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
+      ...view.frame,
     });
   }
   function update(dt, time, p) {
@@ -162,12 +199,29 @@ export function createDashboard(ctx) {
       // Keep the face readable when it swings: screens behind are a touch dimmer.
       const j = order.indexOf(s.i);
       s.faceMat.color.setScalar(1 - j * 0.06);
+      s.bleed = j === 0 && s.tex.image?.width ? Math.min(1, s.bleed + dt * (s.bleed < 0.02 && Math.abs(s.z.x - s.z.to) > 0.3 ? 0 : 0.75)) : Math.max(0, s.bleed - dt * 1.6);
+      s.sheet.uniforms.uBleed.value = ctx.still ? +(j === 0 && !!s.tex.image?.width) : s.bleed;
+      s.sheet.uniforms.uShadeBy.value = Math.min(0.5, j * 0.13);
     });
+    roll(dt);
+    petals.step(dt, { x: ball.position.x, z: ball.position.z, vx: b.vx, vz: b.vz, r: BR, y: 0 });
     place();
   }
   function settle() { screens.forEach((s) => { for (const k of ['x', 'y', 'z', 'ry', 'rz', 'rx']) s[k].snap(); }); update(0, 0, scrollP); }
-  function status() { const f = screens[order[0]]; return `${f.name} · ${order[0] + 1} of 5 · real screen, bundled sample data`; }
+  function status() { const f = screens[order[0]]; return `${f.name} · ${order[0] + 1} of 5`; }
+
+  // Brings one screen to the front, whatever the order was.
+  function show(i) {
+    const j = order.indexOf(i);
+    if (j <= 0) return;
+    const front = screens[order[0]];
+    order = order.slice(j).concat(order.slice(0, j));
+    front.x.kick(10); front.y.kick(6); front.rz.kick(-2.2); screens[i].z.kick(3);
+    b.vx += 3; b.vy = 3;
+    retarget(ctx.still);
+  }
 
   retarget(true);
-  return { scene, camera, resize, update, settle, pointer, status, act, actions: true, shadowLight: rig.sun };
+  roll(0);
+  return { scene, camera, resize, update, settle, pointer, status, act, show, petals, ball, actions: true, shadowLight: rig.sun, land(v) { b.y = 0; b.vy = 3.4; b.vx = v?.x ?? 1.5; } };
 }

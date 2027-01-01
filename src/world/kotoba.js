@@ -3,7 +3,9 @@
 // the app's build: 722, 658, 2,131 and 1,787 words). The train stops at each station and
 // a card flips up: a real entry from the app's word table, with its reading and meaning.
 import * as THREE from 'three';
-import { studio, clay, gloss, roundedBox, frame, pick, damp, canvasTexture, Spring, random, CLAY, INK, RED, FONT, FONT_JA } from './kit.js';
+import { studio, clay, gloss, twin, only, painted, puddle, temari, PAINT, roundedBox, frame, pick, damp, canvasTexture, Spring, random, CLAY, INK, RED, FONT, FONT_JA } from './kit.js';
+import { Scatter } from './scatter.js';
+import { cherry } from './grove.js';
 
 const LEVELS = [
   { name: 'N5', words: 722, cards: [['言葉', 'ことば', 'language; word(s); expression(s)'], ['私', 'わたし', 'I, myself'], ['食べる', 'たべる', 'to eat'], ['水', 'みず', 'water'], ['電車', 'でんしゃ', 'electric train'], ['友達', 'ともだち', 'friend']] },
@@ -18,7 +20,7 @@ export function createKotoba(ctx) {
   const rand = random(5298);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 200);
-  const rig = studio(scene, renderer, { span: 16, key: [-0.4, 1.0, 0.55], fog: [60, 130], shadow: 0.16, sky: 1.5, keyI: 2.3, mapSize: small ? 1024 : 2048 });
+  const rig = studio(scene, renderer, { span: 16, key: [-0.4, 1.0, 0.55], fog: [60, 130], shadow: 0.16, wash: 0.34, sky: 1.5, keyI: 2.3, mapSize: small ? 1024 : 2048 });
 
   // ------------------------------------------------------------------ the line
   const curve = new THREE.CatmullRomCurve3([
@@ -29,7 +31,7 @@ export function createKotoba(ctx) {
   const at = (s, out = new THREE.Vector3()) => curve.getPointAt(THREE.MathUtils.clamp(s / LEN, 0, 1), out);
   const tangentAt = (s, out = new THREE.Vector3()) => curve.getTangentAt(THREE.MathUtils.clamp(s / LEN, 0, 1), out);
 
-  const inkMat = new THREE.MeshStandardMaterial({ color: INK, roughness: 0.45, metalness: 0.2 });
+  const inkMat = twin(new THREE.MeshStandardMaterial({ color: INK, roughness: 0.45, metalness: 0.2 }), { colour: '#5b3a48', kind: 'round', line: 0.15 });
   for (const side of [-1, 1]) {
     const pts = [];
     for (let i = 0; i <= 220; i++) {
@@ -42,7 +44,7 @@ export function createKotoba(ctx) {
     scene.add(rail);
   }
   const SLEEP = 0.62, nSleep = Math.floor(LEN / SLEEP);
-  const sleepers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.08, 1.15), clay(0xe4e0d8), nSleep);
+  const sleepers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.08, 1.15), clay(0xe4e0d8, {}, { colour: '#c79a80', size: 0.6, line: 0.3, stroke: 0.7 }), nSleep);
   const mx = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0);
   for (let i = 0; i < nSleep; i++) {
     const s = (i + 0.5) * SLEEP;
@@ -63,17 +65,19 @@ export function createKotoba(ctx) {
     const p = at(s), t = tangentAt(s);
     const n = new THREE.Vector3(-t.z, 0, t.x);
     const yaw = -Math.atan2(t.z, t.x);
-    const center = p.clone().addScaledVector(n, -1.75);
-    const plat = new THREE.Mesh(roundedBox(3.0, 0.34, 1.9, 0.08, 2), clay(0xe9e5dd));
-    plat.position.copy(center).setY(0.17);
+    const center = p.clone().addScaledVector(n, -1.75), step = (i % 2) * 0.03;      // two of the platforms meet at a corner, so one stands a little higher
+    const plat = new THREE.Mesh(roundedBox(3.0, 0.34, 1.9, 0.08, 2), clay(0xe9e5dd, {}, { colour: '#e6dbe6', size: 0.2, stroke: 0.5, wash: 1.3, lift: -0.08, foot: [-0.17, 0.34, 0.4] }));
+    plat.position.copy(center).setY(0.17 + step);
     plat.rotation.y = yaw;
     plat.castShadow = true; plat.receiveShadow = true;
     scene.add(plat);
     const count = Math.round(lv.words / PER_CARD);
     const stack = new THREE.InstancedMesh(cardGeo, stackMat, count);
     stack.castShadow = true; stack.receiveShadow = true;
+    // The harder the level, the deeper the pink of its cards.
+    stack.userData.paint = painted({ colour: ['#fff1ea', '#fbd3da', '#f0a3b8', '#c98bb4'][i], size: 0.5, stroke: 0.45, wash: 0.9, line: 0.32, lift: -0.04 });
     for (let j = 0; j < count; j++) {
-      v.copy(center).setY(0.34 + 0.025 + j * 0.062);
+      v.copy(center).setY(0.34 + step + 0.025 + j * 0.062);
       v.x += (rand() - 0.5) * 0.05; v.z += (rand() - 0.5) * 0.05;
       q.setFromAxisAngle(Y, yaw + (rand() - 0.5) * 0.12);
       stack.setMatrixAt(j, mx.compose(v, q, one));
@@ -95,18 +99,25 @@ export function createKotoba(ctx) {
 
   // ------------------------------------------------------------------ the train
   const carGeo = roundedBox(1.55, 0.66, 0.82, 0.16, 3);
-  const cars = [gloss(RED, { roughness: 0.4, clearcoat: 0.6 }), clay(0xf4f2ed), clay(0xf4f2ed)].map((mat) => {
+  const livery = (colour, bleach) => ({ colour, size: 0.32, stroke: 0.4, wash: 0.8, foot: [-0.33, 0.34, 0.3], line: 1, bleach });
+  const cars = [gloss(RED, { roughness: 0.4, clearcoat: 0.6 }, livery('#c4141a', 0.4)), clay(0xf4f2ed, {}, livery('#fff0dc', 0.7)), clay(0xf4f2ed, {}, livery('#fff0dc', 0.7))].map((mat) => {
     const c = new THREE.Mesh(carGeo, mat);
     c.castShadow = true;
     scene.add(c);
     return c;
   });
-  const windowMat = new THREE.MeshStandardMaterial({ color: INK, roughness: 0.3 });
+  const windowMat = twin(new THREE.MeshStandardMaterial({ color: INK, roughness: 0.3 }), { colour: '#4b5f86', size: 0.5, line: 0.5, stroke: 0.6 });
   cars.forEach((c) => {
     const w = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.16, 0.84), windowMat);
     w.position.y = 0.12;
     c.add(w);
   });
+  // A red band along the two pale cars, and the ball riding on the last one. Painting only.
+  const bandMat = painted({ colour: '#c4141a', size: 0.6, line: 0.3, bleach: 0.2 });
+  cars.slice(1).forEach((c) => { const b = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.1, 0.845), bandMat); b.position.y = -0.14; c.add(only(b, PAINT)); });
+  const rider = temari(ctx, 0.4);
+  rider.visible = false;
+  scene.add(rider);
   const train = { s: 4, v: 0, target: 1, dwell: 0, state: 'run' };
   const GAP = 1.72;
   const STOP_AT = (i) => STATION_S[i] + GAP;   // middle car beside the platform
@@ -130,9 +141,10 @@ export function createKotoba(ctx) {
     if (mean !== word[2]) mean = mean.replace(/[;,\s]+$/, '') + '…';
     g.fillText(mean, w / 2, 395);
   });
-  const backMat = clay(0xf7f5f0);
-  const edgeMat = clay(0xefece5);
-  const faceMat = new THREE.MeshStandardMaterial({ map: face.texture, roughness: 0.85 });
+  const sheet = { colour: '#fff6ee', size: 0.3, stroke: 0.25, wash: 0.5, lift: 0.1 };
+  const backMat = clay(0xf7f5f0, {}, { ...sheet, colour: '#f3a9bd' });
+  const edgeMat = clay(0xefece5, {}, sheet);
+  const faceMat = twin(new THREE.MeshStandardMaterial({ map: face.texture, roughness: 0.85 }), { ...sheet, map: face.texture, lift: 0.25, dark: 0.8 });
   // Box faces: +x, -x, +y (face), -y (back), +z, -z.
   const card = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.06, 1.54), [edgeMat, edgeMat, faceMat, backMat, edgeMat, edgeMat]);
   card.castShadow = true;
@@ -176,10 +188,20 @@ export function createKotoba(ctx) {
     drawn.vel.set(0, 1.2, 0);
   }
 
+  // ------------------------------------------------------------------ the country it runs through, painting only
+  scene.add(puddle([19, 9], { strength: 0.5, seed: 0.55 }));
+  const plant = (s, off, opts) => { const p = at(s), t = tangentAt(s); scene.add(cherry(new THREE.Vector3(p.x - t.z * off, 0, p.z + t.x * off), opts)); };
+  const blossoms = small ? 90 : 170;
+  [[0.33, -3.0, 2.3, 1.45], [0.415, -3.9, 3.2, 1.9], [0.5, 4.4, 2.0, 1.2], [0.6, -4.6, 3.5, 2.1], [0.71, -2.8, 2.7, 1.7]].forEach(([u, off, height, spread], i) => plant(u * LEN, off, { height, spread, n: Math.round(blossoms * spread / 1.7), seed: i + 2 }));
+  const petals = new Scatter(scene, {
+    count: small ? 50 : 130, size: 0.36, seed: 31, small, every: 0.5, top: 5, ground: () => 0,
+    spot: (r) => { const s = (0.24 + r() * 0.56) * LEN, p = at(s), t = tangentAt(s), o = (r() < 0.5 ? -1 : 1) * (0.8 + r() * 3.4); return [p.x - t.z * o, p.z + t.x * o]; },
+  });
+
   // ------------------------------------------------------------------ framing
   const view = { w: 1, h: 1, wide: true };
   let scrollP = 0, hx = 0, hy = 0, htx = 0, hty = 0;
-  function resize(w, h, layout) { view.w = w; view.h = h; view.wide = layout.wide; }
+  function resize(w, h, layout) { view.w = w; view.h = h; view.wide = layout.wide; view.frame = layout.frame; }
   const target = stations.reduce((a, st) => a.add(st.center), new THREE.Vector3()).multiplyScalar(1 / stations.length).setY(1.1);
   function place() {
     const portrait = view.h > view.w * 1.05;
@@ -189,11 +211,13 @@ export function createKotoba(ctx) {
     frame(camera, view.w, view.h, {
       target, radius: portrait ? 7.6 : 8.4, azim: 30 + scrollP * 8 + hx * 4, elev: (tall ? 38 : 29) - scrollP * 4 + hy * 3,
       at: view.wide ? [0.72, 0.53] : [0.5, tall ? 0.47 : portrait ? 0.4 : 0.44], fill: 1, keep: view.wide ? 1.6 : 0,
+      ...view.frame,
     });
   }
 
   // ------------------------------------------------------------------ loop
-  const tmpQ = new THREE.Quaternion(), hold = new THREE.Vector3();
+  const tmpQ = new THREE.Quaternion(), hold = new THREE.Vector3(), tilt = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0);
+  const ride = { y: 0, v: 0, a: 0.6 };
   function placeTrain() {
     cars.forEach((c, i) => {
       const s = train.s - i * GAP;
@@ -204,6 +228,10 @@ export function createKotoba(ctx) {
       c.visible = fade > 0.02;
       c.scale.setScalar(Math.max(0.001, Math.min(1, fade * 1.4)));
     });
+    const last = cars[2];
+    rider.visible = last.visible; rider.scale.copy(last.scale);
+    rider.position.copy(last.position); rider.position.y += (0.33 + 0.38 + ride.y) * last.scale.y;
+    rider.quaternion.setFromAxisAngle(Y, last.rotation.y).multiply(tilt.setFromAxisAngle(X, ride.a));
   }
 
   function update(dt, time, p) {
@@ -223,7 +251,10 @@ export function createKotoba(ctx) {
         if (train.dwell <= 0) { train.state = 'run'; train.target++; }
       }
     }
+    // The ball rocks a little as the train pulls away.
+    ride.v += (-60 * ride.y - 7 * ride.v) * dt; ride.y = Math.max(0, ride.y + ride.v * dt); ride.a = 0.6 + Math.sin(train.s * 1.7) * 0.16;
     placeTrain();
+    petals.step(dt, null);
 
     // The drawn card: up on a spring, turn to face us, hold, then fall back on its stack.
     if (drawn.st) {
@@ -289,5 +320,5 @@ export function createKotoba(ctx) {
 
   train.s = STOP_AT(0) - 3;
   placeTrain();
-  return { scene, camera, resize, update, settle, pointer, status, act, actions: true, shadowLight: rig.sun };
+  return { scene, camera, resize, update, settle, pointer, status, act, petals, actions: true, shadowLight: rig.sun, ball: rider, land() { ride.y = 0.9; ride.v = 0; } };
 }

@@ -7,7 +7,8 @@
 // rule and share of attackers (ten clients, model poisoning with gamma = 5, macro average
 // over five datasets and five seeds; results/report/tables/sweep_fraction.csv).
 import * as THREE from 'three';
-import { studio, clay, gloss, roundedBox, frame, pick, damp, random, CLAY, INK, RED } from './kit.js';
+import { studio, clay, gloss, twin, only, painted, puddle, canvasTexture, roundedBox, frame, pick, damp, random, CLAY, INK, RED, PAINT } from './kit.js';
+import { Scatter } from './scatter.js';
 
 const PAPER = {
   fedavg: [0.946, 0.770, 0.542, 0.514, 0.512],
@@ -31,33 +32,37 @@ export function createFedids(ctx) {
   const PLAT_TOP = 0.55;
 
   // ------------------------------------------------------------------ the shared model
-  const platform = new THREE.Mesh(new THREE.CylinderGeometry(PLAT, PLAT + 0.15, PLAT_TOP, 72), clay(0xe7e3db));
+  const platform = new THREE.Mesh(new THREE.CylinderGeometry(PLAT, PLAT + 0.15, PLAT_TOP, 72), clay(0xe7e3db, {}, { colour: '#f4dcc6', kind: 'round', size: 0.14, stroke: 0.5, wash: 1.2, foot: [-PLAT_TOP / 2, 0.4, 0.5], lift: -0.06 }));
   platform.position.y = PLAT_TOP / 2;
   platform.castShadow = true; platform.receiveShadow = true;
   scene.add(platform);
   // Target rings on the platform: centre is the trained model, the outer ring is chance.
-  const ringMat = new THREE.MeshStandardMaterial({ color: 0xbdb8ae, roughness: 0.9 });
+  const ringMat = twin(new THREE.MeshStandardMaterial({ color: 0xbdb8ae, roughness: 0.9 }), { colour: '#d79a9f', line: 0.04, lift: 0.1 });
   [0.8, 1.6, 2.4].forEach((r, i) => {
-    const t = new THREE.Mesh(new THREE.TorusGeometry(r, i === 2 ? 0.045 : 0.025, 8, 96), i === 2 ? new THREE.MeshStandardMaterial({ color: RED, roughness: 0.6 }) : ringMat);
+    const t = new THREE.Mesh(new THREE.TorusGeometry(r, i === 2 ? 0.045 : 0.025, 8, 96), i === 2 ? twin(new THREE.MeshStandardMaterial({ color: RED, roughness: 0.6 }), { colour: '#c4141a', line: 0.04, lift: 0.1, bleach: 0 }) : ringMat);
     t.rotation.x = -Math.PI / 2;
     t.position.y = PLAT_TOP + 0.005;
     scene.add(t);
   });
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(PLAT - 0.02, 0.035, 8, 120), new THREE.MeshStandardMaterial({ color: INK, roughness: 0.6 }));
+  const edge = new THREE.Mesh(new THREE.TorusGeometry(PLAT - 0.02, 0.035, 8, 120), twin(new THREE.MeshStandardMaterial({ color: INK, roughness: 0.6 }), { colour: '#7a3b45', line: 0.3 }));
   edge.rotation.x = -Math.PI / 2;
   edge.position.y = PLAT_TOP;
   scene.add(edge);
-  const model = new THREE.Mesh(new THREE.SphereGeometry(0.55, 48, 24), gloss(INK, { roughness: 0.25 }));
+  const model = new THREE.Mesh(new THREE.SphereGeometry(0.55, 48, 24), gloss(INK, { roughness: 0.25 }, { map: ctx.temari, kind: 'round', stroke: 0.16, wash: 0.15, size: 0.5, line: 1, dark: 0.6, lift: 0.1, bleach: 0.2 }));
   model.castShadow = true;
   scene.add(model);
   const m = { x: 0, z: 0, vx: 0, vz: 0, d: 0 };
 
   // The trim ring: only there for the trimmed mean.
   const wallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const film = painted({ colour: '#f4a9bf', alpha: 0.4, kind: 'round', stroke: 0.6, wash: 1.6, line: 0, lift: 0.1, side: THREE.DoubleSide });
+  twin(wallMat, film);
   const wall = new THREE.Mesh(new THREE.CylinderGeometry(WALL, WALL, 1.5, 96, 1, true), wallMat);
   wall.position.y = PLAT_TOP + 0.75;
   scene.add(wall);
   const rimMat = new THREE.MeshStandardMaterial({ color: INK, roughness: 0.5, transparent: true, opacity: 0 });
+  const rimPaint = painted({ colour: '#a3173c', alpha: 0.95, line: 0, kind: 'round' });
+  twin(rimMat, rimPaint);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(WALL, 0.03, 6, 120), rimMat);
   rim.rotation.x = -Math.PI / 2;
   rim.position.y = PLAT_TOP + 1.5;
@@ -67,8 +72,18 @@ export function createFedids(ctx) {
 
   // ------------------------------------------------------------------ clients
   const cGeo = roundedBox(1.35, 1.0, 1.35, 0.16, 3);
-  const honestMat = clay(CLAY);
-  const poisonMat = clay(RED, { roughness: 0.7 });
+  // In the painting each client is a paper lantern: warm light through paper, and red when it lies.
+  const lantern = (paper, glow, wood) => canvasTexture(256, 256, (g, w, h) => {
+    const light = g.createRadialGradient(w / 2, h * 0.55, 10, w / 2, h * 0.55, w * 0.62);
+    light.addColorStop(0, glow); light.addColorStop(1, paper);
+    g.fillStyle = light; g.fillRect(0, 0, w, h);
+    g.strokeStyle = wood; g.lineCap = 'round';
+    g.lineWidth = 5; g.globalAlpha = 0.75;
+    for (const [x0, y0, x1, y1] of [[0.36, 0, 0.36, 1], [0.64, 0, 0.64, 1], [0, 0.34, 1, 0.34], [0, 0.68, 1, 0.68]]) { g.beginPath(); g.moveTo(x0 * w, y0 * h); g.bezierCurveTo(x0 * w + 2, y0 * h, x1 * w - 3, y1 * h, x1 * w, y1 * h); g.stroke(); }
+    g.globalAlpha = 1; g.lineWidth = 34; g.strokeRect(0, 0, w, h);
+  });
+  const honestMat = clay(CLAY, {}, { map: lantern('#f3bd84', '#fff8dc', '#4e2f33').texture, size: 0.35, stroke: 0.3, wash: 0.7, lift: 0.2, foot: [-0.5, 0.7, 0.35], line: 1 });
+  const poisonMat = clay(RED, { roughness: 0.7 }, { map: lantern('#b80f18', '#ff5a3c', '#3d0f1a').texture, size: 0.35, stroke: 0.3, wash: 0.5, lift: 0.2, foot: [-0.5, 0.7, 0.35], line: 1, bleach: 0.2 });
   const clients = Array.from({ length: N }, (_, i) => {
     const a = (i / N) * Math.PI * 2 + 0.31;
     const mesh = new THREE.Mesh(cGeo, honestMat);
@@ -90,7 +105,7 @@ export function createFedids(ctx) {
     for (let j = 0; j <= SEG; j++) { pts.push(new THREE.Vector3()); old.push(new THREE.Vector3()); }
     return { c, pts, old };
   });
-  const cable = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 6, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), N * SEG);
+  const cable = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 6, 1, true), twin(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), { colour: new THREE.Color(5.5, 2.2, 2.6), kind: 'round', line: 0.2, bleach: 0 }), N * SEG);
   cable.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   cable.castShadow = true;
   cable.frustumCulled = false;
@@ -161,8 +176,8 @@ export function createFedids(ctx) {
 
   // ------------------------------------------------------------------ updates in flight
   const pebGeo = new THREE.SphereGeometry(1, 20, 12);
-  const pebHonest = gloss(INK, { roughness: 0.3, clearcoat: 0.5 });
-  const pebPoison = gloss(RED, { roughness: 0.35 });
+  const pebHonest = gloss(INK, { roughness: 0.3, clearcoat: 0.5 }, { colour: '#f3a3bb', kind: 'round', size: 1.2, line: 0.5, lift: 0.1 });
+  const pebPoison = gloss(RED, { roughness: 0.35 }, { colour: '#c4141a', kind: 'round', size: 1, line: 1, bleach: 0.3 });
   const pebbles = [];
 
   let rule = 'fedavg';
@@ -282,6 +297,7 @@ export function createFedids(ctx) {
 
   function flash(angle) {
     const mat = new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
+    twin(mat, { colour: '#c4141a', alpha: 0.7, line: 0, side: THREE.DoubleSide, bleach: 0, id: 0.5 });
     const f = new THREE.Mesh(flashGeo, mat);
     f.position.y = PLAT_TOP + 0.75;
     // The geometry's arc starts at +z and runs toward +x; centre it on the hit.
@@ -290,10 +306,19 @@ export function createFedids(ctx) {
     flashes.push({ f, life: 0 });
   }
 
+  // ------------------------------------------------------------------ only in the painting
+  const pool = puddle([13, 12], { strength: 0.5, seed: 0.13 });
+  scene.add(pool);
+  const petals = new Scatter(scene, {
+    count: small ? 46 : 110, size: 0.62, seed: 21, small, every: 0.9, top: 9,
+    ground: (x, z) => (Math.hypot(x, z) < PLAT ? PLAT_TOP : 0),
+    spot: (r) => { const a = r() * 6.283, d = r() < 0.14 ? r() * 2.6 : 3.7 + r() * 6.5; return [Math.cos(a) * d, Math.sin(a) * d]; },
+  });
+
   // ------------------------------------------------------------------ framing
   const view = { w: 1, h: 1, wide: true };
   let scrollP = 0, hx = 0, hy = 0, htx = 0, hty = 0;
-  function resize(w, h, layout) { view.w = w; view.h = h; view.wide = layout.wide; }
+  function resize(w, h, layout) { view.w = w; view.h = h; view.wide = layout.wide; view.frame = layout.frame; }
   const target = new THREE.Vector3(0, 0.6, 0);
   function place() {
     const portrait = view.h > view.w * 1.05;
@@ -303,6 +328,7 @@ export function createFedids(ctx) {
     frame(camera, view.w, view.h, {
       target, radius: RING + 1.4, azim: 14 + scrollP * 10 + hx * 4, elev: (tall ? 44 : 34) - scrollP * 5 + hy * 3,
       at: view.wide ? [0.69, 0.5] : [0.5, tall ? 0.47 : portrait ? 0.4 : 0.42], fill: view.wide ? 0.95 : 1.0, keep: view.wide ? 1.6 : 0,
+      ...view.frame,
     });
   }
 
@@ -344,15 +370,18 @@ export function createFedids(ctx) {
       const f = flashes[i];
       f.life += dt;
       f.f.material.opacity = 0.55 * Math.max(0, 1 - f.life / 0.6);
-      if (f.life > 0.6) { scene.remove(f.f); f.f.material.dispose(); flashes.splice(i, 1); }
+      f.f.material.userData.paint.uniforms.uAlpha.value = 0.7 * Math.max(0, 1 - f.life / 0.6);
+      if (f.life > 0.6) { scene.remove(f.f); f.f.material.userData.paint.dispose(); f.f.material.dispose(); flashes.splice(i, 1); }
     }
     wallOn = damp(wallOn, rule === 'trimmed' ? 1 : 0, 6, dt || 1);
     wallMat.opacity = 0.18 * wallOn;
     rimMat.opacity = 0.9 * wallOn;
+    film.uniforms.uAlpha.value = 0.42 * wallOn; rimPaint.uniforms.uAlpha.value = 0.95 * wallOn;
+    petals.step(dt, null);
     wall.visible = rim.visible = wallOn > 0.01;
 
     big.text = acc().toFixed(3);
-    big.pos.set(model.position.x, PLAT_TOP + 1.55, model.position.z);
+    big.pos.set(model.position.x, PLAT_TOP + 2.15, model.position.z);
     place();
   }
 
@@ -408,5 +437,5 @@ export function createFedids(ctx) {
   paint();
   resetRopes();
   for (let i = 0; i < 160; i++) stepRopes(1 / 60);
-  return { scene, camera, resize, update, settle, pointer, status, act, actions: true, shadowLight: rig.sun, get debug() { return { m: { ...m }, rule, k: k(), acc: acc(), model: model.position.toArray() }; } };
+  return { scene, camera, resize, update, settle, pointer, status, act, petals, ball: model, land() { m.vx -= 3.4; m.vz += 1.2; }, actions: true, shadowLight: rig.sun, get debug() { return { m: { ...m }, rule, k: k(), acc: acc(), model: model.position.toArray() }; } };
 }

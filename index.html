@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,256 +10,217 @@
 <meta property="og:title" content="Ram Kumar K · AI and data science">
 <meta property="og:description" content="Co-author of FedIDS-Bench. Builds and tests machine-learning systems and the apps around them.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='36' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/world.js">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/showcase.css">
-<script>document.documentElement.classList.add('js')</script>
-<script defer src="assets/site.js"></script>
-<script type="module" src="assets/world.js" onerror="document.documentElement.classList.add('no-webgl')"></script>
-<script nomodule>document.documentElement.classList.add('no-webgl')</script>
+<!-- "flat" is the page without its painted scene: for browsers with no JavaScript or no WebGL. -->
+<script>if ('noModule' in document.createElement('script')) document.documentElement.classList.remove('flat')</script>
+<link rel="preload" href="assets/fonts/antique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zen-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/home.css">
+<noscript><style>.runs .bridge, .chart, .koto .bridge, .koto .table, .names, #copy, #motion { display: none !important; }</style></noscript>
+<link rel="preload" href="assets/art/petals.webp" as="image" type="image/webp" crossorigin>
+<link rel="preload" href="assets/art/strokes.webp" as="image" type="image/webp" crossorigin>
+<link rel="modulepreload" href="assets/js/main.js">
+<link rel="modulepreload" href="assets/js/stage.js">
+<link rel="modulepreload" href="assets/js/themes.js">
+<link rel="modulepreload" href="assets/js/runs.js">
+<link rel="modulepreload" href="assets/js/chart.js">
+<link rel="modulepreload" href="assets/js/words.js">
+<link rel="modulepreload" href="assets/js/letters.js">
+<link rel="modulepreload" href="assets/js/util.js">
+<link rel="modulepreload" href="assets/js/paint.js">
+<link rel="modulepreload" href="assets/js/shaders.js">
+<link rel="modulepreload" href="assets/js/tree.js">
+<link rel="modulepreload" href="assets/js/plant.js">
+<link rel="modulepreload" href="assets/js/air.js">
+<link rel="modulepreload" href="assets/js/petals.js">
+<link rel="modulepreload" href="assets/js/swarm.js">
+<link rel="modulepreload" href="assets/js/shapes.js">
+<script type="module" src="assets/js/main.js" onerror="document.documentElement.classList.add('flat')"></script>
 </head>
-<body class="showcase">
-<a class="skip" href="#work">Skip to work</a>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="wordmark" href="./" aria-label="Ram Kumar K, home">Ram Kumar K</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#path" class="hide-sm">Path</a>
-      <a href="#contact" class="hide-sm">Contact</a>
-      <a class="pdf" href="Ram_Kumar_K_Resume.pdf">Résumé <small>PDF</small></a>
-      <button class="motion" type="button" data-motion aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span data-motion-label>Motion on</span></button>
-    </nav>
-  </div>
+<i id="tall" aria-hidden="true"></i>
+<div class="air behind" aria-hidden="true"><canvas id="behind"></canvas></div>
+<div class="air scenes" aria-hidden="true"><canvas id="scenes"></canvas></div>
+
+<header class="top">
+  <nav aria-label="This page">
+    <a href="#work">Work</a>
+    <a href="#study">Study</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <nav aria-label="Elsewhere">
+    <a href="Ram_Kumar_K_Resume.pdf">Résumé</a>
+    <a class="wide" href="https://github.com/ram-kumar-kalimuthu">GitHub</a>
+    <a class="wide" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a>
+  </nav>
 </header>
 
-<nav class="dots" aria-label="Sections">
-  <a href="#top" data-dot><span>Intro</span></a>
-  <a href="#fedids" data-dot><span>FedIDS-Bench</span></a>
-  <a href="#kotoba" data-dot><span>Kotoba Line</span></a>
-  <a href="#dashboard" data-dot><span>Startup AI Dashboard</span></a>
-  <a href="#medical" data-dot><span>Medical Report Simplifier</span></a>
-  <a href="#path" data-dot><span>Path</span></a>
-  <a href="#contact" data-dot><span>Contact</span></a>
-</nav>
-
-<main id="main">
+<main>
   <section class="hero" id="top" aria-labelledby="name">
-    <div class="stage stage-hero" data-stage="hero">
-      <div class="stage-ui">
-        <p class="stage-status" data-status aria-hidden="true"></p>
-        <p class="stage-hint"><i aria-hidden="true"></i>Tap the field to move the minimum</p>
+    <div class="open">
+      <h1 id="name"><span>Ram</span> <span>Kumar</span> <span>K</span></h1>
+      <div class="under">
+        <p class="who">I study AI and data science in Coimbatore, India, and graduate in 2027.</p>
+        <p class="note">Each <span class="bit">petal</span> is one of the 2,475 experiments behind a paper I <span class="one">co-wrote.</span> <span class="catch"><span class="touch">Tap</span><span class="mouse">Click</span> one to see how it went.</span></p>
+        <div class="seasons" data-seasons></div>
       </div>
-      <p class="sr-only">Decoration: a landscape of white columns whose heights are a loss surface, with a red ball rolling downhill like an optimizer.</p>
     </div>
-    <div class="hero-text wrap">
-      <p class="eyebrow">AI and data science · Coimbatore</p>
-      <h1 class="hero-name" id="name">Ram Kumar K</h1>
-      <p class="hero-lede">B.Tech in AI and Data Science at Sri Eshwar College of Engineering, class of 2027.<span class="lg"> Also completed the foundation level of the IIT&nbsp;Madras BS in Data Science.</span></p>
-      <dl class="stats">
-        <div><dt><span data-from="0">2,475</span></dt><dd><span class="lg">experiments in the FedIDS&#8209;Bench paper</span><span class="sm">experiments in FedIDS&#8209;Bench</span></dd></div>
-        <div><dt><span data-from="0">2</span></dt><dd><span class="lg">research manuscripts co&#8209;authored</span><span class="sm">manuscripts co&#8209;authored</span></dd></div>
-        <div><dt><span data-from="0">7</span></dt><dd>projects with public source</dd></div>
-      </dl>
-      <p class="pills">
-        <a class="pill pill-red" href="#work">See the work <i class="down" aria-hidden="true"></i></a>
-        <a class="pill" href="Ram_Kumar_K_Resume.pdf">Résumé PDF</a>
-      </p>
+    <div class="stage field" id="game" data-stage="field" role="group" aria-label="A ball rolls down painted terraces, looking for the lowest point">
+      <div class="ctl">
+        <p>The ball looks for the lowest point it can reach, the way a model learns. <span class="touch">Tap</span><span class="mouse">Click</span> the terraces to dig a deeper one.</p>
+        <p class="state" data-status></p>
+        <p><button type="button" class="out" data-act="drop">Dig a new low point</button></p>
+      </div>
+      <p class="out" aria-live="polite" data-live></p>
     </div>
   </section>
 
-  <div id="work">
-    <h2 class="sr-only">Selected work</h2>
-
-    <section class="show" id="fedids" aria-labelledby="p-fedids">
-      <div class="stage" data-stage="fedids">
-        <div class="stage-ui">
-          <div class="stage-controls">
-            <div class="seg" role="group" aria-label="Aggregation rule">
-              <button type="button" data-act="fedavg" aria-pressed="true">FedAvg</button>
-              <button type="button" data-act="trimmed" aria-pressed="false">Trimmed mean</button>
-            </div>
-            <div class="step" role="group" aria-label="Poisoned clients">
-              <button type="button" data-act="less" aria-label="One fewer poisoned client">−</button>
-              <span data-k>2 of 10 poisoned</span>
-              <button type="button" data-act="more" aria-label="One more poisoned client">+</button>
-            </div>
-          </div>
-          <p class="stage-status" data-status aria-hidden="true"></p>
-          <p class="stage-hint"><i aria-hidden="true"></i>Tap a client to poison it</p>
+  <section class="runs" id="work" aria-labelledby="runs-title">
+    <div class="act round" id="fedids">
+      <div class="say">
+        <h2 id="runs-title">Two bad clients in ten can turn an intrusion detector into a coin flip.</h2>
+        <p><b>FedIDS-Bench</b> is about detectors that many networks train together without showing each other their traffic. It works until one of them lies.</p>
+        <p class="links"><a href="work/fedids-bench/">Case study</a> <a href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench">Code and data</a></p>
+      </div>
+      <div class="stage" data-stage="fedids" role="group" aria-label="One training round. Ten paper lanterns throw their updates at a shared model">
+        <div class="ctl">
+          <p class="acts"><button type="button" data-act="fedavg" aria-pressed="true">Plain averaging</button> <button type="button" data-act="trimmed" aria-pressed="false">Trimmed mean</button></p>
+          <p class="acts count"><button type="button" data-act="less" aria-label="One bad client fewer">−</button> <span data-k></span> <button type="button" data-act="more" aria-label="One bad client more">+</button></p>
+          <p class="fine"><span class="touch">Tap</span><span class="mouse">Click</span> a lantern to turn it bad. The number is what the paper measured for that rule and that many liars.</p>
         </div>
-        <p class="stage-note"><span class="lg">An illustration, not the experiment. The number is what the paper measured for the same rule and share of attackers.</span><span class="sm">An illustration. The number is the paper’s.</span></p>
-        <p class="sr-only" aria-live="polite" data-live></p>
+        <p class="out" aria-live="polite" data-live></p>
       </div>
-      <div class="show-text wrap">
-        <p class="meta">2026 · Research paper<span class="lg"> · Open-source benchmark</span></p>
-        <h3 class="show-title" id="p-fedids">FedIDS-Bench</h3>
-        <p class="show-lede"><span class="lg">When some clients in a federated intrusion detector are attackers, which aggregation rules keep it working? We ran 2,475 experiments on five public datasets to find out.</span><span class="sm">Which defenses keep a federated intrusion detector working when some clients attack? 2,475 experiments.</span></p>
-        <ul class="chips" aria-label="Facts">
-          <li>Second of five authors</li>
-          <li>6 attacks × 6 defenses</li>
-          <li class="sm-hide">PyTorch · scikit-learn</li>
-        </ul>
-        <p class="pills">
-          <a class="pill pill-ink arrow" href="work/fedids-bench/">Read the case study</a>
-          <a class="pill ext" href="https://github.com/ram-kumar-kalimuthu/FedIDS-Bench">Source</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="show" id="kotoba" aria-labelledby="p-kotoba">
-      <div class="stage" data-stage="kotoba">
-        <div class="stage-ui">
-          <div class="stage-controls">
-            <button type="button" class="pill pill-sm" data-act="draw">Draw a card</button>
-          </div>
-          <p class="stage-status" data-status aria-hidden="true"></p>
-          <p class="stage-hint"><i aria-hidden="true"></i>Tap a stack to draw a card</p>
+    </div>
+    <p class="bridge">These are all 2,475 runs from the paper. The higher a <span class="bit">petal</span> hangs, the better that detector did.</p>
+    <figure class="chart" id="chart" aria-labelledby="says">
+      <ul class="rules" id="rules" aria-hidden="true"></ul>
+      <div class="plot" id="plot">
+        <div class="scale" aria-hidden="true">
+          <p style="--at:0"><b>1</b> <span>every attack caught, no false alarms</span></p>
+          <p style="--at:.5"><b>0.5</b> <span>a coin flip</span></p>
+          <p style="--at:1"><b>0</b> <span>wrong every time</span></p>
         </div>
-        <p class="stage-note"><span class="lg">Stacks to scale, one card for every 50 words. Cards are real entries from the app’s word table.</span><span class="sm">Stacks to scale. Real words from the app.</span></p>
-        <p class="sr-only" aria-live="polite" data-live></p>
+        <p class="says" id="says" aria-live="polite"></p>
       </div>
-      <div class="show-text wrap">
-        <p class="meta">Web app · Japanese, N5 to N2</p>
-        <h3 class="show-title" id="p-kotoba">Kotoba Line</h3>
-        <p class="show-lede"><span class="lg">A Japanese course in the browser: kana, spaced repetition, five games and graded reading, built on 5,298 words and 979 kanji from open data.</span><span class="sm">A Japanese course in the browser, from kana to N2.</span></p>
-        <ul class="chips" aria-label="Facts">
-          <li>5,298 words</li>
-          <li>979 kanji</li>
-          <li class="sm-hide">Build fails on a wrong reading</li>
-        </ul>
-        <p class="pills">
-          <a class="pill ext" href="https://github.com/ram-kumar-kalimuthu/japanese_app">Source</a>
-        </p>
-      </div>
-    </section>
+      <fieldset class="attacks" id="attacks"><legend>Show the runs with</legend></fieldset>
+      <figcaption class="fine">Each column is a rule the server can use to combine what its clients send. Height is balanced accuracy, on five public datasets with five seeds each. Choose an attack, and the number under a rule is its average with two bad clients in ten. I am the second of the paper’s five authors, 2026.</figcaption>
+      <div class="means"><table id="means"><caption>Average balanced accuracy with two bad clients in ten</caption></table></div>
+    </figure>
+  </section>
 
-    <section class="show" id="dashboard" aria-labelledby="p-startup">
-      <div class="stage" data-stage="dash">
-        <div class="stage-ui">
-          <div class="stage-controls">
-            <button type="button" class="pill pill-sm pill-icon" data-act="prev" aria-label="Previous screen"><i class="chev left" aria-hidden="true"></i></button>
-            <button type="button" class="pill pill-sm pill-icon" data-act="next" aria-label="Next screen"><i class="chev" aria-hidden="true"></i></button>
-            <a class="pill pill-sm ext" data-full href="assets/img/sad-analytics.webp" target="_blank" rel="noopener">Full size</a>
-          </div>
-          <p class="stage-status" data-status aria-hidden="true"></p>
-          <p class="stage-hint"><i aria-hidden="true"></i>Drag the top screen to flip it</p>
+  <section class="koto" id="kotoba" aria-labelledby="koto-title">
+    <div class="act line">
+      <div class="say">
+        <h2 id="koto-title">Kotoba Line</h2>
+        <p class="lead">A Japanese course that runs in the browser, from the first kana to JLPT N2.</p>
+        <p>Flashcards, five games, graded reading and 979 kanji all read from one table of 5,298 words.</p>
+      </div>
+      <div class="stage" data-stage="kotoba" role="group" aria-label="A red train calls at four stations. Each has a stack of cards, one level of the course">
+        <div class="ctl">
+          <p class="acts"><button type="button" data-act="draw">Draw a card</button></p>
+          <p class="state" data-status></p>
+          <p class="fine">One card in a stack is 50 words of the course.</p>
         </div>
-        <p class="stage-note"><span class="lg">Real screens, captured from the app running locally on its bundled sample data.</span><span class="sm">Real screens, sample data.</span></p>
-        <p class="sr-only" aria-live="polite" data-live></p>
+        <p class="out" aria-live="polite" data-live></p>
       </div>
-      <div class="show-text wrap">
-        <p class="meta">2026 · Full-stack ML platform</p>
-        <h3 class="show-title" id="p-startup">Startup AI Dashboard</h3>
-        <p class="show-lede"><span class="lg">Analytics, success prediction, pitch analysis and sector forecasts in one platform that comes up with a single <code>docker compose up</code>.</span><span class="sm">Startup analytics, success prediction and sector forecasts in one platform.</span></p>
-        <ul class="chips" aria-label="Facts">
-          <li>FastAPI · Streamlit</li>
-          <li class="sm-hide">scikit-learn · statsmodels</li>
-          <li>IEEE-format manuscript</li>
-        </ul>
-        <p class="pills">
-          <a class="pill ext" href="https://github.com/ram-kumar-kalimuthu/startup_ai_dashboard">Source</a>
-        </p>
-      </div>
-    </section>
+    </div>
+    <p class="bridge">Here is a slice of that table. It starts easy on the right and gets harder as you read left. A flashcard and a story read the same row, so they can never disagree about how a word is said.</p>
+    <div class="table" data-pane>
+      <div class="words" id="words" lang="ja" role="listbox" aria-label="Words from the course" tabindex="0"></div>
+      <p class="gloss" id="gloss" aria-live="polite"><b lang="ja"></b> <span lang="ja"></span> <em></em> <small></small></p>
+    </div>
+    <img class="home" src="assets/img/kotoba-home.webp" width="1600" height="1000" alt="Kotoba Line’s home screen in a desktop browser" loading="lazy" decoding="async">
+    <img class="card" src="assets/img/kotoba-card.webp" width="520" height="893" alt="A Kotoba Line flashcard on a phone" loading="lazy" decoding="async">
+  </section>
 
-    <section class="show" id="medical" aria-labelledby="p-med">
-      <div class="stage" data-stage="med">
-        <div class="stage-ui">
-          <div class="stage-controls">
-            <button type="button" class="pill pill-sm" data-act="error">Slip in an error</button>
-          </div>
-          <p class="stage-status" data-status aria-hidden="true"></p>
-          <p class="stage-hint"><i aria-hidden="true"></i><span class="lg">Tap to slip an error into the next rewrite</span><span class="sm">Tap to slip in an error</span></p>
+  <section class="dash" id="dashboard" aria-labelledby="dash-title">
+    <div class="act deck">
+      <div class="say">
+        <h2 id="dash-title">Startup AI Dashboard</h2>
+        <p class="lead">One command starts an API, a dashboard and the models behind five screens.</p>
+        <p>FastAPI and Streamlit, with scikit-learn and statsmodels doing the work, and an IEEE-format manuscript I <span class="one">co-wrote.</span></p>
+        <p class="links"><a href="https://github.com/ram-kumar-kalimuthu/startup_ai_dashboard">Code</a></p>
+        <div class="names" id="screens" role="group" aria-label="Screens of the dashboard"></div>
+      </div>
+      <figure class="print" id="print"></figure>
+      <div class="stage" data-stage="dash" role="group" aria-label="The five screens as framed prints, one behind another">
+        <div class="ctl">
+          <p class="acts"><button type="button" data-act="prev">Previous</button> <button type="button" data-act="next">Next</button></p>
+          <p class="state" data-status></p>
+          <p class="fine">Real screens on sample data, printed in one ink. The one in front gets its colours back.</p>
         </div>
-        <p class="stage-note"><span class="lg">An illustration of the pipeline, not a recording of the model.</span><span class="sm">An illustration, not the model.</span></p>
-        <p class="sr-only" aria-live="polite" data-live></p>
+        <p class="out" aria-live="polite" data-live></p>
       </div>
-      <div class="show-text wrap">
-        <p class="meta">2026 · Local LLM application</p>
-        <h3 class="show-title" id="p-med">Medical Report Simplifier</h3>
-        <p class="show-lede"><span class="lg">Rewrites a clinical report in plain language on the reader’s own machine, then a second prompt audits the rewrite for dropped findings and flipped negations.</span><span class="sm">Rewrites a clinical report in plain language on your own machine, then audits the rewrite.</span></p>
-        <ul class="chips" aria-label="Facts">
-          <li>Llama 3.2 via Ollama</li>
-          <li class="sm-hide">Tesseract OCR</li>
-          <li class="sm-hide">Runs on your own machine</li>
-        </ul>
-        <p class="show-small">A prototype for patient education, not a medical device.</p>
-        <p class="pills">
-          <a class="pill ext" href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA">Source</a>
-        </p>
+    </div>
+  </section>
+
+  <section class="med" id="medical" aria-labelledby="med-title">
+    <div class="act river">
+      <div class="say">
+        <h2 id="med-title">Medical Report Simplifier</h2>
+        <p class="lead">Llama 3.2 rewrites a clinical report for a sixth-grade reader, on that reader’s own machine. Then a second prompt goes looking for what the first one got wrong.</p>
+        <p class="links"><a href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA">Code</a></p>
       </div>
-    </section>
-  </div>
-
-  <section class="path" id="path" aria-labelledby="path-title">
-    <div class="wrap path-inner">
-      <p class="eyebrow">Experience and study</p>
-      <h2 class="path-title" id="path-title">The path so far</h2>
-      <p class="path-lede"><span class="lg">I work on LLM and agent pipelines, transformer fine-tuning and applied deep learning, and on the backends and interfaces that put them in front of people.</span><span class="sm">LLM pipelines, fine-tuning and applied deep learning, and the apps around them.</span></p>
-
-      <ol class="timeline">
-        <li>
-          <p class="when">2026</p>
-          <div><h3><a href="work/fedids-bench/">FedIDS-Bench</a> · co-author</h3><p class="sm-hide">Second of five authors on a benchmark of how federated intrusion detectors hold up when some of their clients attack.</p></div>
-        </li>
-        <li>
-          <p class="when">2026</p>
-          <div><h3>AI Startup Ecosystem Intelligence Dashboard · co-author</h3><p class="sm-hide">An IEEE-format manuscript on the platform behind the Startup AI Dashboard.</p></div>
-        </li>
-        <li>
-          <p class="when">2026</p>
-          <div><h3>Certificates</h3><p><span class="lg">AI Agent Fundamentals from KodeKloud, Affective Computing from NPTEL, and GenAI: Common Use Cases and Solutions from IIT Madras, plus its workshops on interpretable ML, geometric deep learning for graphs and gene-expression data.</span><span class="sm">KodeKloud, NPTEL and IIT Madras.</span></p></div>
-        </li>
-        <li>
-          <p class="when">2025</p>
-          <div><h3>Better Tomorrow · Full-stack development intern</h3><p><span class="lg">Owned backend API design and database architecture on a MERN stack, in an Agile team with daily Git and GitHub reviews.</span><span class="sm">Backend APIs and databases on a MERN stack.</span></p></div>
-        </li>
-        <li>
-          <p class="when">2025 – 2026</p>
-          <div><h3>English and Japanese</h3><p><span class="lg">IELTS Academic, Band 8. JLPT N5, NAT-TEST 3Q and a Duolingo score of 130; preparing for JLPT N2.</span><span class="sm">IELTS Band 8 · JLPT N5 · NAT-TEST 3Q</span></p></div>
-        </li>
+      <div class="stage" data-stage="med" role="group" aria-label="Reports float down a stream through four gates: extract, rewrite, audit and export">
+        <div class="ctl">
+          <p class="acts"><button type="button" data-act="error">Slip in an error</button></p>
+          <p class="state" data-status></p>
+          <p class="fine">An illustration of the pipeline, not a recording of the model.</p>
+        </div>
+        <p class="out" aria-live="polite" data-live></p>
+      </div>
+    </div>
+    <div class="med-say">
+      <p>These are the auditor’s orders. If it finds anything, the report is written again.</p>
+      <p class="fine">A prototype for patient education, not a medical device.</p>
+    </div>
+    <blockquote data-pane cite="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA/blob/main/app.py">
+      <p>Identify if any critical medical facts were:</p>
+      <ol>
+        <li><b>Changed<i class="swap" aria-hidden="true"></i></b> (e.g., ‘Positive’ became ‘Negative’)</li>
+        <li><b>Omitted<i class="caret" aria-hidden="true"></i></b> (A diagnosis was deleted)</li>
+        <li><b>Hallucinated<i class="strike" aria-hidden="true"></i></b> (New advice added)</li>
       </ol>
-
-      <h3 class="cards-title">Also built</h3>
-      <ul class="cards">
-        <li><a class="card" href="https://github.com/ram-kumar-kalimuthu/skin-disease-prediction"><span class="card-name ext">Skin-Scan AI</span><span class="card-text sm-hide">A Flask app serving a Keras CNN trained on HAM10000’s seven lesion classes, with a chat-style interface.</span><span class="card-stack">TensorFlow, Keras, Flask</span></a></li>
-        <li><a class="card" href="https://github.com/ram-kumar-kalimuthu/virtual-keyboard-and-mouse-using-cv"><span class="card-name ext">Virtual Keyboard &amp; Mouse</span><span class="card-text sm-hide">Touchless typing and cursor control from a webcam, with dwell typing, word prediction and gesture mode switching.</span><span class="card-stack">OpenCV, MediaPipe, PyAutoGUI</span></a></li>
-        <li><a class="card" href="https://github.com/ram-kumar-kalimuthu/IoT-Flood-Monitoring-System"><span class="card-name ext">Flood Early Warning</span><span class="card-text sm-hide">An ESP32 water-level monitor with an ultrasonic sensor, three-level alerts and MQTT telemetry, simulated in Wokwi.</span><span class="card-stack">ESP32, C++, MQTT</span></a></li>
-      </ul>
-
-      <p class="toolkit"><span>Toolkit</span> Python, SQL, PyTorch, <span class="nowrap">scikit-learn</span>, Hugging&nbsp;Face, LangChain, FastAPI, React, Docker</p>
-    </div>
+      <p>If safe, reply: ‘VERIFIED: SAFE’. If unsafe, list the errors clearly.</p>
+      <footer>From the auditor’s prompt in <a href="https://github.com/ram-kumar-kalimuthu/Medical-Report-Simplifier-using-OLLAMA/blob/main/app.py">app.py</a></footer>
+    </blockquote>
   </section>
 
-  <section class="contact-x" id="contact" aria-labelledby="contact-title">
-    <div class="stage stage-calm" data-stage="calm">
-      <div class="stage-ui">
-        <p class="stage-status" data-status aria-hidden="true"></p>
-      </div>
-    </div>
-    <div class="contact-inner wrap">
-      <p class="eyebrow">Contact</p>
-      <h2 class="contact-head" id="contact-title">Let’s build something that holds&nbsp;up.</h2>
-      <p class="contact-sub">Research, projects, or just a hello.</p>
-      <p class="pills pills-center">
-        <a class="pill pill-red pill-lg" href="mailto:ramkumartvkr@gmail.com">ramkumartvkr@gmail.com</a>
-      </p>
-      <p class="pills pills-center">
-        <button class="pill" type="button" data-copy="ramkumartvkr@gmail.com">Copy email</button>
-        <a class="pill ext" href="https://github.com/ram-kumar-kalimuthu">GitHub</a>
-        <a class="pill ext" href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a>
-        <a class="pill" href="Ram_Kumar_K_Resume.pdf">Résumé PDF</a>
-      </p>
-      <span class="sr-only" aria-live="polite" data-copy-status></span>
-    </div>
+  <section class="study" id="study" aria-labelledby="study-title">
+    <h2 id="study-title"><span id="path"></span>Study and work</h2>
+    <dl data-pane>
+      <div><dt>2027</dt><dd><b>B.Tech in AI and Data Science</b> Sri Eshwar College of Engineering, Coimbatore. Due to graduate.</dd></div>
+      <div><dt>2026</dt><dd><b>FedIDS-Bench</b> Co-author, second of five, on the benchmark and its paper.</dd></div>
+      <div><dt></dt><dd><b>AI Startup Ecosystem Intelligence Dashboard</b> Co-author on the IEEE-format manuscript.</dd></div>
+      <div><dt></dt><dd><b>Certificates</b> AI Agent Fundamentals from KodeKloud, Affective Computing from NPTEL, and Generative AI use cases from IIT Madras.</dd></div>
+      <div><dt></dt><dd><b>Japanese</b> JLPT N5 and NAT-TEST 3Q. Now working towards N2.</dd></div>
+      <div><dt>2025</dt><dd><b>Better Tomorrow</b> Full-stack development intern. Backend APIs and database design on a MERN stack.</dd></div>
+      <div><dt></dt><dd><b>English</b> IELTS Academic, band 8.</dd></div>
+      <div><dt></dt><dd><b>BS in Data Science, IIT Madras</b> Foundation level completed.</dd></div>
+    </dl>
+    <h3>Also on GitHub</h3>
+    <ul>
+      <li><a href="https://github.com/ram-kumar-kalimuthu/skin-disease-prediction">Skin-Scan AI</a> A Keras network trained on the seven lesion classes of HAM10000, served by Flask.</li>
+      <li><a href="https://github.com/ram-kumar-kalimuthu/virtual-keyboard-and-mouse-using-cv">Virtual Keyboard and Mouse</a> Typing and pointing in the air, from a webcam and MediaPipe hand tracking.</li>
+      <li><a href="https://github.com/ram-kumar-kalimuthu/IoT-Flood-Monitoring-System">Flood Early Warning</a> An ESP32 water-level monitor with three alert levels over MQTT, simulated in Wokwi.</li>
+    </ul>
+    <p class="kit">I mostly write Python, SQL and JavaScript, with PyTorch, scikit-learn, Hugging Face, LangChain, FastAPI, React and Docker.</p>
+  </section>
+
+  <section class="end" id="contact" aria-labelledby="end-title">
+    <h2 class="out" id="end-title">Contact</h2>
+    <p class="mail"><a id="mail" href="mailto:ramkumartvkr@gmail.com"><span>ramkumartvkr</span><span>@gmail.com</span></a></p>
+    <footer>
+      <p class="links"><button type="button" id="copy">Copy email</button> <a href="https://github.com/ram-kumar-kalimuthu">GitHub</a> <a href="https://www.linkedin.com/in/ram-kumar-kalimuthu/">LinkedIn</a> <a href="Ram_Kumar_K_Resume.pdf">Résumé</a></p>
+      <div class="seasons" data-seasons></div>
+      <p><button type="button" id="motion">Stop the petals</button></p>
+    </footer>
+    <p class="out" id="said" role="status"></p>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap"><span>© 2026 Ram Kumar K</span><span>Built by hand with three.js · Set in Schibsted Grotesk</span></div>
-</footer>
+<div class="air front" aria-hidden="true"><canvas id="front"></canvas></div>
+<div class="tag" id="tag" role="status" hidden><b></b><p></p></div>
 </body>
 </html>

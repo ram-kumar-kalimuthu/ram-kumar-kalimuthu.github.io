@@ -1,42 +1,47 @@
 # ram-kumar-kalimuthu.github.io
 
-Personal portfolio of Ram Kumar K, served by GitHub Pages at https://ram-kumar-kalimuthu.github.io/. Pages serves the files as they are: edit the HTML or CSS, push to `main`, and Pages republishes within a minute or two. The only build step is for the home page's 3D scenes (see below), and its output, `assets/world.js`, is committed.
+Personal portfolio of Ram Kumar K, served by GitHub Pages at https://ram-kumar-kalimuthu.github.io/. Pages serves the files as they are: edit the HTML or CSS, push to `main`, and Pages republishes within a minute or two. The only build step is for the home page's 3D scenes (see below), and its output, `assets/js/world.js`, is committed.
 
-- `index.html`: the home page. An intro over a playable loss landscape, one full-screen section per flagship project, each with its own 3D scene, then the path so far (timeline, smaller projects, toolkit) and contact.
+- `index.html`: the home page, a portfolio under a painted cherry tree. An opening with a ball game on painted terraces, one section per flagship project with its own 3D scene, then study and work, smaller projects and contact.
 - `work/fedids-bench/index.html`: the FedIDS-Bench case study, served at `/work/fedids-bench/`.
-- `assets/site.css`: the design system shared by every page (colours, type scale, grid, figures, diagrams).
-- `assets/showcase.css`: the home page only: full-screen sections, the 3D stages and their controls, the timeline and the contact screen.
-- `assets/site.js`: small enhancements only (header rule on scroll, figure tooltips, copy email, figures that fill in, draw and count as they enter). Every page works without it, and all motion is off for readers who ask for reduced motion.
-- `assets/world.js`: the home page's 3D scenes, built from `src/world/` (do not edit it by hand). One three.js renderer serves every scene; its canvas moves into whichever section fills most of the screen. Scenes are built in idle time and only run while visible. Under reduced motion, or with the header's Motion switch off, nothing animates and a tap jumps a scene straight to its end state.
-- `assets/posters/`: still frames of each scene, shown only to visitors without JavaScript or WebGL.
-- `assets/fonts/`: Schibsted Grotesk, self-hosted, under the SIL Open Font License (`OFL-Schibsted-Grotesk.txt`).
-- `assets/img/`: screenshots. `kotoba-*` come from Kotoba Line. `sad-*` come from Startup AI Dashboard, run locally from its repository (the FastAPI backend and the Streamlit frontend on its pinned requirements) with the sample CSV it falls back to, so the numbers in them are sample values, not market data. The `-1280` copies are the textures in the dashboard scene; the full-size ones open from its Full size link.
+- `assets/home.css`: the home page's styles.
+- `assets/js/`: the home page's scripts, plain modules with no build step. `main.js` ties the page to the painting: seasons, touch, the chart's controls, the words. `stage.js` owns the two canvases that carry the tree, the petals, the chart and the pond. `tree.js`, `plant.js` and `shapes.js` grow the branch, `petals.js`, `swarm.js` and `air.js` move the petals, `paint.js` and `shaders.js` draw them, and `themes.js` holds the five seasons.
+- `assets/js/world.js`: the five 3D scenes, built from `src/world/` (do not edit it by hand). It loads after the page is ready.
+- `assets/art/`: the painted sheets the canvases draw with (petals, brush strokes, the thread ball).
+- `assets/img/`: pictures. `kotoba-*` come from Kotoba Line. `sad-*` come from Startup AI Dashboard, run locally from its repository (the FastAPI backend and the Streamlit frontend on its pinned requirements) with the sample CSV it falls back to, so the numbers in them are sample values, not market data. The `-1280` copies are the ones the page uses, and `ink-*` are the same screens in one ink. `branch-*` are stills of the tree for browsers without WebGL, and `mark-*` are the red pencil marks.
+- `assets/fonts/`: Zen Antique Soft, Zen Antique and Zen Kaku Gothic New for the home page, cut down to Latin, kana and the kanji the page uses, and Schibsted Grotesk for the case study. All are under the SIL Open Font License (`OFL-*.txt`).
+- `assets/site.css` and `assets/site.js`: the case study's design system and its small enhancements.
 - `fedids-sim.js` and `fedids-sim.css`: the interactive FedIDS-Bench round on the case study page. Every `[data-fedids-sim]` element mounts itself.
-- `Ram_Kumar_K_Resume.pdf`: the résumé linked from the header and the about section.
+- `assets/posters/`: stills of the scenes before they were repainted. No page uses them.
+- `Ram_Kumar_K_Resume.pdf`: the résumé linked from the top and the foot of the page.
+
+The home page works without its painting. With no JavaScript, no WebGL, or a graphics chip that refuses the scenes, the page falls back to text, flat pictures and a still of the tree (the `flat` and `plain` classes on `<html>`). For readers who ask for reduced motion nothing animates, and the "Stop the petals" button at the foot of the page does the same for everyone else.
 
 ## Building the 3D scenes
 
-The scene sources are in `src/world/`: `main.js` (the stage manager), `kit.js` (lights, materials, springs), and one file per scene: `hero.js` (the intro's loss landscape and the calm field behind contact), `fedids.js`, `kotoba.js`, `dashboard.js` and `medical.js`. To change one:
+The scene sources are in `src/world/`. `world.js` is the stage manager: one three.js renderer draws every scene in view at its own place on the page, and passes the ball from scene to scene. `hero.js`, `fedids.js`, `kotoba.js`, `dashboard.js` and `medical.js` are the scenes, `kit.js` has their lights, materials and springs, `paintwork.js` turns a lit scene into a watercolour, and `scatter.js` and `grove.js` add the fallen petals and the small trees. To change one:
 
 ```sh
 npm install        # once: esbuild and three
-npm run build      # writes assets/world.js (minified)
+npm run build      # writes assets/js/world.js (minified)
 npm run watch      # rebuilds on every save while you work
 ```
 
-Then serve the folder (for example `python3 -m http.server`) and open it; module scripts do not load from `file://`. Commit `assets/world.js` with the sources.
+Then serve the folder (for example `python3 -m http.server`) and open it; module scripts do not load from `file://`. Commit `assets/js/world.js` with the sources.
 
 ## Where the numbers come from
 
-The FedIDS-Bench heatmap, the backdoor chart and the findings quote the paper's run files in the FedIDS-Bench repository: `results/runs/robustness` (macro-average over five datasets and five seeds, 20% malicious clients), `results/report/claims.md` and `results/report/tables/backdoor_asr.csv`. The heatmap colours are computed from those values; change a number only by regenerating it there.
+`assets/js/runs.js` holds the balanced accuracy of all 2,475 runs in the FedIDS-Bench paper, read from `results/runs/` in that repository: 99 settings, each on five datasets with five seeds. Every petal in the chart is one of them. The averages shown above the chart compare like with like: only the setting that every rule was tried in, with two bad clients in ten.
+
+The case study's heatmap, backdoor chart and findings quote the same repository: `results/runs/robustness` (macro-average over five datasets and five seeds, 20% malicious clients), `results/report/claims.md` and `results/report/tables/backdoor_asr.csv`. Change a number only by regenerating it there.
 
 The home page's FedIDS-Bench scene is a toy, not the experiment. Its readout quotes the paper's model-poisoning sweep for ten clients (γ = 5; `results/report/tables/sweep_fraction.csv`, with 0 of 10 from the clean robustness runs). Its trimmed mean throws out two updates from each end, like the benchmark's `trim_ratio: 0.2`.
 
-The Kotoba Line scene draws its stacks to scale (one card for every 50 words, from the app's level counts) and its cards are entries copied from the app's `vocab.json`.
+The Kotoba Line scene draws its stacks to scale (one card for every 50 words, from the app's level counts). Its cards and the wall of words below it are entries copied from the app's `vocab.json`.
 
 The Startup AI Dashboard scene shows the real screens described above.
 
-The Medical Report Simplifier scene is an illustration of the pipeline, not a recording of the model: the model was not run to make it, and no report text appears in it. The three errors the audit catches are the ones the app's auditor prompt names.
+The Medical Report Simplifier scene is an illustration of the pipeline, not a recording of the model: the model was not run to make it, and no report text appears in it. The prompt quoted below it, and the three errors the audit catches, come from `app.py` in the app's repository.
 
 ## Adding a case study
 

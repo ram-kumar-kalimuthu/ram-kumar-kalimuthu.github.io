@@ -5,6 +5,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { painted, shadeWash, puddle, stream, printed, palette, PAINT, CLAY as CLAY_LAYER } from './paintwork.js';
+export { painted, shadeWash, puddle, stream, printed, palette, PAINT, CLAY_LAYER };
 
 export const PAPER = 0xffffff;
 export const CLAY = 0xf1efea;
@@ -60,17 +62,25 @@ export function studio(scene, renderer, opts = {}) {
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(center.x, floorY, center.z);
     floor.receiveShadow = true;
+    floor.material.userData.paint = shadeWash({ strength: opts.wash ?? 0.5 });
     scene.add(floor);
   }
   return { hemi, sun, floor };
 }
 
-export function clay(color = CLAY, extra = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.92, metalness: 0, envMapIntensity: 0.25, ...extra });
+// Every material takes the paint for its twin as the last argument.
+export function clay(color = CLAY, extra = {}, paint = null) {
+  return twin(new THREE.MeshStandardMaterial({ color, roughness: 0.92, metalness: 0, envMapIntensity: 0.25, ...extra }), paint);
 }
-export function gloss(color = RED, extra = {}) {
-  return new THREE.MeshPhysicalMaterial({ color, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 1.1, ...extra });
+export function gloss(color = RED, extra = {}, paint = null) {
+  return twin(new THREE.MeshPhysicalMaterial({ color, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 1.1, ...extra }), paint);
 }
+export function twin(material, paint) {
+  if (paint) material.userData.paint = paint.isMaterial ? paint : painted(paint);
+  return material;
+}
+// Keeps a mesh to one of the two looks.
+export function only(mesh, layer) { mesh.layers.set(layer); return mesh; }
 export function roundedBox(w, h, d, r = 0.08, seg = 3) {
   return new RoundedBoxGeometry(w, h, d, seg, r);
 }
@@ -118,6 +128,13 @@ export function smooth(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); retu
 export function random(seed = 1) {
   let s = seed % 2147483647; if (s <= 0) s += 2147483646;
   return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+}
+
+// The ball of the game, for the scenes it visits. It is only in the painting.
+export function temari(ctx, radius) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 40, 24), painted({ map: ctx.temari, kind: 'round', stroke: 0.16, wash: 0.15, size: 0.3 / radius, line: 1, dark: 0.6, lift: 0.1, bleach: 0.2 }));
+  m.castShadow = true;
+  return only(m, PAINT);
 }
 
 // A canvas drawn with 2D calls and used as a texture.

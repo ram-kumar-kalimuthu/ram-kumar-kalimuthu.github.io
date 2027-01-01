@@ -5,15 +5,16 @@
 // The calm variant sits behind the contact section: lower relief, no autoplay.
 import * as THREE from 'three';
 import {
-  studio, clay, gloss, addFalloff, canvasTexture, damp, clamp, smooth, random, hitPlane,
-  CLAY, RED,
+  studio, clay, gloss, addFalloff, canvasTexture, damp, clamp, smooth, random, hitPlane, painted, only, twin,
+  CLAY, RED, CLAY_LAYER,
 } from './kit.js';
+import { Scatter, Thread } from './scatter.js';
 
 export function createHero(ctx, opts = {}) {
   const calm = !!opts.calm;
   const { renderer, small } = ctx;
   const NX = small ? 36 : 64;
-  const NZ = small ? 30 : 40;
+  const NZ = 40;
   const HALF_X = NX / 2, HALF_Z = NZ / 2;
   const AMP = calm ? 1.4 : 1.9;
   const BASE = calm ? 0.7 : 0.9;
@@ -30,7 +31,13 @@ export function createHero(ctx, opts = {}) {
   const geo = new THREE.BoxGeometry(0.965, 1, 0.965);
   geo.translate(0, 0.5, 0);
   const mat = addFalloff(clay(0xffffff), { from: 0, span: 1, dark: 0.5, curve: 0.9 });
+  const earth = painted({ kind: 'block', toned: true, size: 0.13, stroke: 0.42, wash: 1.2, dark: 0.36, foot: [0, 1, 0.4], line: 0.7, lift: -0.1 });
+  mat.userData.paint = earth;
   const count = NX * NZ;
+  const tones = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aTone', tones);
+  const hems = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aHem', hems);
   const field = new THREE.InstancedMesh(geo, mat, count);
   field.castShadow = true;
   field.receiveShadow = true;
@@ -97,7 +104,7 @@ export function createHero(ctx, opts = {}) {
     g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillRect(0, h * 0.47, w, h * 0.06);
     g.fillStyle = 'rgba(20,20,20,0.55)'; g.fillRect(w * 0.245, 0, w * 0.012, h); g.fillRect(w * 0.745, 0, w * 0.012, h);
   });
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 24), gloss(0xffffff, { map: ballTex.texture }));
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 24), gloss(0xffffff, { map: ballTex.texture }, { map: ctx.temari, kind: 'round', stroke: 0.16, wash: 0.15, size: 0.3, line: 1, dark: 0.6, lift: 0.1, bleach: 0.2 }));
   ball.castShadow = true;
   scene.add(ball);
   const opt = calm
@@ -109,10 +116,26 @@ export function createHero(ctx, opts = {}) {
   const dots = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 14), new THREE.MeshStandardMaterial({ color: RED, roughness: 0.5 }), DOTS);
   dots.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   dots.frustumCulled = false;
+  only(dots, CLAY_LAYER);
   scene.add(dots);
+  // In the painting it pays out a red thread instead, which lies along the way it came.
+  const THREAD = small ? 130 : 200, thread = new Thread(scene, { points: THREAD, radius: 0.055 });
+  const way = [], laid = new Float32Array(THREAD * 3);
+  let paid = 0;
   const trail = Array.from({ length: DOTS }, () => ({ x: 0, z: 0, age: 99 }));
   let trailHead = 0, sinceDot = 0;
   const dm = new THREE.Matrix4(), dq = new THREE.Quaternion(), ds = new THREE.Vector3(), dp = new THREE.Vector3();
+
+  // Fallen petals lie thickest where the loss is lowest.
+  const petals = new Scatter(scene, {
+    count: calm ? (small ? 60 : 140) : small ? 110 : 300, size: 0.62, seed: calm ? 5 : 3, ground: height, small,
+    spot: (r) => {
+      for (let i = 0; ; i++) {
+        const x = (r() * 2 - 1) * (HALF_X - 5), z = (r() * 2 - 1) * (HALF_Z - 3), L = loss(x, z);
+        if (i > 24 || r() < 0.06 + 0.94 * smooth(0.25, -0.75, L)) return [x, z];
+      }
+    },
+  });
 
   // ------------------------------------------------------------------ state for the readout
   let Lmin = -1, Lball = 0, settledFor = 0, lastTouch = -99, steps = 0, ballY = 0;
@@ -121,7 +144,7 @@ export function createHero(ctx, opts = {}) {
   const view = { w: 1, h: 1, wide: true };
 
   function resize(w, h, layout) {
-    view.w = w; view.h = h; view.wide = layout.wide;
+    view.w = w; view.h = h; view.wide = layout.wide; view.frame = layout.frame;
   }
 
   function place() {
@@ -129,18 +152,21 @@ export function createHero(ctx, opts = {}) {
     camera.fov = portrait ? 48 : 30;
     camera.aspect = view.w / view.h;
     const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
-    const want = calm ? (portrait ? 22 : 36) : (portrait ? 18 : 29);
+    const f = view.frame || {};
+    const want = f.want || (calm ? (portrait ? 22 : 36) : (portrait ? 18 : 29));
     const dist = want / (2 * Math.tan(hf / 2));
     const azim = THREE.MathUtils.degToRad(-8 + scrollP * 7 + hover.x * 3);
-    const elev = THREE.MathUtils.degToRad((calm ? 27 : 31) - scrollP * 4 + hover.y * 2);
-    const tx = calm ? (view.wide ? 4 : 10) : (view.wide ? 4 : 2), tz = calm ? 4 : 3;
+    const elev = THREE.MathUtils.degToRad((f.elev || (calm ? 27 : 31)) - scrollP * 4 + hover.y * 2);
+    const tx = f.x ?? (calm ? (view.wide ? 4 : 10) : (view.wide ? 4 : 2)), tz = calm ? 4 : 3;
     camera.position.set(tx + dist * Math.cos(elev) * Math.sin(azim), dist * Math.sin(elev) + 1, tz + dist * Math.cos(elev) * Math.cos(azim));
     camera.lookAt(tx, 1, tz);
-    const at = calm ? [0.5, portrait ? 0.86 : 0.8] : view.wide ? [0.56, 0.66] : [0.5, portrait ? 0.8 : 0.7];
+    const at = f.at ? f.at : calm ? [0.5, portrait ? 0.86 : 0.8] : view.wide ? [0.56, 0.66] : [0.5, portrait ? 0.8 : 0.7];
     camera.setViewOffset(view.w, view.h, (0.5 - at[0]) * view.w, (0.5 - at[1]) * view.h, view.w, view.h);
     camera.updateProjectionMatrix();
     scene.fog.near = dist * 0.92;
     scene.fog.far = dist * 2.05;
+    earth.uniforms.uMist.value.set(dist * 1.0, dist * 1.95);
+    petals.mesh.material.uniforms.uMist.value.set(dist * 1.0, dist * 1.95);
   }
 
   // ------------------------------------------------------------------ simulation
@@ -179,6 +205,7 @@ export function createHero(ctx, opts = {}) {
     return sp;
   }
 
+  const away = () => ball.userData.away;
   function update(dt, time, p) {
     dt = Math.min(dt, 1 / 20);
     clock += dt;
@@ -191,8 +218,9 @@ export function createHero(ctx, opts = {}) {
     for (const r of ripples) r.age += dt;
     while (ripples.length && ripples[0].age > 4) ripples.shift();
 
+    // While the ball is away in another scene the terraces wait for it.
     let sp = 0;
-    const n = Math.ceil(dt / 0.01);
+    const n = away() ? 0 : Math.ceil(dt / 0.01);
     for (let i = 0; i < n; i++) sp = physics(dt / n);
     steps += n;
 
@@ -219,11 +247,16 @@ export function createHero(ctx, opts = {}) {
         tmp.copy(deep).lerp(base, smooth(-0.8, 0.4, lv[k]));
         tmp.multiplyScalar(1 - Math.min(0.32, occ * 0.42));
         const dx = px[k] - opt.x, dz = pz[k] - opt.z;
-        const glow = Math.exp(-(dx * dx + dz * dz) / 4);
+        const glow = Math.exp(-(dx * dx + dz * dz) / 4);          // the clay look keeps it even while the ball is away
         if (glow > 0.01) tmp.lerp(pale, glow * 0.8);
         colors[k * 3] = tmp.r; colors[k * 3 + 1] = tmp.g; colors[k * 3 + 2] = tmp.b;
+        const o = k * 4, A = tones.array;
+        const B = hems.array;
+        B[o] = i < NX - 1 ? hs[k + 1] : 0; B[o + 1] = i > 0 ? hs[k - 1] : 0; B[o + 2] = j < NZ - 1 ? hs[k + NX] : 0; B[o + 3] = j > 0 ? hs[k - NX] : 0;
+        A[o] = smooth(-1.05, 0.75, lv[k]); A[o + 1] = terrace(lv[k]); A[o + 2] = Math.min(0.34, occ * 0.4); A[o + 3] = glow;
       }
     }
+    tones.needsUpdate = true; hems.needsUpdate = true;
     field.instanceMatrix.needsUpdate = true;
     field.instanceColor.needsUpdate = true;
     Lmin = lo;
@@ -252,12 +285,22 @@ export function createHero(ctx, opts = {}) {
     }
     dots.instanceMatrix.needsUpdate = true;
 
+    // The thread drapes over the terraces it was laid across.
+    paid += sp * dt;
+    if (paid > 0.2) { paid = 0; way.push(opt.x, opt.z); if (way.length > (THREAD - 1) * 2) way.splice(0, 2); }
+    const nw = way.length / 2;
+    for (let i = 0; i < nw; i++) { laid[i * 3] = way[i * 2]; laid[i * 3 + 1] = height(way[i * 2], way[i * 2 + 1]) + 0.045; laid[i * 3 + 2] = way[i * 2 + 1]; }
+    for (let pass = 0; pass < 2; pass++) for (let i = 1; i < nw - 1; i++) laid[i * 3 + 1] = Math.max(laid[i * 3 + 1], (laid[i * 3 - 2] + laid[i * 3 + 4]) / 2 - 0.05);
+    laid[nw * 3] = opt.x; laid[nw * 3 + 1] = ballY + R * 0.3; laid[nw * 3 + 2] = opt.z;
+    thread.lay(laid, nw + 1);
+    petals.step(dt, away() ? null : { x: opt.x, z: opt.z, vx: opt.vx, vz: opt.vz, r: R, y: ballY });
+
     Lball = loss(opt.x, opt.z);
     if (sp < 0.12) settledFor += dt; else settledFor = 0;
-    if (!calm && !ctx.still && settledFor > 3.2 && clock - lastTouch > 9) {
+    if (!calm && !ctx.still && !away() && settledFor > 3.2 && clock - lastTouch > 9) {
       // Nobody is touching it: feed it a new batch somewhere it can reach.
       // On wide screens keep the action right of the text.
-      const x0 = view.wide ? 1 : -8, x1 = view.wide ? 17 : 8;
+      const x0 = view.wide ? 1 : -8, x1 = view.wide ? Math.min(17, 2 + (view.frame?.want || 33) / 2 - 3) : 8;
       let x = 0, z = 0;
       for (let tries = 0; tries < 16; tries++) {
         x = x0 + rand() * (x1 - x0);
@@ -305,7 +348,9 @@ export function createHero(ctx, opts = {}) {
   else for (let i = 0; i < 60; i++) physics(0.01);
 
   return {
-    scene, camera, resize, update, settle, pointer, status,
+    scene, camera, resize, update, settle, pointer, status, petals, ball, actions: true,
+    // The ball comes down here: a ripple runs out, and the petals round it fly up.
+    land() { ripples.push({ x: opt.x, z: opt.z, a: 0.9, age: 0 }); if (ripples.length > 4) ripples.shift(); settledFor = 0; },
     act(name) { if (name === 'drop') { const x = (rand() * 2 - 1) * 10 + 6, z = (rand() * 2 - 1) * 6; addWell(x, z, true); if (ctx.still) settle(); } },
     shadowLight: rig.sun,
   };
