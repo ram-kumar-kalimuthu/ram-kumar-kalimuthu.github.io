@@ -1,6 +1,6 @@
 // Kotoba Line: the app's own picture of the course, a train line from N5 to N2, in clay.
 // Each station holds a stack of cards to scale (one card per 50 words of that level, from
-// the app's build: 722, 658, 2,131 and 1,787 words). The train stops at each station and
+// the app's build: 739, 669, 2,105 and 1,722 words). The train stops at each station and
 // a card flips up: a real entry from the app's word table, with its reading and meaning.
 import * as THREE from 'three';
 import { studio, clay, gloss, twin, only, painted, puddle, temari, PAINT, roundedBox, frame, pick, damp, canvasTexture, Spring, random, CLAY, INK, RED, FONT, FONT_JA } from './kit.js';
@@ -8,16 +8,16 @@ import { Scatter } from './scatter.js';
 import { cherry } from './grove.js';
 
 const LEVELS = [
-  { name: 'N5', words: 722, cards: [['言葉', 'ことば', 'language; word(s); expression(s)'], ['私', 'わたし', 'I, myself'], ['食べる', 'たべる', 'to eat'], ['水', 'みず', 'water'], ['電車', 'でんしゃ', 'electric train'], ['友達', 'ともだち', 'friend']] },
-  { name: 'N4', words: 658, cards: [['世界', 'せかい', 'world'], ['特別', 'とくべつ', 'special'], ['景色', 'けしき', 'scenery, landscape'], ['技術', 'ぎじゅつ', 'technique, technology, skill'], ['規則', 'きそく', 'rule, regulation'], ['線', 'せん', 'line, wire']] },
-  { name: 'N3', words: 2131, cards: [['分析', 'ぶんせき', 'analysis'], ['予測', 'よそく', 'prediction, estimation'], ['実験', 'じっけん', 'lab work; experiment'], ['論文', 'ろんぶん', 'thesis, paper'], ['結論', 'けつろん', 'conclusion'], ['傾向', 'けいこう', 'tendency, trend, inclination']] },
-  { name: 'N2', words: 1787, cards: [['統計', 'とうけい', 'statistics'], ['確率', 'かくりつ', 'probability'], ['観測', 'かんそく', 'observation'], ['診断', 'しんだん', 'diagnosis'], ['標本', 'ひょうほん', 'example, specimen'], ['学会', 'がっかい', 'academic conference']] },
+  { name: 'N5', words: 739, cards: [['言葉', 'ことば', 'language; word(s); expression(s)'], ['私', 'わたし', 'I, myself'], ['食べる', 'たべる', 'to eat'], ['水', 'みず', 'water'], ['電車', 'でんしゃ', 'electric train'], ['友達', 'ともだち', 'friend']] },
+  { name: 'N4', words: 669, cards: [['世界', 'せかい', 'world'], ['特別', 'とくべつ', 'special'], ['景色', 'けしき', 'scenery, landscape'], ['技術', 'ぎじゅつ', 'technique, technology, skill'], ['規則', 'きそく', 'rule, regulation'], ['線', 'せん', 'line, wire']] },
+  { name: 'N3', words: 2105, cards: [['分析', 'ぶんせき', 'analysis'], ['予測', 'よそく', 'prediction, estimation'], ['実験', 'じっけん', 'lab work; experiment'], ['論文', 'ろんぶん', 'thesis, paper'], ['結論', 'けつろん', 'conclusion'], ['傾向', 'けいこう', 'tendency, trend, inclination']] },
+  { name: 'N2', words: 1722, cards: [['統計', 'とうけい', 'statistics'], ['確率', 'かくりつ', 'probability'], ['観測', 'かんそく', 'observation'], ['診断', 'しんだん', 'diagnosis'], ['標本', 'ひょうほん', 'specimen, sample'], ['学会', 'がっかい', 'academic conference']] },
 ];
 const PER_CARD = 50;
 
 export function createKotoba(ctx) {
   const { renderer, small } = ctx;
-  const rand = random(5298);
+  const rand = random(5235);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 200);
   const rig = studio(scene, renderer, { span: 16, key: [-0.4, 1.0, 0.55], fog: [60, 130], shadow: 0.16, wash: 0.34, sky: 1.5, keyI: 2.3, mapSize: small ? 1024 : 2048 });

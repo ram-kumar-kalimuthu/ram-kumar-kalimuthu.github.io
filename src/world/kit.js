@@ -14,8 +14,9 @@ export const CLAY_2 = 0xdedbd3;
 export const INK = 0x161616;
 export const INK_2 = 0x5a5a5a;
 export const RED = 0xd0140f;
-export const FONT = '"Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
-export const FONT_JA = '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", "IPAGothic", sans-serif';
+// The page's own typeface. Its file is cut down: a scene that draws a new kanji needs the fonts cut again.
+export const FONT = '"Zen Kaku Gothic New", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+export const FONT_JA = '"Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif';
 
 // A soft room reflection for the few glossy things (the red ball, ink pieces).
 let envCache = null;

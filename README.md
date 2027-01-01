@@ -8,7 +8,7 @@ Personal portfolio of Ram Kumar K, served by GitHub Pages at https://ram-kumar-k
 - `assets/js/`: the home page's scripts, plain modules with no build step. `main.js` ties the page to the painting: seasons, touch, the chart's controls, the words. `stage.js` owns the two canvases that carry the tree, the petals, the chart and the pond. `tree.js`, `plant.js` and `shapes.js` grow the branch, `petals.js`, `swarm.js` and `air.js` move the petals, `paint.js` and `shaders.js` draw them, and `themes.js` holds the five seasons.
 - `assets/js/world.js`: the five 3D scenes, built from `src/world/` (do not edit it by hand). It loads after the page is ready.
 - `assets/art/`: the painted sheets the canvases draw with (petals, brush strokes, the thread ball).
-- `assets/img/`: pictures. `kotoba-*` come from Kotoba Line. `sad-*` come from Startup AI Dashboard, run locally from its repository (the FastAPI backend and the Streamlit frontend on its pinned requirements) with the sample CSV it falls back to, so the numbers in them are sample values, not market data. The `-1280` copies are the ones the page uses, and `ink-*` are the same screens in one ink. `branch-*` are stills of the tree for browsers without WebGL, and `mark-*` are the red pencil marks.
+- `assets/img/`: pictures. `kotoba-*` come from Kotoba Line, run from its repository as of 30 December 2026: the home screen on a learner's first day, and a flashcard with sample progress. `sad-*` come from Startup AI Dashboard, run locally from its repository (the FastAPI backend and the Streamlit frontend on its pinned requirements) with the sample CSV it falls back to, so the numbers in them are sample values, not market data. The `-1280` copies are the ones the page uses, and `ink-*` are the same screens in one ink. `branch-*` are stills of the tree for browsers without WebGL, and `mark-*` are the red pencil marks.
 - `assets/fonts/`: Zen Antique Soft, Zen Antique and Zen Kaku Gothic New for the home page, cut down to Latin, kana and the kanji the page uses, and Schibsted Grotesk for the case study. All are under the SIL Open Font License (`OFL-*.txt`).
 - `assets/site.css` and `assets/site.js`: the case study's design system and its small enhancements.
 - `fedids-sim.js` and `fedids-sim.css`: the interactive FedIDS-Bench round on the case study page. Every `[data-fedids-sim]` element mounts itself.
@@ -37,7 +37,7 @@ The case study's heatmap, backdoor chart and findings quote the same repository:
 
 The home page's FedIDS-Bench scene is a toy, not the experiment. Its readout quotes the paper's model-poisoning sweep for ten clients (γ = 5; `results/report/tables/sweep_fraction.csv`, with 0 of 10 from the clean robustness runs). Its trimmed mean throws out two updates from each end, like the benchmark's `trim_ratio: 0.2`.
 
-The Kotoba Line scene draws its stacks to scale (one card for every 50 words, from the app's level counts). Its cards and the wall of words below it are entries copied from the app's `vocab.json`.
+The Kotoba Line scene draws its stacks to scale, one card for every 50 words. The level counts come from the app's `app/data/meta.json` (739, 669, 2,105 and 1,722 words). Its cards and the wall of words below it are entries copied from the app's `vocab.json`. A new kanji in either place needs the fonts in `assets/fonts/` cut again.
 
 The Startup AI Dashboard scene shows the real screens described above.
 
