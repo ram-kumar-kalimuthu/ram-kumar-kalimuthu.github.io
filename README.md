@@ -41,7 +41,7 @@ The Kotoba Line scene draws its stacks to scale, one card for every 50 words. Th
 
 The Startup AI Dashboard scene shows the real screens described above.
 
-The Medical Report Simplifier scene is an illustration of the pipeline, not a recording of the model: the model was not run to make it, and no report text appears in it. The prompt quoted below it, and the three errors the audit catches, come from `app.py` in the app's repository.
+The Medical Report Simplifier scene is an illustration of the pipeline, not a recording of the model: the model was not run to make it, and no report text appears in it. The prompt quoted below it, and the three errors the audit catches, come from `app.py` in the app's repository. The scene flatters the audit: it catches every error and checks a returned page again, while the app checks only once. In the test beside the prompt, every plain version of five sample reports still had a mistake, and the median reading grade fell from 8.8 to 5.3. That repository's README has the details.
 
 ## Adding a case study
 

@@ -232,7 +232,7 @@ h1 span:first-child { display: block; width: max-content; }
 .ready .med .marked i { transition: clip-path .55s cubic-bezier(.5, 0, .3, 1); }
 .med footer { margin-top: 12px; font-size: 15.5px; color: var(--soft); }
 .med-say { grid-column: 9 / -1; grid-row: 2; margin-top: 70px; }
-.med-say .fine { margin-top: 14px; }
+.med-say p + p { margin-top: 14px; }
 
 /* ---- study and work: a plain table of dates */
 .study { padding-top: clamp(130px, 21vh, 230px); }
